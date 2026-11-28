@@ -1,5 +1,9 @@
 # Arbetslogg
 
+## 2026-11-28 · Övertagen VT-pilot och robotsvitens utfall
+
+Claude tog över den avbrutna Codex-sessionen för cirkel och kvadrat, committade det färdiga arbetet som 06fbc4f och körde den bredare klickrobotsviten som aldrig blev avslutad. Nio robotar var röda med fyra parallella arbetare; åtta blev gröna med en arbetare och räknas som parallellfel. Det kvarvarande felet i assignment-targets var rött även på 5ac72b1 men grönt på master, och spårades till 98936d3 som avsiktligt bytte mottagaröversiktens text mot en kloss per uppdrag med Avaktivera. Robotens förväntan på den gamla texten uppdaterades till uppdragets titel och dess Avaktivera-knapp i mottagarraden. Appen var inte felaktig; roboten var inaktuell. Agentens eget val: stärka kontrollen i stället för att ta bort den. Simon beslutar om etiketten Uppdrag ska tillbaka. 1 459 tester, produktionsbygge och samtliga berörda robotar gröna med en arbetare, 0 regelbrott. Ingen visuell granskning gjord av Claude och ingen publicering. Parkerat: elevutfall efter publicering.
+
 ## 2026-11-28 · Grundmål för cirkel och kvadrat
 
 Simon godkände två nya kontrollsvar per grundmål före klarsignal, en jämförbar fråga i ett senare pass samt fördjupning med ellips respektive fyrhörningssortering. Lokalt finns begreppsklossar, sparade originalval, fasta uppdragsföljder och en riktad läraruppföljning för vridna kvadrater. Automatiska geometriska felmodeller har täckning 0 före och efter. Uppdragsgenomförande och kortvändning är separata från grundmålet. Svarshastighet används enbart i det tidigare geometriflödet. Gamma via PR #53 är den av Simon verifierade produktionsbaslinjen vid 1920324. Den nya piloten är lokal. 1 459 tester, produktionsbygge och fyra geometriklickprov godkända. Elevens kloss, cirkel–ellips-frågan och det ursprungliga elevsvaret i lärarvyn granskades visuellt.

@@ -1,3 +1,4 @@
+import { geometryPilotAssignmentInput } from '../../../domains/geometry/pilot.js'
 import { buildQuickAssignmentPreset } from './dashboardAssignmentRiskHelpers'
 import { getPresetConfig } from './dashboardCoreHelpers'
 import { getTeacherApiToken } from '../../../lib/teacherAuth'
@@ -182,6 +183,14 @@ export function buildDashboardAssignmentActions({
   }
 
   const handleCreateQuickAssignment = async (row, variant) => {
+    if (variant === 'geometry-pilot-rotation') {
+      if (!row?.studentId) return false
+      const assignment = createAssignment(geometryPilotAssignmentInput('square-review-v1'))
+      if (!assignment) return false
+      setAssignments(getAssignments())
+      const target = { type: 'student', id: String(row.studentId), name: row.name || String(row.studentId) }
+      return Boolean(await putTarget(target, { action: 'activate', assignmentPayload: encodeAssignmentPayload(assignment) }))
+    }
     const preset = buildQuickAssignmentPreset(row, variant)
     const assignment = createAssignment(preset)
     if (!assignment) {

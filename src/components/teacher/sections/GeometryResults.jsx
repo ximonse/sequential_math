@@ -1,7 +1,8 @@
 import { useMemo } from 'react'
+import GeometryPilotResults from './GeometryPilotResults.jsx'
 import { summarizeGeometry } from '../../../domains/geometry/statistics.js'
 
-export default function GeometryResults({ students, classIds }) {
+export default function GeometryResults({ students, classIds, onAssign }) {
   const rows = useMemo(() => summarizeGeometry(students || [], classIds), [students, classIds])
   if (!rows.length) return null
   return <section className="mb-4 rounded-lg bg-white p-3 shadow" aria-label="Geometriresultat">
@@ -14,5 +15,6 @@ export default function GeometryResults({ students, classIds }) {
         <td>{row.wrong}</td><td>{row.answers}</td><td>{Math.round(100 * row.wrong / row.answers)} %</td>
       </tr>)}</tbody>
     </table>
+    <GeometryPilotResults students={students} classIds={classIds} onAssign={onAssign} />
   </section>
 }

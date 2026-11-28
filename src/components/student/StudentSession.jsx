@@ -32,6 +32,7 @@ import {
 import { getPilotStudentRuntime } from '../../lib/pilotStudentRuntime'
 import { generateMathPracticeProblem } from '../../lib/mathPracticeGenerator'
 import { isGeometrySkill } from '../../domains/geometry/groups.js'
+import { isGeometryPilotScope, isPilotTask } from '../../domains/geometry/pilot.js'
 import { countGeometryAssignmentAnswers, isGeometryAssignment, isGeometryFinalLevelPassed } from '../../domains/geometry/progress.js'
 import { recordMathPracticeResult } from '../../lib/mathPracticeResults'
 import { addMathPracticeSessionResult } from '../../lib/studentProfile'
@@ -126,6 +127,7 @@ function StudentSession() {
   const assignmentId = searchParams.get('assignment')
   const assignmentPayload = searchParams.get('assignment_payload')
   const mode = searchParams.get('mode')
+  const pilotGoal = mode === 'geometry_plane' ? searchParams.get('pilot') : null
   const progressionMode = normalizeProgressionMode(searchParams.get('pace'))
   const fixedPracticeLevel = parsePracticeLevel(searchParams.get('level'))
   const tableSet = useMemo(() => parseTableSet(searchParams.get('tables')), [searchParams])
@@ -272,13 +274,19 @@ function StudentSession() {
           nextRules.ncmPreferredSkillTag = preferredSkillTag
         }
       }
+      if (sessionAssignment?.geometryPilot) {
+        nextRules.geometryPilot = { assignmentId: sessionAssignment.id, assignmentKey: sessionAssignment.geometryPilot,
+          since: readAssignmentCompletedAt(currentProfile, sessionAssignment.id) }
+      } else if (!sessionAssignment && isGeometryPilotScope(pilotGoal)) {
+        nextRules.geometryPilot = { goalId: pilotGoal, frameId: sessionTelemetryRef.current?.sessionId || '' }
+      }
       return selectNextProblemForProfile(currentProfile, nextRules)
     } catch (err) {
       console.error('Problem selection failed', err)
       setSessionError('Kunde inte ladda nästa uppgift. Försök igen.')
       return null
     }
-  }, [sessionAssignment, isTableDrill, mode, classAllowedOperations, freeOps, allowedFreeOps, fluencyPractice])
+  }, [sessionAssignment, isTableDrill, mode, classAllowedOperations, freeOps, allowedFreeOps, fluencyPractice, pilotGoal])
 
   usePracticeSetupEffects({
     studentId,
@@ -477,7 +485,7 @@ function StudentSession() {
   const weekStart = getStartOfWeekTimestamp()
   const masteredHistorical = getMasteryForOperation(profile, currentOperation)
   const masteredThisWeek = getMasteryForOperation(profile, currentOperation, { since: weekStart })
-  const geometryCompleted = currentProblem?.domain === 'geometry' && isGeometryFinalLevelPassed(
+  const geometryCompleted = currentProblem?.domain === 'geometry' && !isPilotTask(currentProblem.values?.geometryTaskId) && !pilotGoal && !sessionAssignment?.geometryPilot && isGeometryFinalLevelPassed(
     profile.problemLog?.length ? profile.problemLog : profile.recentProblems, currentProblem.skill)
   const revisitingMasteredLevel = isLevelFocusMode
     && getMasteryForOperation(profile, mode).includes(fixedPracticeLevel)

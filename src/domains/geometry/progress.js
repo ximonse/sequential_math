@@ -20,7 +20,7 @@ export function getGeometryLevel(history, skill) {
     if (record.level === 2) return 2
     if (distinct.size >= needed) continue
     const task = geometryQuestionById[record.values?.geometryTaskId]
-    if (!task || distinct.has(task.concept)) continue
+    if (!task || task.taskId.startsWith('vt-') || distinct.has(task.concept)) continue
     distinct.add(task.concept)
     if (isFluentGeometryAnswer(record, task)) fluent += 1
   }
@@ -35,7 +35,7 @@ export function isGeometryFinalLevelPassed(history, skill) {
   for (const row of history || []) {
     if (row.domain !== 'geometry' || row.skill !== skill || row.level !== 2) continue
     const task = geometryQuestionById[row.values?.geometryTaskId]
-    if (!task || task.skill !== skill) continue
+    if (!task || task.taskId.startsWith('vt-') || task.skill !== skill) continue
 
     if (latest.get(task.concept)) fluent -= 1
     latest.delete(task.concept)

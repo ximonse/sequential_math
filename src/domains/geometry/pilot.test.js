@@ -1,0 +1,60 @@
+import { describe, it, expect } from 'vitest'
+import { selectNextProblemForProfile } from '../../engine/adaptiveEngine.js'
+import { addProblemResult, createStudentProfile } from '../../lib/studentProfile.js'
+import { decodeAssignmentPayload, encodeAssignmentPayload } from '../../lib/assignments.js'
+import { buildTrainingContext } from '../../lib/trainingContext.js'
+import { encodeGeometrySelection } from './questions.js'
+import { geometryPilotAnswers, geometryPilotAssignmentInput, selectPilotTask, summarizeGeometryPilot } from './pilot.js'
+
+const rules = geometryPilot => ({ allowedTypes: ['geometry_plane'], geometryPilot })
+
+function submit(profile, scope, correct = true) {
+  const problem = selectNextProblemForProfile(profile, rules(scope))
+  const ids = correct ? problem.choiceTask.correctOptionIds : problem.choiceTask.correctOptionIds.slice(0, 1)
+  const { result } = addProblemResult(profile, problem, encodeGeometrySelection(ids), 90, {
+    trainingContext: buildTrainingContext({ sessionId: scope.frameId, mode: 'geometry_plane' })
+  })
+  return result
+}
+
+describe('geometry concept pilot', () => {
+  it('shows two distinct full first answers as clear, even with long answer times, and offers a later example', () => {
+    const profile = createStudentProfile('VT', 'Pilot')
+    const scope = { goalId: 'square', frameId: 'first' }
+    expect(submit(profile, scope).values.geometryTaskId).toBe('vt-square-start')
+    expect(submit(profile, scope).values.geometryTaskId).toBe('vt-square-rotation')
+    expect(summarizeGeometryPilot(profile).goals[1].cleared).toBe(false)
+    expect(submit(profile, scope).values.geometryTaskId).toBe('vt-square-mix')
+    expect(summarizeGeometryPilot(profile).goals[1]).toMatchObject({ cleared: true, reviewed: false })
+    expect(submit(profile, scope).values.geometryTaskId).toBe('vt-square-sides')
+    expect(submit(profile, { ...scope, frameId: 'later' }).values.geometryTaskId).toBe('vt-square-later')
+    expect(summarizeGeometryPilot(profile).goals[1]).toMatchObject({ cleared: true, reviewed: true })
+    expect(summarizeGeometryPilot(JSON.parse(JSON.stringify(profile))).goals[1].reviewed).toBe(true)
+  })
+
+  it('does not award a partial answer, a sync copy, or a corrected repeat', () => {
+    const profile = createStudentProfile('VT', 'Pilot')
+    const scope = { goalId: 'circle', frameId: 'first' }
+    submit(profile, scope)
+    const partial = submit(profile, scope, false)
+    expect(partial.correct).toBe(false)
+    submit(profile, scope)
+    profile.problemLog.push({ ...partial, observationId: 'repeated', timestamp: partial.timestamp + 10,
+      correct: true, studentAnswer: encodeGeometrySelection(['vt-circle-small', 'vt-circle-large']) })
+    expect(geometryPilotAnswers([profile.problemLog, profile.recentProblems])).toHaveLength(4)
+    expect(summarizeGeometryPilot(profile).goals[0].cleared).toBe(false)
+    expect(submit(profile, scope).values.geometryTaskId).toBe('vt-circle-recovery')
+    expect(summarizeGeometryPilot(profile).goals[0].cleared).toBe(true)
+  })
+
+  it('keeps the chosen assignment version and a fixed question order across resume and reactivation', () => {
+    const assignment = { id: 'pilot-assignment', createdAt: 1, ...geometryPilotAssignmentInput('basics-v1', 'off') }
+    const decoded = decodeAssignmentPayload(encodeAssignmentPayload(assignment))
+    expect(decoded).toMatchObject({ geometryPilot: 'basics-v1', targetCount: 6, speechMode: 'off' })
+    const scope = { assignmentKey: decoded.geometryPilot, assignmentId: decoded.id }
+    const answered = { values: { geometryTaskId: 'vt-circle-start' }, trainingContext: { assignmentId: decoded.id }, timestamp: 12 }
+    expect(selectPilotTask({ ...scope, answers: [answered] }).taskId).toBe('vt-square-start')
+    expect(selectPilotTask({ ...scope, answers: [answered], since: 12 }).taskId).toBe('vt-circle-start')
+    expect(selectPilotTask({ ...scope, answers: [{ ...answered, trainingContext: { assignmentId: 'other' } }] }).taskId).toBe('vt-circle-start')
+  })
+})

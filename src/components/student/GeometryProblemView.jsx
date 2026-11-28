@@ -10,16 +10,17 @@ export default function GeometryProblemView({ problem, geometryCompleted, feedba
   const task = problem.choiceTask
   const speech = usePracticeSpeech({ studentId, mode: speechMode, cue: problem.id, text: task.promptSv })
   const selected = decodeGeometrySelection(inputValue)
-  const planePractice = problem.skill === 'geometry_plane'
+  const pilot = problem.values?.geometryTaskId?.startsWith('vt-') || problem.metadata?.geometryPilot
+  const planePractice = !pilot && problem.skill === 'geometry_plane'
     ? (problem.level === 1 ? 'Känn igen' : 'Jämför och namnge') : ''
   const correctLabels = task.options.flatMap((option, index) => task.correctOptionIds.includes(option.id)
     ? [option.labelSv || `Bild ${index + 1}`] : [])
   return <section {...speech.gestureProps} className="rounded-xl border border-gray-200 bg-white p-3 text-gray-800 shadow-sm sm:p-4 [&_.screening-image-question]:text-inherit">
-    <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
-      <div className="flex flex-wrap items-center gap-x-2 text-sm font-medium text-gray-600">
+    <div className={`mb-1 flex flex-wrap items-center gap-2 ${pilot ? 'justify-end' : 'justify-between'}`}>
+      {!pilot && <div className="flex flex-wrap items-center gap-x-2 text-sm font-medium text-gray-600">
         <p>Geometri · nivå {problem.level}</p>
         {planePractice && <p>{planePractice}</p>}
-      </div>
+      </div>}
       <PracticeSpeechControls speech={speech} />
     </div>
     <QuestionCard align="left" size="text"><h3 {...speech.readable(task.promptSv, true)}>{task.promptSv}</h3></QuestionCard>

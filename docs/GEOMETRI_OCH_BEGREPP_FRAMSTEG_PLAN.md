@@ -24,7 +24,9 @@ Det här avsnittet styr fortsatt utveckling. Etapp 1 och den tidigare kvadrat–
 
 Geometri samlar delområdena. På raden **Plana figurer** kan eleven välja **Fortsätt träna** direkt eller öppna området och välja en form. Återanvänd Framstegs välbekanta signaler. Antalet klossar följer begreppen och varje kloss visar ett begripligt mål. Exempel på texter är **Börja träna**, **Fortsätt träna** och **Grundmålet klarat**. I klossen står vad eleven visat och vilken övning som kommer härnäst. En påbörjad fördjupning bevarar det uppnådda grundmålet.
 
-Klarsignalen bygger på självständiga svar före återkoppling på genuint olika exempel. Planera för uppföljning med nya exempel vid ett senare tillfälle. Upprepning av samma fråga visar övning och en kortvändning visar användning. Svarstid styr bara mål som uttryckligen gäller flyt. Exakta klarkriterier och urval av exempel återstår att bestämma och pröva i piloten.
+Simon godkände två fullt rätta, självständiga första svar på olika kontrollfrågor per grundmål. Ett svar bekräftas före återkopplingen. Samma frågas första svar ligger till grund även om eleven svarar rätt vid en senare repetition. Efter ett fel finns nya exempel som kan ge det belägg som saknas. Svarshastighet ingår inte. Ett senare träningspass erbjuder en ny jämförbar uppgift. Resultatet på den kan visas i klossen utan att ett uppnått grundmål försvinner.
+
+I den lokala piloten börjar cirkel med kontrast mot en samling månghörningar och kvadrat med kontrast mot flera trianglar. De två kontrollfrågorna per begrepp varierar storlek och läge, och varierar även färg i den andra uppsättningen. Fördjupningarna återvänder till blandade figurer efter att ha jämfört cirkel med ellips och kvadrat med avlång rektangel och sned romb. Kvadraten som rektangel prövas separat med den befintliga frågan. Den ordinarie geometrins frågebank och nivåer ligger kvar som en egen väg i träningen.
 
 ### Utdelning, svar och lärarens uppföljning
 
@@ -34,12 +36,13 @@ Utgå från befintlig sparning. Kontrollera att fråge-ID och version, lärandeo
 
 ### Klart när hela pilotens väg är verifierad
 
-- [ ] En elev kan börja direkt från Plana figurer, välja cirkel eller kvadrat, få begriplig återkoppling och se grundmålet klarat när beläggen räcker. Kontrollera även otillräckliga belägg och återkomst efter omladdning.
-- [ ] Läraren kan dela ut grunder eller ett mål, se genomförandet och öppna de exakta svar som bär elevens signal från fri träning och uppdrag.
-- [ ] Läraren kan följa ett återkommande val, dela ut en riktad uppföljning och jämföra med ett senare självständigt svar. Flashcards, upprepade frågor och figurer som bara visas som alternativ hanteras enligt reglerna ovan.
-- [ ] Verifiera hela vägen med syntetiska elev- och lärarflöden. Följ sedan riktiga elevutfall innan slutsatser dras om vilka aspekter som är kritiska eller hur väl undervisningen fungerar.
+- [x] En elev kan börja direkt från Plana figurer, välja cirkel eller kvadrat, få begriplig återkoppling och se grundmålet klarat när beläggen räcker. Kontrollera även otillräckliga belägg och återkomst efter omladdning.
+- [x] Läraren kan dela ut grunder eller ett mål, se genomförandet och öppna de exakta svar som bär elevens signal från fri träning och uppdrag.
+- [x] Läraren kan följa ett återkommande val, dela ut en riktad uppföljning och jämföra med ett senare självständigt svar. Flashcards, upprepade frågor och figurer som bara visas som alternativ hanteras enligt reglerna ovan.
+- [x] Verifiera pilotens väg lokalt med syntetiska elev- och lärarflöden.
+- [ ] Följ riktiga elevutfall efter publicering innan slutsatser dras om vilka aspekter som är kritiska eller hur väl undervisningen fungerar.
 
-Första arbetsmomentet är att skriva exemplen för båda grundmålen och koppla varje följd till en elevsignal, ett lärarunderlag och en möjlig nästa övning. Stäm av klarkriterierna innan de byggs in i progressionen.
+Piloten använder samma sparade geometrisvar för Framsteg och lärarens granskning. Versionssatta uppdragsurval finns för grunder, enskilda grundmål och riktad uppföljning av vridna kvadrater. Läraren ser valda och utelämnade bilder i ursprunglig ordning och kan dela ut en ny enkelvalsfråga till eleven. Observationen om att välja upprätt men utelämna vriden kvadrat visas först efter två olika flervalsfrågor. Läraren kan jämföra den med rätta svar och överväga både figurens läge och flervalsinstruktionen. Den är ingen automatisk felmodell. Lärarens underlag följer den befintliga gränsen för senaste svar i geometriresultaten.
 
 ## Mål för etapp 1
 

@@ -1,5 +1,7 @@
 import { figureRef, findScreeningFigure } from '../arithmetic/screeningFigures.js'
 
+import { pilotQuestions } from './pilotQuestions.js'
+
 const concepts = {
   geometry_lines: [
     ['line', 'Linje', 'line-line'], ['ray', 'Stråle', 'line-ray'],
@@ -109,7 +111,7 @@ export const geometryQuestions = Object.fromEntries(Object.entries(concepts).map
   ...group.map(item => nameQuestion(skill, item, group))
 ]]))
 
-export const geometryQuestionById = Object.fromEntries(Object.values(geometryQuestions).flat().map(task => [task.taskId, task]))
+export const geometryQuestionById = Object.fromEntries([...Object.values(geometryQuestions).flat(), ...Object.values(pilotQuestions)].map(task => [task.taskId, task]))
 
 export function encodeGeometrySelection(ids) {
   return [...ids].sort().join(',')

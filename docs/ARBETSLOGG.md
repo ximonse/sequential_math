@@ -1,5 +1,9 @@
 # Arbetslogg
 
+## 2026-11-28 · Grundmål för cirkel och kvadrat
+
+Simon godkände två nya kontrollsvar per grundmål före klarsignal, en jämförbar fråga i ett senare pass samt fördjupning med ellips respektive fyrhörningssortering. Lokalt finns begreppsklossar, sparade originalval, fasta uppdragsföljder och en riktad läraruppföljning för vridna kvadrater. Automatiska geometriska felmodeller har täckning 0 före och efter. Uppdragsgenomförande och kortvändning är separata från grundmålet. Svarshastighet används enbart i det tidigare geometriflödet. Gamma via PR #53 är den av Simon verifierade produktionsbaslinjen vid 1920324. Den nya piloten är lokal. 1 459 tester, produktionsbygge och fyra geometriklickprov godkända. Elevens kloss, cirkel–ellips-frågan och det ursprungliga elevsvaret i lärarvyn granskades visuellt.
+
 ## 2026-11-28 · VT som projektriktning
 
 Simon godkände begreppsklossar, VT-vägledd progression och en första sammanhängande pilot för cirkel och kvadrat. Beslut, öppna klarkriterier och nästa arbetsmoment finns i [Framsteg-planen](GEOMETRI_OCH_BEGREPP_FRAMSTEG_PLAN.md). Ny lokal arbetsgren från Gamma fc83be0. Den nya piloten är planerad.

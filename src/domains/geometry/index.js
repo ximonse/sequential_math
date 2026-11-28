@@ -3,11 +3,11 @@ import { choiceObservation, normalizeImageQuestion } from '../arithmetic/screeni
 import { decodeGeometrySelection, encodeGeometrySelection, geometryQuestionById, geometryQuestions } from './questions.js'
 import { geometryGroups } from './groups.js'
 
-function generate(skill, level, { recentGeometry } = {}) {
+function generate(skill, level, { recentGeometry, geometryTaskId } = {}) {
   const bank = geometryQuestions[skill].filter(task => task.minimumLevel <= level)
   const lastId = recentGeometry?.findLast(entry => entry.skill === skill)?.values?.geometryTaskId
   const next = (bank.findIndex(task => task.taskId === lastId) + 1) % bank.length
-  const entry = bank[next]
+  const entry = geometryTaskId ? geometryQuestionById[geometryTaskId] : bank[next]
   const options = [...entry.options]
   for (let index = options.length - 1; index > 0; index -= 1) {
     const other = Math.floor(Math.random() * (index + 1))
@@ -23,7 +23,7 @@ function generate(skill, level, { recentGeometry } = {}) {
       optionOrder: options.map(option => option.id) },
     difficulty: { conceptual_level: level },
     answer: { type: 'choice', correct: encodeGeometrySelection(entry.correctOptionIds) },
-    metadata: {}
+    metadata: geometryTaskId ? { geometryPilot: true } : {}
   }, { class: EVIDENCE_CLASSES.PRACTICE_ONLY })
 }
 

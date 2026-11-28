@@ -13,6 +13,8 @@ import AssignmentModuleBox from './AssignmentModuleBox'
 import ModuleInfoHint from './ModuleInfoHint'
 import ForeignAssignmentRows from './ForeignAssignmentRows'
 import { workspaceSummary } from '../../../lib/assignmentSettings'
+import GeometryPilotResults from './GeometryPilotResults.jsx'
+import { geometryPilotAssignmentInput, geometryPilotAssignments } from '../../../domains/geometry/pilot.js'
 import { geometryGroups } from '../../../domains/geometry/groups.js'
 
 const BUTTON_BASE = 'rounded-md border px-1.5 py-0.5 text-sm font-medium transition-colors'
@@ -110,6 +112,11 @@ export default function AssignmentsPanel({
     if (assignment) setCreatedConceptId(assignment.id)
     onCreateMathPractice(assignment)
   }
+  function createPilotAssignment(key) {
+    const assignment = createAssignment(geometryPilotAssignmentInput(key, geometrySpeechMode))
+    if (assignment) setCreatedConceptId(assignment.id)
+    onCreateMathPractice(assignment)
+  }
   const selectedClass = selectedClassIds.length === 1
     ? classes.find(item => String(item.id) === String(selectedClassIds[0]))
     : null
@@ -154,6 +161,12 @@ export default function AssignmentsPanel({
             className={`${BUTTON_BASE} ${TONES.other} disabled:opacity-50`}>
             Skapa geometriuppdrag
           </button>
+        </div>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {Object.entries(geometryPilotAssignments).map(([key, pilot]) => (
+            <button key={key} type="button" className={BUTTON_BASE + ' ' + TONES.other}
+              onClick={() => createPilotAssignment(key)}>Skapa {pilot.label}</button>
+          ))}
         </div>
       </AssignmentModuleBox>
 
@@ -228,7 +241,7 @@ export default function AssignmentsPanel({
             return (
             <div key={assignment.id} data-assignment-row
               ref={assignment.id === createdConceptId ? createdConceptRow : undefined}
-              tabIndex={assignment.kind === 'concept' ? -1 : undefined}
+              tabIndex={assignment.kind === 'concept' || assignment.geometryPilot ? -1 : undefined}
               role={assignment.kind === 'concept' ? 'group' : undefined}
               aria-label={assignment.kind === 'concept' ? assignment.title : undefined}
               className={`flex flex-wrap items-center justify-between gap-2 rounded border px-2 py-1.5 ${isActive ? 'border-green-400 bg-green-50' : 'border-gray-200 bg-gray-100'}`}>
@@ -253,6 +266,9 @@ export default function AssignmentsPanel({
               </div>
               {assignment.kind === 'concept' && <div className="basis-full">
                 <ConceptAssignmentResults assignment={assignment} students={students} classIds={selectedClassIds} />
+              </div>}
+              {assignment.geometryPilot && <div className="basis-full">
+                <GeometryPilotResults assignment={assignment} students={students} classIds={selectedClassIds} />
               </div>}
             </div>
             )

@@ -1,3 +1,4 @@
+import { summarizeGeometryPilot } from '../../domains/geometry/pilot.js'
 import { summarizeGeometryProgress } from '../../domains/geometry/statistics.js'
 import { summarizeConceptProgress } from '../../lib/conceptPractice.js'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -244,9 +245,10 @@ function StudentHome() {
 
   const tableStatus = useMemo(() => buildTableStatus(profile), [profile])
   const geometryProgress = useMemo(() => summarizeGeometryProgress(profile), [profile])
+  const geometryPilot = useMemo(() => summarizeGeometryPilot(profile), [profile])
   const conceptProgress = useMemo(() => summarizeConceptProgress(profile), [profile])
 
-  const startGeometryPractice = skill => navigate('/student/' + studentId + '/practice?mode=' + skill)
+  const startGeometryPractice = (skill, goal) => navigate('/student/' + studentId + '/practice?' + new URLSearchParams({ mode: skill, ...(goal ? { pilot: goal } : {}) }))
   const startConceptPractice = deckId => navigate('/student/' + studentId + '/concepts/' + deckId)
 
   const handleStudentLogout = () => {
@@ -492,6 +494,7 @@ function StudentHome() {
               operationMasteryBoards={operationMasteryBoards}
               onSelectLevel={startLevelPractice}
               geometryProgress={geometryProgress}
+              geometryPilot={geometryPilot}
               conceptProgress={conceptProgress}
               onStartGeometryPractice={startGeometryPractice}
               onStartConceptPractice={startConceptPractice}

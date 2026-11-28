@@ -200,6 +200,7 @@ export function usePracticeCoreActions({
     for (let attempt = 0; attempt < NEXT_PROBLEM_MAX_ATTEMPTS; attempt++) {
       const candidate = safeSelectProblem(profile, rules)
       if (!candidate) continue
+      if (candidate.metadata?.geometryPilot) { nextProblem = candidate; break }
       // The shuffled fluency rotation must reach every pair; novelty retries would discard required items.
       if (candidate.skill === 'number_bonds' && fluency?.lapRef.current) { nextProblem = candidate; break }
 

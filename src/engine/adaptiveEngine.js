@@ -12,6 +12,7 @@ import { getLowestUnmasteredLevel } from '../lib/studentProfile'
 import { chooseHiddenDecimalEvidence } from './hiddenDecimalPolicy'
 import { buildAbsenceWarmupDecision } from '../lib/sessionStartDecision'
 import { verifyNcmSourceContent } from '../lib/ncmProblemBank'
+import { geometryPilotAnswers, selectPilotTask } from '../domains/geometry/pilot.js'
 import { getGeometryLevel } from '../domains/geometry/progress.js'
 
 function inferSkillFromProblem(problem) {
@@ -124,8 +125,11 @@ function generateScopedProblem(profile, selection, options) {
   if (selection.domain.id === 'geometry') {
     const history = profile?.problemLog?.length ? profile.problemLog : profile?.recentProblems
     const [min, max] = selection.levelRange
-    const level = Math.max(min, Math.min(max, getGeometryLevel(history, selection.skill)))
-    return generateFromDomain(selection.domain, selection.skill, level, { recentGeometry: profile?.recentProblems })
+    const scope = options.geometryPilot
+    const task = selection.skill === 'geometry_plane' && scope && selectPilotTask({ ...scope,
+      answers: geometryPilotAnswers([profile?.problemLog, profile?.recentProblems]) })
+    const level = task ? 1 : Math.max(min, Math.min(max, getGeometryLevel(history, selection.skill)))
+    return generateFromDomain(selection.domain, selection.skill, level, { recentGeometry: profile?.recentProblems, geometryTaskId: task?.taskId })
   }
   const { level, startDecision } = sampleTrainingDecision(profile, selection, options)
   if (selection.domain.id === getDefaultDomainId()) {

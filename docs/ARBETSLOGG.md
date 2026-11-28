@@ -1,5 +1,9 @@
 # Arbetslogg
 
+## 2026-11-28 · VT som projektriktning
+
+Simon godkände begreppsklossar, VT-vägledd progression och en första sammanhängande pilot för cirkel och kvadrat. Beslut, öppna klarkriterier och nästa arbetsmoment finns i [Framsteg-planen](GEOMETRI_OCH_BEGREPP_FRAMSTEG_PLAN.md). Ny lokal arbetsgren från Gamma fc83be0. Den nya piloten är planerad.
+
 ## 2026-11-28: Pilot för begreppskort och övningar
 
 - Lärare kan skapa och dela **Räknesättens språk** och **Linje, stråle, sträcka och diagonal** via vanliga uppdrag. Eleven kan också öppna samma områden från sin startsida. Räknesätt använder sortering av färdiga uttryck, geometri använder befintliga bildfrågor och namnval utan tidströskel i piloten.

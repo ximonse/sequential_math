@@ -1,5 +1,9 @@
 # Arkitektur & Checklista för nya domäner
 
+## Begrepp och nya domäner
+
+Vid planering av begreppsträning används variationsteori som vägledning för lärandeobjekt, urval av jämförelser, återkoppling och belägg i Framsteg. Börja med [projektets VT-plan och kriterier för nya områden](docs/GEOMETRI_OCH_BEGREPP_FRAMSTEG_PLAN.md).
+
 ## Närvarotransport och checkpoint-ordning
 
 Lokal ändring 2026-11-07: startsidans närvaro använder `presence_checkpoint`

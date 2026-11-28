@@ -32,7 +32,7 @@ function OriginalAnswer({ answer }) {
 function hasRotationOmission(answer) {
   const targets = {
     'vt-square-rotation': ['vt-square-upright', 'vt-square-45'],
-    'vt-square-mix': ['vt-square-blue', 'vt-square-orange']
+    'vt-square-recovery': ['vt-square-large', 'vt-square-recovery']
   }
   const pair = targets[answer.values.geometryTaskId]
   return pair && !answer.correct && answer.studentAnswer === pair[0]

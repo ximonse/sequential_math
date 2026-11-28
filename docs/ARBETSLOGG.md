@@ -1,5 +1,13 @@
 # Arbetslogg
 
+## 2026-11-29 · Mall för VT-frågeföljder och omgjord pilot
+
+Simon beslutade att variationen ska ligga i uppgiftskonstruktionen, inte i appens text till eleven: återkopplingen håller samma nivå som vanlig träning och läraren står för den utvecklade. Mallen finns i docs/VT_FRAGEFOLJD.md med sex steg, fem bindande spärrar om hantverket och två vägledande om innehållet. Underlaget är två genomgångar av notebooken "VT och matematik", vid den andra 69 källor. Tre fynd ändrade mallen: samtidig visning av det som ska jämföras, inget rätt alternativ utpekat av ett ovidkommande drag, och distraktorer som täcker de kända felsätten. Ordningsregeln mjukades där källorna inte bär den: de fyra mönstren är analytiska kategorier, inte en obligatorisk fyrastegsmodell.
+
+Agentens eget fynd: kvadratens grundmål prövade inte kvadrat. Alla distraktorer var trianglar, så regeln "fyra hörn" räckte för klarsignal, och de två bästa kontrasterna låg i fördjupningen. Följden är omgjord: helhet, kontrast mot rektangel, kontrast mot romb i samma läge, sedan generalisering av läge och storlek som kontrollfrågor. Cirkeln fick ellipskontrasten flyttad in i grundmålet. Simons tröskel på två självständiga svar är oförändrad och ligger inom praxis i lektionsstudier.
+
+1 459 tester, produktionsbygge och fem robotar gröna med en arbetare, 0 regelbrott. Parkerat på Simons begäran: markeringen av ett otillräckligt svar, ocommittad i ../vt-parkerat med sitt robottest. Parkerat: elevutfall efter publicering.
+
 ## 2026-11-28 · Övertagen VT-pilot och robotsvitens utfall
 
 Claude tog över den avbrutna Codex-sessionen för cirkel och kvadrat, committade det färdiga arbetet som 06fbc4f och körde den bredare klickrobotsviten som aldrig blev avslutad. Nio robotar var röda med fyra parallella arbetare; åtta blev gröna med en arbetare och räknas som parallellfel. Det kvarvarande felet i assignment-targets var rött även på 5ac72b1 men grönt på master, och spårades till 98936d3 som avsiktligt bytte mottagaröversiktens text mot en kloss per uppdrag med Avaktivera. Robotens förväntan på den gamla texten uppdaterades till uppdragets titel och dess Avaktivera-knapp i mottagarraden. Appen var inte felaktig; roboten var inaktuell. Agentens eget val: stärka kontrollen i stället för att ta bort den. Simon beslutar om etiketten Uppdrag ska tillbaka. 1 459 tester, produktionsbygge och samtliga berörda robotar gröna med en arbetare, 0 regelbrott. Ingen visuell granskning gjord av Claude och ingen publicering. Parkerat: elevutfall efter publicering.

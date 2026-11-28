@@ -57,6 +57,8 @@ const figures = {
   'triangle-blue': ['Stor blå lutande triangel', colored(transform(polygon('25,100 65,22 133,102'), -15), blue)],
   'rectangle-matched': ['Avlång rektangel', '<rect x="15" y="28" width="130" height="74"/>'],
   'square-contrast': ['Vriden kvadrat', square(74, 25)],
+  'rhombus-upright': ['Romb utan räta hörn', polygon('31.5,29.832 105.5,29.832 128.5,100.168 54.5,100.168')],
+  'square-small-upright': ['Liten upprätt kvadrat', square(42)],
   'rhombus-matched': ['Sned romb utan räta vinklar', transform(polygon('31.5,29.832 105.5,29.832 128.5,100.168 54.5,100.168'), 25)],
   'square-small': ['Liten vriden kvadrat', square(42, 34)],
   'square-large': ['Stor upprätt kvadrat', square(93)],

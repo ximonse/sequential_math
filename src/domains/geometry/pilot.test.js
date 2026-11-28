@@ -22,11 +22,14 @@ describe('geometry concept pilot', () => {
     const profile = createStudentProfile('VT', 'Pilot')
     const scope = { goalId: 'square', frameId: 'first' }
     expect(submit(profile, scope).values.geometryTaskId).toBe('vt-square-start')
+    // The two contrasts come before the goal generalises position and size.
+    expect(submit(profile, scope).values.geometryTaskId).toBe('vt-square-sides')
+    expect(submit(profile, scope).values.geometryTaskId).toBe('vt-square-angles')
     expect(submit(profile, scope).values.geometryTaskId).toBe('vt-square-rotation')
     expect(summarizeGeometryPilot(profile).goals[1].cleared).toBe(false)
-    expect(submit(profile, scope).values.geometryTaskId).toBe('vt-square-mix')
+    expect(submit(profile, scope).values.geometryTaskId).toBe('vt-square-size')
     expect(summarizeGeometryPilot(profile).goals[1]).toMatchObject({ cleared: true, reviewed: false })
-    expect(submit(profile, scope).values.geometryTaskId).toBe('vt-square-sides')
+    expect(submit(profile, scope).values.geometryTaskId).toBe('vt-square-sort')
     expect(submit(profile, { ...scope, frameId: 'later' }).values.geometryTaskId).toBe('vt-square-later')
     expect(summarizeGeometryPilot(profile).goals[1]).toMatchObject({ cleared: true, reviewed: true })
     expect(summarizeGeometryPilot(JSON.parse(JSON.stringify(profile))).goals[1].reviewed).toBe(true)
@@ -36,9 +39,9 @@ describe('geometry concept pilot', () => {
     const profile = createStudentProfile('VT', 'Pilot')
     const scope = { goalId: 'circle', frameId: 'first' }
     submit(profile, scope)
+    submit(profile, scope)
     const partial = submit(profile, scope, false)
     expect(partial.correct).toBe(false)
-    submit(profile, scope)
     profile.problemLog.push({ ...partial, observationId: 'repeated', timestamp: partial.timestamp + 10,
       correct: true, studentAnswer: encodeGeometrySelection(['vt-circle-small', 'vt-circle-large']) })
     expect(geometryPilotAnswers([profile.problemLog, profile.recentProblems])).toHaveLength(4)

@@ -4,21 +4,21 @@ import { pilotQuestions as q } from './pilotQuestions.js'
 export const geometryPilotGoals = {
   circle: {
     label: 'Cirkel',
-    goal: 'Jag kan hitta cirklar även när storlek, färg och plats ändras.',
-    shown: 'Du har hittat cirklar i olika storlekar bland figurer med hörn.',
-    deepen: 'Jämför med en ellips',
-    base: [q.circleStart, q.circleSize, q.circleMix],
-    deeper: [q.circleDistance, q.circleSort],
+    goal: 'Jag kan hitta cirklar även när de är olika stora, och skilja dem från ellipser.',
+    shown: 'Du har hittat cirklar i olika storlekar och skilt dem från ellipser.',
+    deepen: 'Sortera blandade figurer',
+    base: [q.circleStart, q.circleDistance, q.circleSize],
+    deeper: [q.circleSort],
     recovery: q.circleRecovery,
     later: q.circleLater
   },
   square: {
     label: 'Kvadrat',
-    goal: 'Jag kan hitta kvadrater även när de är olika stora eller vridna.',
-    shown: 'Du har hittat upprätta och vridna kvadrater i olika storlekar.',
+    goal: 'Jag kan hitta kvadrater på lika långa sidor och räta hörn, hur stora och vridna de än är.',
+    shown: 'Du har skilt kvadraten från rektangel och romb, och hittat den upprätt och vriden.',
     deepen: 'Jämför fyrhörningar',
-    base: [q.squareStart, q.squareRotation, q.squareMix],
-    deeper: [q.squareSides, q.squareAngles, q.squareSort, geometryQuestionById['rectangle-contrast-square']],
+    base: [q.squareStart, q.squareSides, q.squareAngles, q.squareRotation, q.squareSize],
+    deeper: [q.squareSort, geometryQuestionById['rectangle-contrast-square']],
     recovery: q.squareRecovery,
     later: q.squareLater
   }
@@ -27,7 +27,7 @@ export const geometryPilotGoals = {
 export const geometryPilotAssignments = {
   'basics-v1': {
     label: 'Plana figurer – grunder',
-    tasks: [q.circleStart, q.squareStart, q.circleSize, q.squareRotation, q.circleMix, q.squareMix]
+    tasks: [q.circleStart, q.squareStart, q.circleDistance, q.squareSides, q.squareAngles, q.circleSize]
   },
   'circle-v1': { label: 'Cirkel – grundmål', tasks: geometryPilotGoals.circle.base },
   'square-v1': { label: 'Kvadrat – grundmål', tasks: geometryPilotGoals.square.base },
@@ -77,7 +77,10 @@ export function summarizePilotGoal(id, answers, frameId = '') {
     if (!attempts.has(taskId(answer))) attempts.set(taskId(answer), answer)
   }
   const first = task => attempts.get(task.taskId)
-  const [intro, ...checks] = goal.base
+  // The two last base questions carry the clear signal. The contrasts before them
+  // have to be met first, so an irrelevant trait is never generalised too early.
+  const intro = goal.base[0]
+  const checks = goal.base.slice(-2)
   const originals = checks.map(first).filter(answer => answer?.correct)
   const review = first(goal.later)
   const completed = originals.length === 2

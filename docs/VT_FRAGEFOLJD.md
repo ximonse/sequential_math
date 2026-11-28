@@ -52,16 +52,27 @@ agenten säga det rakt ut i stället för att bygga vidare.
 
 ### Bindande
 
-Dessa rör hantverket. De kräver inget omdöme om vilken aspekt som är kritisk och
-kan därför kontrolleras utan elevsvar.
+Dessa rör hantverket och kan kontrolleras utan elevsvar.
 
 | # | Spärr | Nej-tecken |
 |---|---|---|
-| S1 | Varje kontrastpar varierar exakt en dimension; allt annat hålls lika | Paret skiljer i form, storlek och färg samtidigt |
-| S3 | Kontrast före generalisering. Läge, storlek och färg hålls konstanta tills de definierande aspekterna är separerade | Läget varieras innan eleven vet vad figuren är |
+| S1 | Varje kontrastpar varierar exakt en dimension. Allt annat hålls lika: storlek, läge, färg, linjetjocklek, bakgrund och layout | Paret skiljer i form, storlek och färg samtidigt |
+| S3 | Ett ovidkommande drag generaliseras inte innan det definierande draget är urskilt | Läget varieras innan eleven vet vad figuren är |
 | S5 | Fusion sist, aldrig före aspekterna urskilts var för sig | Flera aspekter samtidigt i en tidig fråga |
-| S6 | Varje distraktor har en utskriven elevtolkning: "väljs av en elev som tror X" | Distraktorer valda för att se rimliga ut |
+| S6 | Distraktorerna täcker de kända felsätten, och varje distraktor har en utskriven elevtolkning: "väljs av en elev som tror X" | Distraktorer valda för att se rimliga ut |
 | S7 | Återkopplingstexten är sann som definition, inte bara om de visade figurerna | "Kvadraten har fyra hörn, trianglarna tre" |
+| S9 | Alternativ som ska jämföras visas samtidigt på skärmen | Figurerna kommer efter varandra, så eleven måste minnas den förra |
+| S10 | Inget rätt alternativ pekas ut av ett ovidkommande drag | De rätta är de enda fyrhörningarna, de största eller de enda färgade |
+
+**Om S3 och ordningen.** Kontrast före generalisering är en stark
+utgångspunkt, inte en lag. Källorna är uttryckliga: de fyra mönstren är
+analytiska kategorier, inte en obligatorisk fyrastegsmodell, och lärare rör sig
+i praktiken fram och tillbaka mellan kontrast och generalisering när elevsvar
+visar vad som behövs. Det bindande är smalare: generalisera inte ett
+ovidkommande drag innan eleven kan tolka vad som hålls konstant. Rybergs
+derivatastudie visar varför — när representationsformen varierades för tidigt
+föll eleverna tillbaka på mekaniska regler, och först när den hölls invariant
+blev urskiljningen möjlig.
 
 ### Vägledande
 
@@ -76,22 +87,68 @@ Dessa rör innehållet. Simon avgör.
 den mot en annan kategori ska det stå varför det räcker. Valet får göras, men
 inte i tysthet.
 
+## Vad en klarsignal kan och inte kan bära
+
+Variationsteorin ger **ingen** siffra för hur många uppgifter en aspekt behöver
+prövas med. Det måste avgöras per lärandeobjekt. I empiriska lektionsstudier
+är praxis ett till tre uppgifter per kritisk aspekt, vilket är den ram Simons
+tröskel på två självständiga svar ligger inom.
+
+Falska positiva är ett erkänt problem i hela fältet. Eleven kan svara rätt
+genom gissning, uteslutning eller en ovidkommande ledtråd. Fard m.fl. (2026)
+hanterar det med diagnostiska klassificeringsmodeller som räknar in gissning
+och slarv statistiskt; appen har inget sådant och ska därför inte påstå
+behärskning, bara att eleven svarat rätt på de uppgifter som getts.
+
+Ett felval är däremot ofta informativt: eleven har sällan gissat, utan har
+urskilt en annan dimension än den avsedda. Mönster i felval är det som visar
+vilken. Det är lärarens underlag, och pilotens egentliga syfte.
+
 ## Vad forskningen säger, kort
 
-Underlaget är genomgången 2026-11-28 i notebooken "VT och matematik".
+Underlaget är genomgången 2026-11-28 och 2026-11-29 i notebooken "VT och
+matematik", vid den andra genomgången 69 källor.
 
 - **Kontrast mot en annan kategori öppnar bara den överordnade dimensionen.**
   Kvadrat mot trianglar låter eleven urskilja "fyrhörning", inget om kvadrat.
   För det krävs kvadrat mot rektangel (sidlängden varierar, räta vinklar
   invarianta) och kvadrat mot romb (vinklarna varierar, sidlängden invariant).
-- **Kontrast måste föregå generalisering** (Marton 2015). Under kontrasten hålls
-  läge, storlek och färg konstanta. Marton (2009) ger hela sekvensen: helhet,
-  kontrast, generalisering, fusion.
+- **Ordningen kontrast, generalisering, fusion är en heuristik.** Teoretiskt
+  postuleras kontrast före generalisering som nödvändigt villkor, men
+  empiriskt är det en designprincip, inte en bevisad lektionsordning. Marton
+  och Lo beskriver också en inledande fusion: eleven möter helheten först.
+- **Att variera fel aspekt tidigt kan stjälpa begreppsbildningen** (Ryberg).
 - **För mycket variation samtidigt gör att ingenting urskiljs.**
-- **Rätt svar på flerval är svagt belägg.** Ryberg (2014): 44 av 45 elever valde
-  rätt alternativ men en stor del kunde inte motivera varför. Kullberg (2010):
-  att bara nämna eller visa en kritisk aspekt ger inte samma effekt som att
-  eleven själv får erfara variationen.
+- **Eleven öppnar ofta andra dimensioner än den avsedda.** Det är regel, inte
+  undantag. Eleven handlar rationellt utifrån det hon uppfattar som
+  meningsfullt, och fastnar lätt vid det visuellt framträdande. I Lius
+  förtest valde 48 procent av eleverna ett visst felaktigt alternativ enbart
+  för att två delar såg lika ut.
+- **Rätt svar på flerval är svagt belägg.** Ryberg (2014): 44 av 45 elever
+  valde rätt alternativ men en stor del kunde inte motivera varför.
+  Kullberg (2010): att bara nämna eller visa en kritisk aspekt ger inte samma
+  effekt som att eleven själv får erfara variationen.
+- **Effektstorlekar finns men underlaget är smalt.** Kullbergs
+  interventionsstudier: d = 1,55 för en design mot d = 0,59 för en annan på
+  samma innehåll. Fältet saknar storskaliga randomiserade studier; det mesta
+  är lektionsstudier i enskilda klasser med korttidseftertest.
+
+### Digitala miljöer
+
+Källorna om digital undervisning gäller dynamiska geometrimiljöer och
+datorstöd **med en lärare närvarande**. För sådana miljöer rekommenderas
+strikt kontroll över variant och invariant, samtidig visning av det som ska
+jämföras, och distraktorer byggda på kända missuppfattningar.
+
+Det som inte finns studerat: en app där eleven tränar själv på bildfrågor med
+flervalsalternativ och enbart automatisk rättning. Om elever kan utveckla ny
+begreppsförståelse enbart genom att klicka på alternativ och få rätt eller fel
+tillbaka är **inte undersökt** i materialet. Binär rättning säger bara att ett
+val var fel, aldrig vilken aspekt eleven feltolkade.
+
+Det är skälet till arbetsdelningen: appen bär variationen i uppgifterna och
+samlar felmönstret, läraren står för den utvecklade återkopplingen.
+
 - **Inte belagt i källorna:** termen prototypberoende och exemplet att en vriden
   kvadrat kallas romb. Repots `GEOMETRI_TRANING_UPPDRAG.md` hänvisar till Fujita
   (2012) för det. Rybergs studie gällde gymnasieelever och grafer.

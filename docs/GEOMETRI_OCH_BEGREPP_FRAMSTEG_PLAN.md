@@ -8,6 +8,10 @@ Det här avsnittet styr fortsatt utveckling. Etapp 1 och den tidigare kvadrat–
 
 ### När ett nytt begrepp eller en domän planeras
 
+Mall, spärrar och forskningsunderlag för själva frågeföljden finns i
+[Variationsteori i appens frågeföljder](VT_FRAGEFOLJD.md). Punkterna nedan är
+projektriktningen; mallen är arbetsgången.
+
 1. Formulera lärandeobjektet med elevens ord. Vad ska eleven kunna känna igen, skilja åt eller benämna? Välj en egen kloss när målet går att öva och följa upp. När jämförelsen är själva målet kan flera begrepp höra ihop, exempelvis linje, stråle och sträcka.
 2. Ange vilken egenskap eleven kan behöva urskilja. Beskriv en tydlig första kontrast, vilka egenskaper som hålls lika och vilka som varierar. Pröva antagandet mot elevsvaren och justera exemplen.
 3. I quizappen ligger fokus på variationsmönstren kontrast, separation, generalisering och fusion. I Sequential vägleder Martons sekvens utformningen av pass och områden. Möt helheten, gör en skillnad möjlig att urskilja genom kontrast och separation, generalisera med nya exempel och återvänd till helheten där flera egenskaper behöver användas tillsammans. Kontrast kan återkomma när målet fördjupas. Låt innehållet avgöra frågeformat och antal steg.

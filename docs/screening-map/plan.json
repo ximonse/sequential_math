@@ -4413,6 +4413,43 @@
           "done": true
         }
       ]
+    },
+    {
+      "id": "pupil-home-structure",
+      "title": "Elevens startsida: skilj utdelat från självvalt",
+      "area": "Elevflöde",
+      "purpose": "Eleven ska se vad läraren bett om, vad hon kan välja själv och hur det gått — som tre skilda frågor, inte som trettio likadana knappar.",
+      "status": "Föreslaget",
+      "kind": "plan",
+      "issue": "",
+      "decision": "Inget beslut fattat. Simon bad om uppritning före bygge.",
+      "acceptance": "Varje träningsform startas från exakt ett ställe. Att göra visas bara när något är utdelat. Framsteg visar samma siffror som i dag.",
+      "next": "Simon tar ställning till indelningen och till om Framsteg ska kunna starta träning.",
+      "evidence": "Räknat på en verklig skärmdump 2026-11-29: en elev utan utdelade uppdrag möter över trettio sätt att starta träning. Tre i toppen, sju i Välj annan träning och tjugotvå i Se mina framsteg, varav tolv nivårutor. Geometri finns på tre ställen och begrepp på två. Framsteg innehåller fler ingångar än träningsmenyn. Mina uppdrag syns inte alls när inget är utdelat, så gränsen mellan utdelat och självvalt saknas. Plan och klickbar skiss i docs/ui-reference/. Skissen provad i webbläsare, inga konsolfel. Ingen appkod ändrad.",
+      "requires": [],
+      "affects": [],
+      "tasks": [
+        {
+          "id": "sketch",
+          "text": "Skriftligt förslag och klickbar skiss",
+          "done": true
+        },
+        {
+          "id": "choice",
+          "text": "Simon avgör om Framsteg får starta träning",
+          "done": false
+        },
+        {
+          "id": "build",
+          "text": "Bygg de tre delarna",
+          "done": false
+        },
+        {
+          "id": "verify",
+          "text": "Varje träningsform nås från ett ställe; siffrorna oförändrade",
+          "done": false
+        }
+      ]
     }
   ],
   "edges": [

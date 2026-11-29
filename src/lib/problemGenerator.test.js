@@ -18,11 +18,14 @@ describe('problemGenerator exact division', () => {
     expect(levels.includes(2)).toBe(true)
   })
 
+  // De svaraste divisionsmallarna. Tva- och tresiffriga namnare togs bort
+  // 2026-11-29; hogsta svarighet ar nu ensiffrig namnare eller en tiopotens.
   const templateIds = [
-    'div_3d_2d_guided',
-    'div_3d_2d_full',
-    'div_4d_2d_full',
-    'div_4d_3d_full'
+    'div_4d_1d_easy',
+    'div_by_ten',
+    'div_4d_1d_full',
+    'div_by_hundred',
+    'div_by_thousand'
   ]
 
   for (const templateId of templateIds) {

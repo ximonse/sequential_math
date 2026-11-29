@@ -29,13 +29,21 @@ Mastery räknas idag per `operation + nivå`, inte per template eller delmoment.
 | Addition | L1--2 ental utan/med tiotalsövergång; L3--4 1+2; L5--6 2+2; L7--8 1+3; L9--10 2+3; L11--12 3+3, parvis utan/med övergång. | Decimaluppgifter ligger parallellt på L4/5, L7/8 och L10/12. Heltal och decimaler kan därför ge samma mastery. |
 | Subtraktion | L1 utan lån; L2 första lån; L3--4 2-1; L5--6 2-2; L7--8 3-1; L9--10 3-2; L11--12 3-3, parvis utan/med lån. | L2 beskrivs som 1-1 men använder faktiskt 11--18 minus ental. Decimaler ligger parallellt på L4/5, L7/8 och L10/12. |
 | Multiplikation | L1--4 tabellfakta; L5--6 1x2 siffror; L7--9 2x2; L10 1x3; L11--12 2x3. | Decimaler delar flera nivåer. 10--12-tabeller finns bara i separat tabellövning. Tabellövning skriver idag mastery-faktum för multiplikationsnivå med samma tal som tabellen, trots bara en avslutad övning. |
-| Division | L1--3 exakta tabellfakta; L4--5 2/1 siffror; L6--7 3/1; L8--9 3/2; L10--11 4/2; L12 4/3. | L1--3 metadata säger ensiffrig dividend fast constraints tillåter tvåsiffriga tal. “Guidad” L8/L10 är bara en label. Rest, decimal/bråk, representations- och textuppgifter saknas avsiktligt. |
+| Division | L1--3 exakta tabellfakta; L4--5 2/1 siffror; L6--7 3/1; L8 4/1; L9 delat med 10; L10 4/1 stora tal; L11 delat med 100; L12 delat med 1000. | L1--3 metadata säger ensiffrig dividend fast constraints tillåter tvåsiffriga tal. “Guidad” L8/L10 är bara en label. Rest, decimal/bråk, representations- och textuppgifter saknas avsiktligt. |
 
 ### Kontrakt som ska gälla efter steg 4
 
 - En nivå kan ha flera templates bara när de testar samma uttryckliga kompetens. Annars ska de ha egna delmoment och egen evidens.
 - Decimaler/positionsvärde och tabellflyt ska ha egen evidensmodell innan de påverkar aritmetikens nivåöversikt.
 - Nästa kodsteg flyttar urval och evidensmodell; templates skrivs inte om i förväg.
+
+## Beslut: division stannar vid ensiffrig nämnare
+
+Simon 2026-11-29: högsta svårigheten i division är en ensiffrig nämnare. Tiopotenserna 10, 100 och 1000 får förekomma och är utspridda mellan nivåerna, så trappan fortsätter stiga i täljaren utan att nämnaren växer. Två- och tresiffriga nämnare på nivå 8 till 12 är borttagna.
+
+Äldre elevsvar på de nivåerna motsvarar därför inte dagens innehåll. Simon har godtagit det uttryckligen: så få elever har nått dit att statistiken inte påverkas märkbart.
+
+Spärr: `src/data/templates/divisionLevels.test.js` genererar sextio uppgifter per nivå 8 till 12 och kräver ensiffrig nämnare eller en tiopotens, samt att varje uppgift går jämnt ut.
 
 ## Fastställt beslut
 

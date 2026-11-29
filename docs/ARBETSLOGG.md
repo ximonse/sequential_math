@@ -1,5 +1,15 @@
 # Arbetslogg
 
+## 2026-11-29 · Division stannar vid ensiffrig nämnare
+
+Simons beslut. Nivå 8 till 12 hade två- och tresiffriga nämnare och är omgjorda: 8 fyrsiffrig delat med ensiffrig, 9 delat med 10, 10 fyrsiffrig med stora tal, 11 delat med 100, 12 delat med 1000. Tiopotenserna är utspridda så trappan fortsätter stiga i täljaren utan att nämnaren växer.
+
+Äldre elevsvar på de nivåerna motsvarar inte dagens innehåll. Simon har uttryckligen godtagit det.
+
+Agentens egna fynd under bygget: jag skrev först ett fält multipleOf i mallarna som generatorn inte känner till och tyst hade ignorerat. Det är borttaget; exact_division gör redan jobbet, vilket provet bekräftade. Fyra befintliga tester pekade på de borttagna mallarna och pekar nu på de nya.
+
+Ny spärr: divisionLevels.test.js genererar sextio uppgifter per nivå 8 till 12 och kräver ensiffrig nämnare eller tiopotens, och att varje uppgift går jämnt ut. 1 470 tester, bygge och 22 robotar gröna.
+
 ## 2026-11-29 · Framsteg blir resultatvy, träningen samlas i menyn
 
 Simons punkt 1 och 2. Begreppsmålens startknappar flyttade från Framsteg till Välj annan träning, och Öva-knapparna för geometri och begrepp togs bort där eftersom samma områden redan fanns i menyn. Varje träningsform nås nu från ett ställe. Nivårutorna är orörda; de är ingen dubblett.

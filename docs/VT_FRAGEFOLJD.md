@@ -153,6 +153,31 @@ samlar felmönstret, läraren står för den utvecklade återkopplingen.
   kvadrat kallas romb. Repots `GEOMETRI_TRANING_UPPDRAG.md` hänvisar till Fujita
   (2012) för det. Rybergs studie gällde gymnasieelever och grafer.
 
+## Källor
+
+Underlaget är Simons notebook [VT och matematik](https://notebooklm.google.com/notebook/49d6367f-126f-49fe-b102-e5cad471e998),
+genomgången 2026-11-28 (20 källor) och 2026-11-29 (69 källor). Notebooken är
+källan; listan nedan är de arbeten som slutsatserna ovan faktiskt vilar på.
+Gå tillbaka dit vid nästa område i stället för att lita på sammanfattningen.
+
+| Slutsats | Källa |
+|---|---|
+| Kontrast före generalisering som nödvändigt villkor | Marton, *Necessary Conditions of Learning* (2015) |
+| Sekvensen helhet, kontrast, generalisering, fusion | Marton (2009), återgiven hos Lo |
+| Kategorikontrast öppnar bara den överordnade dimensionen | Lo, *Variation Theory and the Improvement of Teaching and Learning* |
+| Mönstren är analytiska kategorier, inte en lektionsmodell | Mullo Cóndor, *Teaching Mathematics through Variation Theory: A Systematic Review of Empirical Evidence* |
+| Teorin ger ingen siffra för antal uppgifter per aspekt | Kullberg, Ingerman & Marton, *Planning and Analyzing Teaching* |
+| Att nämna en aspekt räcker inte; d = 1,55 mot d = 0,59 | Kullberg (2010), interventionsstudier |
+| 44 av 45 valde rätt utan att kunna motivera; fel variation tidigt stjälper | Ryberg (2014), licentiatstudie om derivata |
+| Diagnostiska klassificeringsmodeller mot falska positiva | Shokraiefard, Bach, Ingerman & Ryberg (2026), *IJLLS* 15(5), 17–32 |
+| Flerval kan prickas av ren tur; 48 % valde fel alternativ på formlikhet | Liu, *Fitting Shapes*, åk 4 Hongkong |
+| Barn väljer rektangeln och motiverar med "fyra sidor" | Mendoza Salvatierra & Engström Fedorina, förskolestudie |
+| Kvadrat mot romb kräver att räta vinklar är urskilda | Tebano Ahlquist & Gynther (2020), Montessori |
+| Prototypberoende och vridna figurer | Fujita (2012), via `GEOMETRI_TRANING_UPPDRAG.md` |
+
+Några titlar och årtal är hämtade ur notebookens sammanfattningar och inte
+kontrollerade mot fulltext. Kontrollera före citering i uppsats eller liknande.
+
 ## Vem beslutar vad
 
 En kritisk aspekt är en hypotes tills elevsvar styrker den. Agenten tar fram och

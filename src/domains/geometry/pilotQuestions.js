@@ -3,6 +3,8 @@ import { figureRef } from '../arithmetic/screeningFigures.js'
 const squarePrompt = 'Markera alla kvadrater.'
 const circlePrompt = 'Markera alla cirklar.'
 const squareOne = 'Vilken figur är en kvadrat?'
+const rectanglePrompt = 'Markera alla rektanglar.'
+const rectangleFeedback = 'Rektangeln har fyra räta hörn.'
 const squareFeedback = 'Kvadraten har fyra lika långa sidor och fyra räta hörn.'
 
 function question(id, concept, promptSv, figures, correctIndexes, explanationSv) {
@@ -53,6 +55,29 @@ export const pilotQuestions = {
     'Cirklarna har lika långt från mitten till kanten. Ellipsen är utdragen och åttahörningen har raka sidor.'),
   squareRecovery: question('square-recovery', 'square', squarePrompt,
     ['rhombus-equal-sides', 'vt-square-recovery', 'rectangle-standard', 'vt-square-large'], [1, 3], squareFeedback),
+  // Rektangel. Den enda kritiska aspekten är fyra räta hörn; sidornas längd är
+  // ovidkommande, vilket är just varför kvadraten också är en rektangel.
+  rectangleStart: question('rectangle-start', 'rectangle', 'Vilken figur är en rektangel?',
+    ['triangle-standard', 'vt-rectangle-wide', 'circle-standard', 'pentagon-standard'], [1],
+    rectangleFeedback),
+  rectangleAngles: question('rectangle-angles', 'rectangle', 'Vilken figur är en rektangel?',
+    ['vt-parallelogram-matched', 'vt-rectangle-wide'], [1],
+    'Båda har två långa och två korta sidor, lika långa. Rektangeln har också fyra räta hörn.'),
+  rectangleSides: question('rectangle-sides', 'rectangle', rectanglePrompt,
+    ['vt-rectangle-wide', 'vt-rhombus-upright', 'vt-square-upright', 'vt-parallelogram-matched'], [0, 2],
+    'Sidornas längd avgör inte. Kvadraten har också fyra räta hörn och är därför en rektangel.'),
+  rectangleRotation: question('rectangle-rotation', 'rectangle', rectanglePrompt,
+    ['vt-rectangle-wide', 'rhombus-rotated', 'rectangle-rotated', 'parallelogram-rotated'], [0, 2],
+    rectangleFeedback),
+  rectangleSort: question('rectangle-sort', 'rectangle', rectanglePrompt,
+    ['rhombus-equal-sides', 'rectangle-small', 'parallelogram-standard', 'vt-square-upright', 'rectangle-rotated'], [1, 3, 4],
+    'Räta hörn avgör. Storlek, läge och sidornas längd gör ingen skillnad.'),
+  rectangleRecovery: question('rectangle-recovery', 'rectangle', rectanglePrompt,
+    ['parallelogram-standard', 'vt-rectangle-wide', 'rhombus-standard', 'rectangle-small'], [1, 3],
+    rectangleFeedback),
+  rectangleLater: question('rectangle-later', 'rectangle', rectanglePrompt,
+    ['rectangle-small', 'parallelogram-rotated', 'vt-square-upright', 'rhombus-rotated'], [0, 2],
+    rectangleFeedback),
   squareReview: question('square-review', 'square', squareOne,
     ['rhombus-equal-sides', 'rectangle-rotated', 'vt-square-review', 'quadrilateral-irregular'], [2],
     'Kvadraten har fyra lika långa sidor och fyra räta vinklar även när den vrids.')

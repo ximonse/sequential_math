@@ -21,6 +21,16 @@ export const geometryPilotGoals = {
     deeper: [q.squareSort, geometryQuestionById['rectangle-contrast-square']],
     recovery: q.squareRecovery,
     later: q.squareLater
+  },
+  rectangle: {
+    label: 'Rektangel',
+    goal: 'Jag kan hitta rektanglar på fyra räta hörn, hur långa sidorna än är och hur den än ligger.',
+    shown: 'Du har skilt rektangeln från parallellogrammet och sett att kvadraten också är en rektangel.',
+    deepen: 'Sortera fyrhörningar',
+    base: [q.rectangleStart, q.rectangleAngles, q.rectangleSides, q.rectangleRotation],
+    deeper: [q.rectangleSort],
+    recovery: q.rectangleRecovery,
+    later: q.rectangleLater
   }
 }
 
@@ -31,7 +41,8 @@ export const geometryPilotAssignments = {
   },
   'circle-v1': { label: 'Cirkel – grundmål', tasks: geometryPilotGoals.circle.base },
   'square-v1': { label: 'Kvadrat – grundmål', tasks: geometryPilotGoals.square.base },
-  'square-review-v1': { label: 'Vridna kvadrater – riktad uppföljning', tasks: [q.squareReview] }
+  'square-review-v1': { label: 'Vridna kvadrater – riktad uppföljning', tasks: [q.squareReview] },
+  'rectangle-v1': { label: 'Rektangel – grundmål', tasks: geometryPilotGoals.rectangle.base }
 }
 
 const goalTasks = Object.values(geometryPilotGoals).flatMap(goal => [...goal.base, ...goal.deeper, goal.recovery, goal.later])

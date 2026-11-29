@@ -3,7 +3,7 @@ import { selectNextProblemForProfile } from '../../engine/adaptiveEngine.js'
 import { addProblemResult, createStudentProfile } from '../../lib/studentProfile.js'
 import { decodeAssignmentPayload, encodeAssignmentPayload } from '../../lib/assignments.js'
 import { buildTrainingContext } from '../../lib/trainingContext.js'
-import { encodeGeometrySelection } from './questions.js'
+import { encodeGeometrySelection, geometryQuestionById } from './questions.js'
 import { geometryPilotAnswers, geometryPilotAssignmentInput, selectPilotTask, summarizeGeometryPilot } from './pilot.js'
 
 const rules = geometryPilot => ({ allowedTypes: ['geometry_plane'], geometryPilot })
@@ -48,6 +48,34 @@ describe('geometry concept pilot', () => {
     expect(summarizeGeometryPilot(profile).goals[0].cleared).toBe(false)
     expect(submit(profile, scope).values.geometryTaskId).toBe('vt-circle-recovery')
     expect(summarizeGeometryPilot(profile).goals[0].cleared).toBe(true)
+  })
+
+  it('clears the rectangle on right angles, with side length and position as the generalisations', () => {
+    const profile = createStudentProfile('VT', 'Pilot')
+    const scope = { goalId: 'rectangle', frameId: 'first' }
+    const goal = () => summarizeGeometryPilot(profile).goals.find(item => item.id === 'rectangle')
+    expect(submit(profile, scope).values.geometryTaskId).toBe('vt-rectangle-start')
+    // The contrast against a parallelogram with the same side lengths comes first.
+    expect(submit(profile, scope).values.geometryTaskId).toBe('vt-rectangle-angles')
+    expect(submit(profile, scope).values.geometryTaskId).toBe('vt-rectangle-sides')
+    expect(goal().cleared).toBe(false)
+    expect(submit(profile, scope).values.geometryTaskId).toBe('vt-rectangle-rotation')
+    expect(goal()).toMatchObject({ cleared: true, reviewed: false })
+    expect(submit(profile, scope).values.geometryTaskId).toBe('vt-rectangle-sort')
+    expect(submit(profile, { ...scope, frameId: 'later' }).values.geometryTaskId).toBe('vt-rectangle-later')
+    expect(goal().reviewed).toBe(true)
+  })
+
+  it('counts the square as a rectangle and keeps the parallelogram out', () => {
+    const [sides, rotation] = ['rectangle-sides', 'rectangle-rotation']
+      .map(id => geometryQuestionById['vt-' + id])
+    // Side length is irrelevant for a rectangle, so the square belongs.
+    expect(sides.correctOptionIds).toContain('vt-square-upright')
+    expect(sides.correctOptionIds).not.toContain('vt-parallelogram-matched')
+    expect(sides.correctOptionIds).not.toContain('vt-rhombus-upright')
+    // Position is irrelevant too.
+    expect(rotation.correctOptionIds).toContain('rectangle-rotated')
+    expect(rotation.correctOptionIds).not.toContain('parallelogram-rotated')
   })
 
   it('keeps the chosen assignment version and a fixed question order across resume and reactivation', () => {

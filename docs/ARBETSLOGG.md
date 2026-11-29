@@ -1,5 +1,13 @@
 # Arbetslogg
 
+## 2026-11-29 · Rektangeln som eget begreppsmål
+
+Första begreppet byggt med mallen från grunden. Riktad forskningskoll först: inklusionshierarkin mellan fyrhörningar är **obelagd** i de 69 källorna, men parallellitet pekas ut som överordnad kritisk aspekt, och Montessori-sekvensen fyrhörning, parallelltrapets, parallellogram, rektangel och romb, kvadrat är belagd för att särskilja figurerna — inte för att etablera inklusion. Teoretiskt ska de enskilda figurerna urskiljas före hierarkin.
+
+Rektangelns enda kritiska aspekt är fyra räta hörn. Sidornas längd är ovidkommande, vilket är just därför kvadraten också är en rektangel. Följden: helhet, kontrast mot ett parallellogram med samma sidlängder där bara vinklarna skiljer, sedan generalisering över sidlängd (där kvadraten kommer in) och över läge som de två kontrollfrågorna, och fusion sist. Två nya figurer: en avlång rektangel 110 x 74 och ett parallellogram med samma sidlängder och samma lutning som den befintliga romben, så det kan bära både vinkelkontrasten och rombens kommande sidlängdskontrast.
+
+1 459 tester inklusive två nya för rektangeln, bygge och åtta robotar gröna med en arbetare, 0 regelbrott. Visuellt granskat: kontrasten och inklusionsfrågan. Romb, parallellogram och parallelltrapets återstår i familjen.
+
 ## 2026-11-29 · Preview beställd för VT-piloten
 
 Grenen pushad och PR #54 öppnad som utkast. Preview byggd på Vercel-projektet sekvens, dpl_HNSoushJAxrgRgK7FDaSCJi2GukH, READY för e7b197f, utan --prod. Stående grenadress: sekvens-git-codex-vt-begreppsprogression-ximonses-projects.vercel.app. Ingen bestående .vercel-länk skapades. Produktionen står kvar på 1920324.

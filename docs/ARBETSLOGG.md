@@ -1,5 +1,17 @@
 # Arbetslogg
 
+## 2026-11-29 · Klassflaggor och infoknappar i uppdragspanelen
+
+Simon såg att Simonelev visade geometri, begrepp och Fokuspunkten utan att något delats ut. Orsak: talbild hade klassflagga, de tre andra hade ingen. De följer nu samma kedja och syns inte förrän läraren kryssat i dem. Avslaget område tar bort hela avsnittet i Framsteg, inte bara innehållet.
+
+Agentens eget val: Fokuspunkten behålls när klasskonfigurationen inte gick att läsa. Robotkontrollen focus.robot.js:258 skyddar att den finns vid 503, och den regeln behölls i stället för att skrivas om. Döljs alltså bara när vi vet att den är avslagen. Simon kan vända på det.
+
+Uppdragspanelen: Begrepp och Geometri fick infoknappar, geometritexten säger att delområden och grundmål är två olika saker. Uppläsningsvalet ligger inline i båda som i övriga boxar. Arbetsytor flyttad sist eftersom den är en inställning för flera uppdragstyper, inte en egen innehållstyp.
+
+Robotarna föll två gånger och hittade båda felen: först 17 av 17 när null skickades till framstegskortet, sedan en på fokuskonflikten. 17 robotar, 1 463 tester och bygge gröna, 0 regelbrott.
+
+Parkerat enligt Simon: spökuppdraget i elevens lista, utdelning av Fokuspunkten som uppdrag och i fri träning, att Simonelev inte går att spara i en annan klass, och uppritningen av startsidan och uppdragsvyn.
+
 ## 2026-11-29 · Preview ombyggd med rektangel och romb
 
 På Simons begäran. dpl_BwKzRGiBK7qfJShyZyHAdG9Q6WcZ, READY för ff4d0d9 i Vercel-projektet sekvens, utan prod-flaggan. Stående grenadress oförändrad. Den skarpa driften står kvar på 1920324 och berördes inte. Inloggad provning återstår.

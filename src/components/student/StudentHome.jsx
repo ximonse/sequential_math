@@ -116,13 +116,24 @@ function StudentHome() {
 
   const classId = String(profile?.classId || '')
   const enabledOperations = classConfig.classId === classId ? classConfig.operations : null
+  // Inget visas för eleven som läraren inte slått på för klassen. Kräver att
+  // konfigurationen är läst för rätt klass, så inget blinkar fram innan svaret kommit.
+  const classFlag = name => classId !== '' && classConfig.classId === classId && classConfig[name] === true
+  // Gick konfigurationen inte att läsa vet vi inte vad som är påslaget. Då behålls
+  // Fokuspunkten, som är en lugnande aktivitet och inte ska falla bort vid ett
+  // nätverksfel. Under laddning är operations null; vid fel är den en tom lista.
+  const classConfigFailed = classConfig.classId === classId && classConfig.ready !== true
+    && Array.isArray(classConfig.operations) && classConfig.operations.length === 0
   useEffect(() => {
     if (!classId) { setClassConfig({ classId: '', operations: STANDARD_OPERATIONS, ready: true }); return }
     let active = true
     setClassConfig({ classId, operations: null })
     fetch(`/api/class-config?classId=${encodeURIComponent(classId)}`)
       .then(r => { if (!r.ok) throw new Error('Class config unavailable'); return r.json() })
-      .then(data => { if (active) setClassConfig({ classId, ready: true, operations: normalizeClassOperations(data?.enabledOperations), talbildEnabled: data?.talbildEnabled === true, assignmentPayload: String(data?.activeAssignmentPayload || '') }) })
+      .then(data => { if (active) setClassConfig({ classId, ready: true, operations: normalizeClassOperations(data?.enabledOperations), talbildEnabled: data?.talbildEnabled === true,
+        geometryEnabled: data?.geometryEnabled === true, conceptEnabled: data?.conceptEnabled === true,
+        focusEnabled: data?.focusEnabled === true,
+        assignmentPayload: String(data?.activeAssignmentPayload || '') }) })
       .catch(() => { if (active) setClassConfig({ classId, operations: [] }) })
     return () => { active = false }
   }, [classId])
@@ -414,7 +425,7 @@ function StudentHome() {
           </div>
         </div>
         <FloatingNotices><StudentSyncStatus status={syncStatus} /></FloatingNotices>
-        <button onClick={() => setFocusOpen(true)} className="mb-4 w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-left font-semibold text-gray-800 focus-visible:outline-2 focus-visible:outline-gray-800">Fokuspunkten – 2 min<span className="mt-1 block text-sm font-normal text-gray-500">Frivillig fokusuppvärmning</span></button>
+        {(classFlag('focusEnabled') || classConfigFailed) && <button onClick={() => setFocusOpen(true)} className="mb-4 w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-left font-semibold text-gray-800 focus-visible:outline-2 focus-visible:outline-gray-800">Fokuspunkten – 2 min<span className="mt-1 block text-sm font-normal text-gray-500">Frivillig fokusuppvärmning</span></button>}
 
         {diagnosticAssignments.length > 0 && <StudentDiagnosticCollections assignments={diagnosticAssignments} studentId={studentId} />}
 
@@ -479,10 +490,10 @@ function StudentHome() {
               onStartOperationPractice={startOperationPractice}
               getOperationLabel={getOperationLabel}
               operationProgress={operationProgress}
-              talbildEnabled={classId !== '' && classConfig.classId === classId && classConfig.talbildEnabled === true}
+              talbildEnabled={classFlag('talbildEnabled')}
               onStartTalbild={startTalbild}
-              onStartGeometryPractice={startGeometryPractice}
-              onStartConceptPractice={startConceptPractice}
+              onStartGeometryPractice={classFlag('geometryEnabled') ? startGeometryPractice : undefined}
+              onStartConceptPractice={classFlag('conceptEnabled') ? startConceptPractice : undefined}
             />
           </div>
         </details>
@@ -493,11 +504,11 @@ function StudentHome() {
             <StudentHomeProgressCard
               operationMasteryBoards={operationMasteryBoards}
               onSelectLevel={startLevelPractice}
-              geometryProgress={geometryProgress}
-              geometryPilot={geometryPilot}
-              conceptProgress={conceptProgress}
-              onStartGeometryPractice={startGeometryPractice}
-              onStartConceptPractice={startConceptPractice}
+              geometryProgress={classFlag('geometryEnabled') ? geometryProgress : null}
+              geometryPilot={classFlag('geometryEnabled') ? geometryPilot : null}
+              conceptProgress={classFlag('conceptEnabled') ? conceptProgress : null}
+              onStartGeometryPractice={classFlag('geometryEnabled') ? startGeometryPractice : undefined}
+              onStartConceptPractice={classFlag('conceptEnabled') ? startConceptPractice : undefined}
               masteryMinAttempts={MASTERY_MIN_ATTEMPTS}
               masteryMinSuccessRate={MASTERY_MIN_SUCCESS_RATE}
             />

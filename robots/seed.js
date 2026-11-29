@@ -146,7 +146,9 @@ export async function handleControl(action, body = {}) {
     const operations = Array.isArray(body.operations) ? body.operations : ALL_OPERATIONS
     const classId = String(body.classId || ROBOT_CLASS_ID)
     if (body.operations || !(await kv.get(`class:${classId}`))) {
-      await kv.set(`class:${classId}`, { id: classId, name: String(body.className || classId), grade: 4, teacherIds: ['robot-teacher'], enabledExtras: [], enabledOperations: operations, serverRevision: 1 })
+      await kv.set(`class:${classId}`, { id: classId, name: String(body.className || classId), grade: 4, teacherIds: ['robot-teacher'], enabledExtras: [], enabledOperations: operations, serverRevision: 1,
+        talbildEnabled: body.talbildEnabled !== false, geometryEnabled: body.geometryEnabled !== false,
+        conceptEnabled: body.conceptEnabled !== false, focusEnabled: body.focusEnabled !== false })
       await kv.sadd('classes:index', classId)
     }
     const pupils = []

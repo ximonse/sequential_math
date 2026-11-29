@@ -36,6 +36,8 @@ const HINTS = {
   builder: 'Du bestämmer räknesätt, antal frågor och hur nivån väljs: anpassad efter eleven, stigande genom uppdraget, eller en bestämd nivå. "Skapa egna" ger fler inställningar, som talområde och tid per tal.',
   table: 'Multiplikationstabellerna du markerar blir ett uppdrag. Eleven övar en tabell i taget.',
   focus: 'Korta uppmärksamhetsövningar. Eleven kan göra dem, men resultaten visas bara för superadmin, under arbetsytan Fokusövningar. Arbetsytor och pausspel gäller inte här.',
+  concepts: 'Begreppskort med förklaring på baksidan och korta övningar på orden. Eleven vänder korten själv; vändningar och svar redovisas var för sig. Uppläsningen gäller hela uppdraget.',
+  geometry: 'Två slags uppdrag. Delområdena ger figurfrågor ur den vanliga banken på elevens nivå. Grundmålen är fasta frågeföljder där eleven ska urskilja ett begrepp åt gången, och de räknas separat från den vanliga nivån.',
   breakGames: 'Pong eller Snake i uppdragets pauser i stället för en vanlig vilopaus. Gäller domäner, eget uppdrag, tabell, talbild och Skapa egna. Fokusövning har inga pauser.'
 }
 
@@ -131,7 +133,7 @@ export default function AssignmentsPanel({
         {collapseControl}
       </div>
 
-      <AssignmentModuleBox title="Begrepp"
+      <AssignmentModuleBox title="Begrepp" hint={HINTS.concepts}
         actions={<PracticeSpeechModeSelect value={conceptSpeechMode} onChange={setConceptSpeechMode} inline />}>
         <div className="flex flex-wrap gap-2">
           {Object.values(conceptDecks).map(deck => <button key={deck.id} type="button"
@@ -140,12 +142,8 @@ export default function AssignmentsPanel({
         </div>
       </AssignmentModuleBox>
 
-      <AssignmentModuleBox title="Arbetsytor" hint={HINTS.workspaces}>
-        <AssignmentWorkspaceOptions value={workspaces} onChange={setWorkspaces} showLegend={false} />
-      </AssignmentModuleBox>
-
-      <AssignmentModuleBox title="Geometri">
-        <PracticeSpeechModeSelect value={geometrySpeechMode} onChange={setGeometrySpeechMode} />
+      <AssignmentModuleBox title="Geometri" hint={HINTS.geometry}
+        actions={<PracticeSpeechModeSelect value={geometrySpeechMode} onChange={setGeometrySpeechMode} inline />}>
         <div className="flex flex-wrap items-center gap-2 text-sm">
           {Object.entries(geometryGroups).map(([skill, label]) => (
             <label key={skill} className="inline-flex items-center gap-1">
@@ -214,6 +212,10 @@ export default function AssignmentsPanel({
 
       <AssignmentModuleBox title="Fokusövning" hint={HINTS.focus}>
         <AssignmentFocusPreset breakGames={breakGames} workspaces={workspaces} onCreated={onCreateMathPractice} />
+      </AssignmentModuleBox>
+
+      <AssignmentModuleBox title="Arbetsytor" hint={HINTS.workspaces}>
+        <AssignmentWorkspaceOptions value={workspaces} onChange={setWorkspaces} showLegend={false} />
       </AssignmentModuleBox>
 
       <div className="mb-3 flex items-center gap-2 text-xs text-gray-600">

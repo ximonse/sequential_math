@@ -201,7 +201,8 @@ test('record unique card flips and report exercise responses in the teacher assi
     await expect(progress).toContainText('1 av 12 kort vända · 5 av 5 övningar besvarade · 4 rätt på första försöket')
     await expect(progress).toContainText('1 av 4 kort vända · 0 av 8 övningar besvarade')
     await progress.screenshot({ path: testInfo.outputPath('concept-progress-phone.png') })
-    await progress.getByRole('button', { name: 'Öva Linje, stråle, sträcka och diagonal', exact: true }).tap()
+    await page.getByText('Välj annan träning', { exact: true }).tap()
+    await page.getByRole('button', { name: 'Linje, stråle, sträcka och diagonal', exact: true }).tap()
     await expect(page).toHaveURL(url => url.pathname.endsWith('/concepts/geometry-lines'))
     await expect(page.getByRole('heading', { name: 'Linje, stråle, sträcka och diagonal' })).toBeVisible()
   } finally {

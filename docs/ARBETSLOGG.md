@@ -1,5 +1,13 @@
 # Arbetslogg
 
+## 2026-11-29 · Framsteg blir resultatvy, träningen samlas i menyn
+
+Simons punkt 1 och 2. Begreppsmålens startknappar flyttade från Framsteg till Välj annan träning, och Öva-knapparna för geometri och begrepp togs bort där eftersom samma områden redan fanns i menyn. Varje träningsform nås nu från ett ställe. Nivårutorna är orörda; de är ingen dubblett.
+
+Framsteg behåller begreppsmålens status, alltså om grundmålet är klarat, men inte knapparna. Agentens eget fynd under bygget: de två avsnitten fick samma aria-label och blev tvetydiga för både skärmläsare och robotar. Framsteg heter nu "Dina begreppsmål" och menyn "Begreppsmål i Plana figurer".
+
+1 464 tester, bygge och hela robotsviten: 218 gröna med fyra arbetare och fem röda som alla blev gröna med en arbetare. 0 regelbrott.
+
 ## 2026-11-29 · Mina uppdrag står kvar när inget är utdelat
 
 Rutan försvann helt när eleven varken hade något att göra eller något klart, så det fanns ingen synlig plats där utdelat arbete dyker upp. Nu står "Mina uppdrag" kvar med texten "Inga aktiva uppdrag just nu." och en lugnare ram än de kort som har en knapp.

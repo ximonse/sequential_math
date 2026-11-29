@@ -4419,13 +4419,13 @@
       "title": "Elevens startsida: skilj utdelat från självvalt",
       "area": "Elevflöde",
       "purpose": "Eleven ska se vad läraren bett om, vad hon kan välja själv och hur det gått — som tre skilda frågor, inte som trettio likadana knappar.",
-      "status": "Föreslaget",
+      "status": "Lokalt klart",
       "kind": "plan",
       "issue": "",
-      "decision": "Inget beslut fattat. Simon bad om uppritning före bygge.",
+      "decision": "Simon valde 2026-11-29 den lilla versionen framför omstrukturering: flytta begreppsmålen till menyn och ta bort Öva i Framsteg. Nivårutorna rörs inte.",
       "acceptance": "Varje träningsform startas från exakt ett ställe. Att göra visas bara när något är utdelat. Framsteg visar samma siffror som i dag.",
-      "next": "Simon avgör om den lilla versionen ska byggas. Den stora omstruktureringen ligger kvar som alternativ.",
-      "evidence": "Räknat på en verklig skärmdump 2026-11-29: en elev utan utdelade uppdrag möter över trettio sätt att starta träning. Tre i toppen, sju i Välj annan träning och tjugotvå i Se mina framsteg, varav tolv nivårutor. Geometri finns på tre ställen och begrepp på två. Framsteg innehåller fler ingångar än träningsmenyn. Mina uppdrag syns inte alls när inget är utdelat, så gränsen mellan utdelat och självvalt saknas. Plan och klickbar skiss i docs/ui-reference/. Skissen provad i webbläsare, inga konsolfel. Ingen appkod ändrad.\n2026-11-29: Simon ifrågasatte omfattningen. Dubbleringen går att lösa utan omstrukturering: flytta begreppsmålens knappar till träningsmenyn och ta bort Öva för geometri och begrepp i Framsteg. Nivårutorna är ingen dubblett och bör vara kvar. Byggt separat: Mina uppdrag står kvar med Inga aktiva uppdrag just nu när inget är utdelat.",
+      "next": "Simon provar. Den stora omstruktureringen behövs inte.",
+      "evidence": "Räknat på en verklig skärmdump 2026-11-29: en elev utan utdelade uppdrag möter över trettio sätt att starta träning. Tre i toppen, sju i Välj annan träning och tjugotvå i Se mina framsteg, varav tolv nivårutor. Geometri finns på tre ställen och begrepp på två. Framsteg innehåller fler ingångar än träningsmenyn. Mina uppdrag syns inte alls när inget är utdelat, så gränsen mellan utdelat och självvalt saknas. Plan och klickbar skiss i docs/ui-reference/. Skissen provad i webbläsare, inga konsolfel. Ingen appkod ändrad.\n2026-11-29: Simon ifrågasatte omfattningen. Dubbleringen går att lösa utan omstrukturering: flytta begreppsmålens knappar till träningsmenyn och ta bort Öva för geometri och begrepp i Framsteg. Nivårutorna är ingen dubblett och bör vara kvar. Byggt separat: Mina uppdrag står kvar med Inga aktiva uppdrag just nu när inget är utdelat.\n2026-11-29: Byggt. Begreppsmålens knappar flyttade till Välj annan träning, Öva för geometri och begrepp borttagna i Framsteg. Varje träningsform nås från ett ställe. Framsteg behåller statusen men inte knapparna, och avsnitten fick skilda namn sedan de råkat få samma aria-label. Mina uppdrag står kvar med Inga aktiva uppdrag just nu. 1 464 tester, bygge och hela sviten gröna efter omkörning med en arbetare.",
       "requires": [],
       "affects": [],
       "tasks": [
@@ -4442,12 +4442,12 @@
         {
           "id": "build",
           "text": "Bygg de tre delarna",
-          "done": false
+          "done": true
         },
         {
           "id": "verify",
           "text": "Varje träningsform nås från ett ställe; siffrorna oförändrade",
-          "done": false
+          "done": true
         }
       ]
     }

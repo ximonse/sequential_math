@@ -1,5 +1,11 @@
 # Arbetslogg
 
+## 2026-11-29 · Preview beställd för VT-piloten
+
+Grenen pushad och PR #54 öppnad som utkast. Preview byggd på Vercel-projektet sekvens, dpl_HNSoushJAxrgRgK7FDaSCJi2GukH, READY för e7b197f, utan --prod. Stående grenadress: sekvens-git-codex-vt-begreppsprogression-ximonses-projects.vercel.app. Ingen bestående .vercel-länk skapades. Produktionen står kvar på 1920324.
+
+Före pushen: 1 459 tester, bygge och hela klickrobotsviten. 220 gröna med fyra arbetare och tre röda, som alla blev gröna vid omkörning med en arbetare och räknas som parallellfel. 0 regelbrott. Inloggad provning i Preview återstår, och Simon har inte sett funktionen i drift än.
+
 ## 2026-11-29 · Otillräckligt svar skiljs från fel
 
 Ett flervalssvar där eleven markerat några men inte alla rätta visade tidigare grön bock på både det valda och det missade, så eleven fick intrycket att svaret var rätt medan grundmålet räknade det som fel. Simon: att missa en gör inte den valda figuren felaktig. Svaret är otillräckligt, inte fel.

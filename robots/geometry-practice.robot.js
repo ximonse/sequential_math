@@ -195,7 +195,7 @@ test('planar geometry contrasts a square and rhombus before testing rectangle me
   await page.getByRole('button', { name: 'Svara', exact: true }).tap()
   await expect(page.getByText('En rektangel har fyra räta vinklar. Därför är kvadraten också en rektangel.')).toBeVisible()
   await expect(choices.nth(problem.choiceTask.options.findIndex(option => option.id === 'square-standard')))
-    .toHaveAttribute('data-answer-feedback', 'correct')
+    .toHaveAttribute('data-answer-feedback', 'missed')
   await page.screenshot({ path: testInfo.outputPath('rectangle-contains-square.png') })
 
   await expect.poll(async () => {

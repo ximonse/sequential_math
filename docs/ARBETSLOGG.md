@@ -1,5 +1,13 @@
 # Arbetslogg
 
+## 2026-11-29 · Otillräckligt svar skiljs från fel
+
+Ett flervalssvar där eleven markerat några men inte alla rätta visade tidigare grön bock på både det valda och det missade, så eleven fick intrycket att svaret var rätt medan grundmålet räknade det som fel. Simon: att missa en gör inte den valda figuren felaktig. Svaret är otillräckligt, inte fel.
+
+Tre utfall skiljs nu åt. Elevens egna rätta val behåller sin bock, felvalda får rött som förut, och en rätt figur eleven inte valde får en egen markering: streckad kant och ring, varken grön eller röd. Simon valde den markeringen framför ingen alls, eftersom eleven annars inte kan se vilken figur som menas och därmed inte jämföra de två. Texten är kort och på vanlig tränings nivå: "En rätt, men du missade en." Ingen utvecklad förklaring till eleven; den är lärarens.
+
+Progressionen behövde ingen ändring. Ett otillräckligt svar räknades redan som felslag, så grundmålet låses inte upp och ett nytt exempel erbjuds. Robotkontrollen skrevs först och var röd. 1 459 tester, bygge och nio robotar gröna med en arbetare, 0 regelbrott. Visuellt granskat av agenten i elevvyn.
+
 ## 2026-11-29 · Mall för VT-frågeföljder och omgjord pilot
 
 Simon beslutade att variationen ska ligga i uppgiftskonstruktionen, inte i appens text till eleven: återkopplingen håller samma nivå som vanlig träning och läraren står för den utvecklade. Mallen finns i docs/VT_FRAGEFOLJD.md med sex steg, fem bindande spärrar om hantverket och två vägledande om innehållet. Underlaget är två genomgångar av notebooken "VT och matematik", vid den andra 69 källor. Tre fynd ändrade mallen: samtidig visning av det som ska jämföras, inget rätt alternativ utpekat av ett ovidkommande drag, och distraktorer som täcker de kända felsätten. Ordningsregeln mjukades där källorna inte bär den: de fyra mönstren är analytiska kategorier, inte en obligatorisk fyrastegsmodell.

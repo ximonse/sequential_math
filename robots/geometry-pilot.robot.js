@@ -131,3 +131,49 @@ test('VT basics assignment resumes in order and records completion independently
   await expect(row.getByText('Cirkel – grundmålet klarat · Kvadrat – grundmålet övas')).toBeVisible()
   await context.close()
 })
+
+// An incomplete multiple choice answer is not wrong: every figure the pupil picked
+// belongs to the concept. Showing the missed one with the same green tick as the
+// picked one tells the pupil the answer was right while the goal still counts it
+// as insufficient (Simon, 2026-11-28).
+test('An incomplete multiple choice answer reads as incomplete, not as right', async ({ page, request }) => {
+  const tag = Math.random().toString(36).slice(2, 8)
+  const klass = { classId: 'vt-part-' + tag, className: 'VT del ' + tag }
+  const pupil = await createPupil(request, { ...klass, name: 'Delsvar ' + tag, operations: ['addition'] })
+  await login(page, pupil)
+  await progress(page)
+  const concepts = page.getByRole('region', { name: 'Begreppsmål i Plana figurer' })
+  await concepts.getByRole('button', { name: 'Kvadrat – Börja träna' }).tap()
+  for (const id of ['vt-square-start', 'vt-square-sides', 'vt-square-angles']) {
+    await answer(page, id)
+    await next(page)
+  }
+
+  const choices = page.getByRole('group', { name: 'Svarsalternativ' }).getByRole('button')
+  const { problem } = await readState(page)
+  expect(problem.values.geometryTaskId).toBe('vt-square-rotation')
+  const { options, correctOptionIds } = problem.choiceTask
+  const [picked, missed] = correctOptionIds
+  await choices.nth(options.findIndex(option => option.id === picked)).tap()
+  await page.getByRole('button', { name: 'Svara', exact: true }).tap()
+
+  // The pupil picked one of two squares and nothing that is not a square.
+  await expect(page.getByText('En rätt, men du missade en.', { exact: true })).toBeVisible()
+  // The missed square is pointed out so the pupil can compare the two, but not as
+  // a tick: she did not pick it.
+  const missedChoice = choices.nth(options.findIndex(option => option.id === missed))
+  await expect(missedChoice).not.toHaveAttribute('aria-description', 'Rätt svar')
+  await expect(missedChoice).toHaveAttribute('aria-description', 'Hörde också hit')
+  await expect(choices.filter({ has: page.locator('[aria-description="Fel svar"]') })).toHaveCount(0)
+  for (const option of options) {
+    if (option.id === picked) continue
+    await expect(choices.nth(options.findIndex(item => item.id === option.id)))
+      .not.toHaveAttribute('aria-description', 'Fel svar')
+  }
+
+  // The goal still treats it as no evidence, so it stays unfinished.
+  await page.getByRole('button', { name: 'Startsida', exact: true }).tap()
+  await progress(page)
+  await expect(concepts.getByText('Kvadrat · Grundmålet klarat')).toHaveCount(0)
+  await expect(concepts.getByRole('button', { name: /^Kvadrat – / })).toBeVisible()
+})

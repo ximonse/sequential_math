@@ -32,6 +32,15 @@
   outline: none;
 }
 
+.screening-option[data-answer-feedback="missed"],
+.concept-sort-card[data-answer-feedback="missed"] {
+  background: #f1f5f9;
+  border-color: #475569;
+  border-style: dashed;
+  color: #1e293b;
+  outline: none;
+}
+
 .screening-option[data-answer-feedback] .screening-selected-symbol {
   color: inherit;
 }

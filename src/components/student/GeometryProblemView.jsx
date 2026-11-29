@@ -2,8 +2,16 @@ import { usePracticeSpeech } from './session/usePracticeSpeech.js'
 import PracticeSpeechControls from './session/PracticeSpeechControls.jsx'
 import ScreeningImageQuestion from './ScreeningImageQuestion.jsx'
 import { QuestionCard } from './practice/PracticeLayout.jsx'
-import { choiceFeedback, useAnswerReveal } from './session/useAnswerReveal.js'
+import { answerOutcome, choiceFeedback, useAnswerReveal } from './session/useAnswerReveal.js'
 import { decodeGeometrySelection, encodeGeometrySelection } from '../../domains/geometry/questions.js'
+
+// "En rätt, men du missade en." An incomplete answer keeps what the pupil found.
+const WORDS = ['', 'en', 'två', 'tre', 'fyra', 'fem']
+const countWord = (count, found = false) => {
+  const word = WORDS[count] || String(count)
+  if (!found) return word
+  return count === 1 ? 'En rätt' : `${word[0].toUpperCase()}${word.slice(1)} rätta`
+}
 
 export default function GeometryProblemView({ problem, geometryCompleted, feedback, inputValue, onInputChange, onSubmit, onNext, studentId, speechMode }) {
   const reveal = useAnswerReveal(feedback)
@@ -15,6 +23,8 @@ export default function GeometryProblemView({ problem, geometryCompleted, feedba
     ? (problem.level === 1 ? 'Känn igen' : 'Jämför och namnge') : ''
   const correctLabels = task.options.flatMap((option, index) => task.correctOptionIds.includes(option.id)
     ? [option.labelSv || `Bild ${index + 1}`] : [])
+  const outcome = answerOutcome(selected, task.correctOptionIds)
+  const missedCount = task.correctOptionIds.length - selected.length
   return <section {...speech.gestureProps} className="rounded-xl border border-gray-200 bg-white p-3 text-gray-800 shadow-sm sm:p-4 [&_.screening-image-question]:text-inherit">
     <div className={`mb-1 flex flex-wrap items-center gap-2 ${pilot ? 'justify-end' : 'justify-between'}`}>
       {!pilot && <div className="flex flex-wrap items-center gap-x-2 text-sm font-medium text-gray-600">
@@ -30,7 +40,9 @@ export default function GeometryProblemView({ problem, geometryCompleted, feedba
     <div className="mt-3 flex flex-wrap items-center gap-3">
       {reveal && <div className="min-w-0">
         <p role="status" className={`text-xl font-semibold ${feedback.correct ? 'text-green-800' : 'text-gray-800'}`}>
-          {feedback.correct ? 'Rätt!' : `Rätt svar är ${correctLabels.join(' och ')}.`}
+          {feedback.correct ? 'Rätt!'
+            : outcome === 'incomplete' ? `${countWord(selected.length, true)}, men du missade ${countWord(missedCount)}.`
+            : `Rätt svar är ${correctLabels.join(' och ')}.`}
         </p>
         {task.explanationSv && <p className="mt-1 text-sm text-gray-700" {...speech.readable(task.explanationSv, true)}>
           {task.explanationSv}

@@ -5,6 +5,8 @@ const circlePrompt = 'Markera alla cirklar.'
 const squareOne = 'Vilken figur är en kvadrat?'
 const rectanglePrompt = 'Markera alla rektanglar.'
 const rectangleFeedback = 'Rektangeln har fyra räta hörn.'
+const rhombusPrompt = 'Markera alla romber.'
+const rhombusFeedback = 'Romben har fyra lika långa sidor.'
 const squareFeedback = 'Kvadraten har fyra lika långa sidor och fyra räta hörn.'
 
 function question(id, concept, promptSv, figures, correctIndexes, explanationSv) {
@@ -78,6 +80,29 @@ export const pilotQuestions = {
   rectangleLater: question('rectangle-later', 'rectangle', rectanglePrompt,
     ['rectangle-small', 'parallelogram-rotated', 'vt-square-upright', 'rhombus-rotated'], [0, 2],
     rectangleFeedback),
+  // Romb. Spegelbilden av rektangeln: här är fyra lika långa sidor det kritiska och
+  // vinklarna ovidkommande, vilket gör kvadraten till en romb också.
+  rhombusStart: question('rhombus-start', 'rhombus', 'Vilken figur är en romb?',
+    ['triangle-standard', 'vt-rhombus-upright', 'circle-standard', 'pentagon-standard'], [1],
+    rhombusFeedback),
+  rhombusSides: question('rhombus-sides', 'rhombus', 'Vilken figur är en romb?',
+    ['vt-rhombus-upright', 'vt-parallelogram-matched'], [0],
+    'Båda lutar lika mycket och har inga räta hörn. På romben är alla fyra sidor lika långa.'),
+  rhombusAngles: question('rhombus-angles', 'rhombus', rhombusPrompt,
+    ['vt-rhombus-upright', 'vt-rectangle-wide', 'vt-square-upright', 'vt-parallelogram-matched'], [0, 2],
+    'Vinklarna avgör inte. Kvadraten har också fyra lika långa sidor och är därför en romb.'),
+  rhombusRotation: question('rhombus-rotation', 'rhombus', rhombusPrompt,
+    ['vt-rhombus-upright', 'rectangle-rotated', 'rhombus-rotated', 'parallelogram-rotated'], [0, 2],
+    rhombusFeedback),
+  rhombusSort: question('rhombus-sort', 'rhombus', rhombusPrompt,
+    ['rectangle-small', 'rhombus-small', 'parallelogram-standard', 'vt-square-upright', 'rhombus-rotated'], [1, 3, 4],
+    'Lika långa sidor avgör. Storlek, läge och vinklarna gör ingen skillnad.'),
+  rhombusRecovery: question('rhombus-recovery', 'rhombus', rhombusPrompt,
+    ['parallelogram-standard', 'vt-rhombus-upright', 'rectangle-standard', 'rhombus-small'], [1, 3],
+    rhombusFeedback),
+  rhombusLater: question('rhombus-later', 'rhombus', rhombusPrompt,
+    ['rhombus-small', 'parallelogram-rotated', 'vt-square-upright', 'rectangle-rotated'], [0, 2],
+    rhombusFeedback),
   squareReview: question('square-review', 'square', squareOne,
     ['rhombus-equal-sides', 'rectangle-rotated', 'vt-square-review', 'quadrilateral-irregular'], [2],
     'Kvadraten har fyra lika långa sidor och fyra räta vinklar även när den vrids.')

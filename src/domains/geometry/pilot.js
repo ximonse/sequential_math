@@ -31,6 +31,16 @@ export const geometryPilotGoals = {
     deeper: [q.rectangleSort],
     recovery: q.rectangleRecovery,
     later: q.rectangleLater
+  },
+  rhombus: {
+    label: 'Romb',
+    goal: 'Jag kan hitta romber på fyra lika långa sidor, vilka vinklar den än har och hur den än ligger.',
+    shown: 'Du har skilt romben från parallellogrammet och sett att kvadraten också är en romb.',
+    deepen: 'Sortera fyrhörningar',
+    base: [q.rhombusStart, q.rhombusSides, q.rhombusAngles, q.rhombusRotation],
+    deeper: [q.rhombusSort],
+    recovery: q.rhombusRecovery,
+    later: q.rhombusLater
   }
 }
 
@@ -42,7 +52,8 @@ export const geometryPilotAssignments = {
   'circle-v1': { label: 'Cirkel – grundmål', tasks: geometryPilotGoals.circle.base },
   'square-v1': { label: 'Kvadrat – grundmål', tasks: geometryPilotGoals.square.base },
   'square-review-v1': { label: 'Vridna kvadrater – riktad uppföljning', tasks: [q.squareReview] },
-  'rectangle-v1': { label: 'Rektangel – grundmål', tasks: geometryPilotGoals.rectangle.base }
+  'rectangle-v1': { label: 'Rektangel – grundmål', tasks: geometryPilotGoals.rectangle.base },
+  'rhombus-v1': { label: 'Romb – grundmål', tasks: geometryPilotGoals.rhombus.base }
 }
 
 const goalTasks = Object.values(geometryPilotGoals).flatMap(goal => [...goal.base, ...goal.deeper, goal.recovery, goal.later])

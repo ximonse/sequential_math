@@ -78,6 +78,31 @@ describe('geometry concept pilot', () => {
     expect(rotation.correctOptionIds).not.toContain('parallelogram-rotated')
   })
 
+  it('clears the rhombus on equal sides, the mirror image of the rectangle', () => {
+    const profile = createStudentProfile('VT', 'Pilot')
+    const scope = { goalId: 'rhombus', frameId: 'first' }
+    const goal = () => summarizeGeometryPilot(profile).goals.find(item => item.id === 'rhombus')
+    expect(submit(profile, scope).values.geometryTaskId).toBe('vt-rhombus-start')
+    expect(submit(profile, scope).values.geometryTaskId).toBe('vt-rhombus-sides')
+    expect(submit(profile, scope).values.geometryTaskId).toBe('vt-rhombus-angles')
+    expect(goal().cleared).toBe(false)
+    expect(submit(profile, scope).values.geometryTaskId).toBe('vt-rhombus-rotation')
+    expect(goal()).toMatchObject({ cleared: true, reviewed: false })
+  })
+
+  it('separates the two quadrilateral goals by which aspect is irrelevant', () => {
+    const by = id => geometryQuestionById['vt-' + id]
+    // The same parallelogram carries both contrasts, from opposite sides.
+    expect(by('rectangle-angles').options.map(o => o.id)).toContain('vt-parallelogram-matched')
+    expect(by('rhombus-sides').options.map(o => o.id)).toContain('vt-parallelogram-matched')
+    // The square belongs to both, for different reasons.
+    expect(by('rectangle-sides').correctOptionIds).toContain('vt-square-upright')
+    expect(by('rhombus-angles').correctOptionIds).toContain('vt-square-upright')
+    // The rectangle is not a rhombus and the rhombus is not a rectangle.
+    expect(by('rhombus-angles').correctOptionIds).not.toContain('vt-rectangle-wide')
+    expect(by('rectangle-sides').correctOptionIds).not.toContain('vt-rhombus-upright')
+  })
+
   it('keeps the chosen assignment version and a fixed question order across resume and reactivation', () => {
     const assignment = { id: 'pilot-assignment', createdAt: 1, ...geometryPilotAssignmentInput('basics-v1', 'off') }
     const decoded = decodeAssignmentPayload(encodeAssignmentPayload(assignment))

@@ -1,5 +1,11 @@
 # Arbetslogg
 
+## 2026-11-29 · Romben, rektangelns spegelbild
+
+Samma upplägg som rektangeln men med aspekterna ombytta. Rombens kritiska aspekt är fyra lika långa sidor, och vinklarna är ovidkommande, vilket gör kvadraten till en romb också. Samma parallellogram bär båda kontrasterna: mot rektangeln skiljer det i vinklar med sidlängderna lika, mot romben skiljer det i sidlängder med lutningen lika. Inga nya figurer behövdes.
+
+Tre av familjens sex begrepp har nu eget mål: kvadrat, rektangel, romb. Parallellogram och parallelltrapets återstår och kräver att parallellitet urskiljs först; den aspekten finns inte som eget innehåll i banken. Allmän fyrhörning återstår också. 1 463 tester, bygge och åtta robotar gröna med en arbetare, 0 regelbrott.
+
 ## 2026-11-29 · Rektangeln som eget begreppsmål
 
 Första begreppet byggt med mallen från grunden. Riktad forskningskoll först: inklusionshierarkin mellan fyrhörningar är **obelagd** i de 69 källorna, men parallellitet pekas ut som överordnad kritisk aspekt, och Montessori-sekvensen fyrhörning, parallelltrapets, parallellogram, rektangel och romb, kvadrat är belagd för att särskilja figurerna — inte för att etablera inklusion. Teoretiskt ska de enskilda figurerna urskiljas före hierarkin.

@@ -4322,6 +4322,60 @@
           "done": false
         }
       ]
+    },
+    {
+      "id": "vt-concept-coverage",
+      "title": "Täckning: vilka begrepp har ett VT-mål",
+      "area": "Träning och uppdrag",
+      "purpose": "Visa vad som är byggt och vad som återstår av begreppen i geometri och begreppskorten, så ordningen kan väljas på underlag i stället för på känsla.",
+      "status": "Planerat",
+      "kind": "plan",
+      "issue": "",
+      "decision": "Inget beslut om ordning är fattat. Kortet är en inventering, inte ett byggmandat.",
+      "acceptance": "Varje begrepp går att placera i ett av fyra lägen: ordinarie frågor finns, VT-mål byggt, elevdata finns, verifierat skarpt. Kortet stämmer med koden.",
+      "next": "Simon väljer familj. Agentens förslag är fyrhörningarna, eftersom kvadratens två kontraster redan är rektangel- och rombkontraster sedda från andra hållet.",
+      "evidence": "Inventerat i koden 2026-11-29.\n\nGEOMETRINS FRÅGEBANK: 21 begrepp, 46 frågor.\nLinjer och sträckor, 4 begrepp / 8 frågor: linje, stråle, sträcka, diagonal.\nPlana figurer, 11 begrepp / 26 frågor: kvadrat, rektangel, månghörning, triangel, fyrhörning, femhörning, sexhörning, romb, parallellogram, parallelltrapets, cirkel.\nKroppar (3D), 6 begrepp / 12 frågor: rätblock, kub, pyramid, kon, klot, cylinder.\n\nBEGREPPSKORT (Gamma, PR #53): 16 kort, 13 övningar.\nRäknesättens språk, 12 kort / 5 övningar. Linje, stråle, sträcka och diagonal, 4 kort / 8 övningar. Linjerna täcks alltså av både frågebank och kort; det är enda överlappet.\n\nVT-MÅL BYGGT: 2 av 21. Cirkel och kvadrat, 17 pilotfrågor. Övriga 19 har två frågor var i ordinarie bank, vilket räcker för igenkänning men inte för att visa vad eleven urskiljer.\n\nELEVDATA: noll. Inga skarpa geometrisvar finns ännu, så ingen ordning kan väljas på utfall. När data finns bör den styra.\n\nFAMILJER, eftersom begrepp i samma familj delar kritiska aspekter och kontraster kan återanvändas: fyrhörningar (kvadrat, rektangel, romb, parallellogram, parallelltrapets, fyrhörning) delar sidlängder, vinklar och parallellitet; månghörningar (månghörning, triangel, femhörning, sexhörning) delar antal hörn, och där är kategorikontrast rätt till skillnad från kvadraten; kroppar har egna aspekter i ytor, kanter och perspektiv; linjer täcks av både kort och frågor; räknesättens språk är ordkunskap där kontrasterna är ord mot ord.",
+      "requires": [
+        "vt-circle-square-pilot"
+      ],
+      "affects": [],
+      "tasks": [
+        {
+          "id": "circle-square",
+          "text": "Cirkel och kvadrat: VT-mål byggt, lokalt verifierat",
+          "done": true
+        },
+        {
+          "id": "quadrilaterals",
+          "text": "Fyrhörningar: rektangel, romb, parallellogram, parallelltrapets, fyrhörning",
+          "done": false
+        },
+        {
+          "id": "polygons",
+          "text": "Månghörningar: månghörning, triangel, femhörning, sexhörning",
+          "done": false
+        },
+        {
+          "id": "solids",
+          "text": "Kroppar: rätblock, kub, pyramid, kon, klot, cylinder",
+          "done": false
+        },
+        {
+          "id": "lines",
+          "text": "Linjer: linje, stråle, sträcka, diagonal (kort och frågor överlappar)",
+          "done": false
+        },
+        {
+          "id": "operations-words",
+          "text": "Räknesättens språk: 12 kort, ordkontraster i stället för figurkontraster",
+          "done": false
+        },
+        {
+          "id": "pupil-evidence",
+          "text": "Följ elevutfall och låt dem styra ordningen",
+          "done": false
+        }
+      ]
     }
   ],
   "edges": [
@@ -5253,6 +5307,11 @@
     {
       "source": "gamma-concept-practice",
       "target": "vt-circle-square-pilot",
+      "kind": "kräver"
+    },
+    {
+      "source": "vt-circle-square-pilot",
+      "target": "vt-concept-coverage",
       "kind": "kräver"
     }
   ],

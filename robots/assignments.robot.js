@@ -6,7 +6,7 @@ import { createPupil, login, next, waitForTask } from './lib/app.js'
 import { createFindings } from './lib/findings.js'
 import { answerTasks } from './lib/session.js'
 import { taskLabel, taskLevel, taskOperation } from './lib/checks.js'
-import { createTeacher, openTab, selectOnlyClass, teacherLogin } from './lib/teacher.js'
+import { createTeacher, openTab, selectOnlyClass, teacherLogin, createOperationAssignment } from './lib/teacher.js'
 
 function toBase64Url(text) {
   return Buffer.from(text, 'utf8').toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '')
@@ -33,7 +33,12 @@ async function createPresetLink(browser, teacher, klass, presetLabel, workspaces
     await page.getByRole('checkbox', { name: 'Räknehäfte', exact: true }).setChecked(workspaces.notebook)
     await page.getByRole('checkbox', { name: 'Rityta', exact: true }).setChecked(workspaces.drawing)
   }
-  await page.getByRole('button', { name: presetLabel, exact: true }).click()
+  // De fyra raknesatten ligger i modulen Rakneuppdrag; ovriga domaner har egna knappar.
+  if (['Addition', 'Subtraktion', 'Multiplikation', 'Division'].includes(presetLabel)) {
+    await createOperationAssignment(page, [presetLabel])
+  } else {
+    await page.getByRole('button', { name: presetLabel, exact: true }).click()
+  }
   await page.waitForTimeout(500)
   const row = page.locator('div.rounded.border', { hasText: 'asg_' }).first()
   const title = (await row.locator('p.font-medium').innerText()).trim()
@@ -65,8 +70,8 @@ function checkFrame(findings, log, frame) {
 
 const PRESETS = [
   // target: the preset's number of tasks, after which the assignment ends.
-  { label: 'Bara subtraktion', types: ['subtraction'], min: 1, max: 8, target: 20 },
-  { label: 'Bara multiplikation', types: ['multiplication'], min: 3, max: 10, target: 20 },
+  { label: 'Subtraktion', types: ['subtraction'], min: 1, max: 12, target: 8 },
+  { label: 'Multiplikation', types: ['multiplication'], min: 1, max: 12, target: 8 },
   { label: 'Bråk', types: ['fractions'], min: 1, max: 12, target: 15 },
   { label: 'Talpar', types: ['number_bonds'], min: 1, max: 12, target: 20 },
   { label: 'Dubblor', types: ['doubles'], min: 1, max: 12, target: 20 }
@@ -74,7 +79,7 @@ const PRESETS = [
 
 test('Teacher workspace choices reach the pupil and folding preserves notebook work without diagnostic writes', async ({ browser, request }) => {
   const { klass, pupil, teacher } = await setupClass(request)
-  const side = await createPresetLink(browser, teacher, klass, 'Bara addition', { notebook: true, drawing: false })
+  const side = await createPresetLink(browser, teacher, klass, 'Addition', { notebook: true, drawing: false })
   const kid = await pupil('Elev')
   const student = await openAsPupil(browser, side.link, kid)
   const page = student.page
@@ -202,7 +207,7 @@ test('Låst uppdrag: exakt en nivå håller även när eleven fastnar', async ({
   test.setTimeout(5 * 60 * 1000)
   const findings = createFindings(testInfo)
   const { klass, pupil, teacher } = await setupClass(request)
-  const teacherSide = await createPresetLink(browser, teacher, klass, 'Bara addition')
+  const teacherSide = await createPresetLink(browser, teacher, klass, 'Addition')
   const classToken = new URL(teacherSide.link || 'http://x/').searchParams.get('class')
   await teacherSide.context.close()
   const locked = { v: 1, id: `asg_robot_${Date.now()}`, kind: 'standard', title: 'Addition nivå 4 (låst)', problemTypes: ['addition'], minLevel: 4, maxLevel: 4, targetCount: 15, ncmCodes: [], ncmAbilityTags: [], createdAt: Date.now() }
@@ -221,7 +226,7 @@ test('Låst uppdrag: exakt en nivå håller även när eleven fastnar', async ({
 test('Aktivera för alla: uppdraget når elevernas egna enheter', async ({ browser, request }, testInfo) => {
   const findings = createFindings(testInfo)
   const { klass, pupil, teacher } = await setupClass(request)
-  const teacherSide = await createPresetLink(browser, teacher, klass, 'Bara subtraktion')
+  const teacherSide = await createPresetLink(browser, teacher, klass, 'Subtraktion')
   await teacherSide.row.getByRole('button', { name: 'Aktivera', exact: true }).click()
   await teacherSide.page.waitForTimeout(1500)
   const shownActive = await teacherSide.row.locator('p', { hasText: /^(Aktiv i|Inte aktiv)/ }).innerText()

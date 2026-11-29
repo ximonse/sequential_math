@@ -1,5 +1,17 @@
 # Arbetslogg
 
+## 2026-11-29 · Räkneuppdrag: Domäner och eget uppdrag ihopslagna
+
+Simon valde urgråat och gav bygg. De fyra räknesätten är nu flerval i en modul och kan kombineras i samma uppdrag, vilket den gamla knappen Kombination inte kunde uttrycka. Knapparna Bara addition, Bara subtraktion, Bara multiplikation, Bara division och Kombination utgår ur Domäner. Talbild, Talpar, Dubblor, Bråk, Procent, Prioriteringsregler och Algebra ligger kvar där enligt planen.
+
+Egna tal öppnar Skapa egna med de valda räknesätten ifyllda, och knappen är urgråad medan nivån anpassas efter eleven. Skälet står i gränssnittet: egna tal hör till kind math_practice, som saknar nivåbegrepp.
+
+Konsekvens att känna till: de gamla domänknapparna hade handplockade nivåintervall per räknesätt, addition 1-8 och multiplikation 3-10. Modulen ger 1-12 vid Anpassad, eftersom eleven ändå får frågor på sin egen nivå. Robotarnas förväntningar är uppdaterade till det.
+
+Agentens eget misstag: jag tog också bort Bråk, Procent, Prioriteringsregler och Algebra ur Domäner och la dem som chips, vilket planen inte sa. Det gav samma ord på två ställen och fler röda robotar. Återställt till planen: chipsen håller bara de fyra räknesätten.
+
+1 464 tester, bygge och 32 robotar gröna med en arbetare, 0 regelbrott. Statistik och analys är inte rörda; båda vägarna gick redan via createAssignment.
+
 ## 2026-11-29 · Klassflaggor och infoknappar i uppdragspanelen
 
 Simon såg att Simonelev visade geometri, begrepp och Fokuspunkten utan att något delats ut. Orsak: talbild hade klassflagga, de tre andra hade ingen. De följer nu samma kedja och syns inte förrän läraren kryssat i dem. Avslaget område tar bort hela avsnittet i Framsteg, inte bara innehållet.

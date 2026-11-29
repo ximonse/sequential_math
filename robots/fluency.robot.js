@@ -5,7 +5,7 @@ import { test, expect } from '@playwright/test'
 import { createPupil, login, next, readState } from './lib/app.js'
 import { createFindings } from './lib/findings.js'
 import { answerTasks } from './lib/session.js'
-import { createTeacher, openTab, selectOnlyClass, teacherLogin } from './lib/teacher.js'
+import { createTeacher, openTab, selectOnlyClass, teacherLogin, createOperationAssignment } from './lib/teacher.js'
 
 const OPERATIONS = ['addition', 'subtraction', 'multiplication', 'division', 'number_bonds', 'doubles']
 const PRAISE = /Starkt jobbat|Snyggt! Fortsätt så|Du är på gång|Riktigt bra kämpat|Wow, vad snabb|Kämpa på/
@@ -39,7 +39,12 @@ async function copyLatestLink(page) {
 async function presetLink(browser, teacher, klass, label, cap) {
   const { context, page } = await teacherPage(browser, teacher, klass)
   if (cap !== undefined) await page.getByLabel(/Max antal uppgifter för Talpar/).fill(String(cap))
-  await page.getByRole('button', { name: label, exact: true }).click()
+  // Ett chip markerar bara; de fyra raknesatten skapas via modulen Rakneuppdrag.
+  if (['Addition', 'Subtraktion', 'Multiplikation', 'Division'].includes(label)) {
+    await createOperationAssignment(page, [label])
+  } else {
+    await page.getByRole('button', { name: label, exact: true }).click()
+  }
   const link = await copyLatestLink(page)
   await context.close()
   return link
@@ -179,7 +184,7 @@ test('Långt länkuppdrag (addition, 40 uppgifter) får pausförslag innan det t
   const findings = createFindings(testInfo)
   const { klass, pupils, teacher } = await setupClass(request)
   // Presets end after 20 tasks, before the ordinary break threshold, so use a longer assignment.
-  const presetUrl = new URL(await presetLink(browser, teacher, klass, 'Bara addition'))
+  const presetUrl = new URL(await presetLink(browser, teacher, klass, 'Addition'))
   const long = { v: 1, id: `asg_long_${Date.now()}`, kind: 'standard', title: 'Addition lång', problemTypes: ['addition'], minLevel: 1, maxLevel: 8, targetCount: 40, createdAt: Date.now() }
   const link = `${presetUrl.origin}/?class=${presetUrl.searchParams.get('class')}&assignment=${long.id}&assignment_payload=${Buffer.from(JSON.stringify(long)).toString('base64url')}`
   const { context, page } = await openAsPupil(browser, link, pupils[0])

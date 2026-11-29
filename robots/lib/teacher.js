@@ -119,3 +119,17 @@ export async function sectionText(page, heading) {
     return box ? box.innerText : null
   }, heading)
 }
+
+// Simon 2026-11-29: Domaner och Eget uppdrag slogs ihop till modulen Rakneuppdrag.
+// Ett uppdrag skapas nu genom att valja ett eller flera raknesatt och trycka Skapa.
+export async function createOperationAssignment(page, labels) {
+  const group = page.getByRole('group', { name: 'Räknesätt' })
+  const wanted = new Set(labels)
+  for (const name of ['Addition', 'Subtraktion', 'Multiplikation', 'Division']) {
+    const chip = group.getByRole('button', { name, exact: true })
+    const on = (await chip.getAttribute('aria-pressed')) === 'true'
+    if (on !== wanted.has(name)) await chip.click()
+  }
+  await page.getByRole('button', { name: 'Skapa uppdrag', exact: true }).first().click()
+  await page.waitForTimeout(400)
+}

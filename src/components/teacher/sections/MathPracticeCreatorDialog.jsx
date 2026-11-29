@@ -3,11 +3,17 @@ import { createAssignment } from '../../../lib/assignments'
 import { sharedAssignmentSettings } from '../../../lib/assignmentSettings'
 import AssignmentWorkspaceOptions from './AssignmentWorkspaceOptions'
 
-export default function MathPracticeCreatorDialog({ onCreate, onClose, initialWorkspaces = { notebook: false, drawing: true }, initialBreakGames = false }) {
+export default function MathPracticeCreatorDialog({ onCreate, onClose, initialWorkspaces = { notebook: false, drawing: true },
+  initialBreakGames = false, initialOperations }) {
   const [workspaces, setWorkspaces] = useState(initialWorkspaces)
   const [breakGames, setBreakGames] = useState(initialBreakGames)
   const [title, setTitle] = useState('')
-  const [operations, setOperations] = useState(['addition'])
+  // Fyra räknesätt stöds här. Kommer valet från Räkneuppdrag tas resten bort.
+  const [operations, setOperations] = useState(() => {
+    const supported = ['addition', 'subtraction', 'multiplication', 'division']
+    const carried = (initialOperations || []).filter(id => supported.includes(id))
+    return carried.length ? carried : ['addition']
+  })
   const [firstMin, setFirstMin] = useState('0')
   const [firstMax, setFirstMax] = useState('10')
   const [firstFilter, setFirstFilter] = useState('all')

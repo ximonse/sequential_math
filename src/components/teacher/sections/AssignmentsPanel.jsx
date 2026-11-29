@@ -32,8 +32,8 @@ const FLUENCY_KEYS = ['number_bonds', 'doubles']
 // above does not reach. A ticked box that quietly does nothing breaks R1.
 const HINTS = {
   workspaces: 'Räknehäfte och rityta som eleven kan öppna medan uppdraget pågår. Gäller domäner, eget uppdrag, tabell och Skapa egna. Fokusövning och talbild körs i egna elevvyer utan arbetsyta.',
-  domains: 'Färdiga uppdrag per kunskapsområde. Eleven får frågor på sin egen nivå utifrån sin träning. Talbild öppnar en egen dialog där du ställer in övningen.',
-  builder: 'Du bestämmer räknesätt, antal frågor och hur nivån väljs: anpassad efter eleven, stigande genom uppdraget, eller en bestämd nivå. "Skapa egna" ger fler inställningar, som talområde och tid per tal.',
+  domains: 'Områden med egna flöden eller dialoger. De fyra räknesätten ligger i Räkneuppdrag, där de kan kombineras.',
+  builder: 'Välj ett eller flera räknesätt som delas ut i samma uppdrag, antal frågor och hur nivån väljs: anpassad efter eleven, stigande genom uppdraget, eller en bestämd nivå. "Skapa egna" ger fler inställningar, som talområde och tid per tal.',
   table: 'Multiplikationstabellerna du markerar blir ett uppdrag. Eleven övar en tabell i taget.',
   focus: 'Korta uppmärksamhetsövningar. Eleven kan göra dem, men resultaten visas bara för superadmin, under arbetsytan Fokusövningar. Arbetsytor och pausspel gäller inte här.',
   concepts: 'Begreppskort med förklaring på baksidan och korta övningar på orden. Eleven vänder korten själv; vändningar och svar redovisas var för sig. Uppläsningen gäller hela uppdraget.',
@@ -48,17 +48,10 @@ const PRESET_GROUPS = [
     ['talbild', 'Talbild']
   ].map(([key, label]) => [key, label, TONES.numberSense]),
   [
-    ['addition', 'Bara addition'],
-    ['subtraction', 'Bara subtraktion'],
-    ['multiplication', 'Bara multiplikation'],
-    ['division', 'Bara division']
-  ].map(([key, label]) => [key, label, TONES.basic]),
-  [
     ['algebra_evaluate', 'Algebra (räkna ut)'],
     ['algebra_simplify', 'Algebra (förenkla)']
   ].map(([key, label]) => [key, label, TONES.algebra]),
   [
-    ['mixed', 'Kombination'],
     ['fractions', 'Bråk'],
     ['percentage', 'Procent'],
     ['arithmetic_expressions', 'Prioriteringsregler']
@@ -96,6 +89,7 @@ export default function AssignmentsPanel({
 }) {
   const [qrAssignment, setQrAssignment] = useState(null)
   const [showMathPracticeCreator, setShowMathPracticeCreator] = useState(false)
+  const [customOperations, setCustomOperations] = useState(null)
   const [showSubitizingCreator, setShowSubitizingCreator] = useState(false)
   const [presetTarget, setPresetTarget] = useState('')
   const [breakGames, setBreakGames] = useState(false)
@@ -199,11 +193,12 @@ export default function AssignmentsPanel({
       </AssignmentModuleBox>
 
       <AssignmentModuleBox
-        title="Eget uppdrag"
+        title="Räkneuppdrag"
         hint={HINTS.builder}
-        actions={<button type="button" onClick={() => setShowMathPracticeCreator(true)} className={`${BUTTON_BASE} ${TONES.custom}`}>Skapa egna</button>}
+        actions={<button type="button" onClick={() => { setCustomOperations(null); setShowMathPracticeCreator(true) }} className={`${BUTTON_BASE} ${TONES.custom}`}>Skapa egna</button>}
       >
-        <AssignmentBuilder breakGames={breakGames} workspaces={workspaces} onCreated={onCreateMathPractice} />
+        <AssignmentBuilder breakGames={breakGames} workspaces={workspaces} onCreated={onCreateMathPractice}
+          onOpenCustom={picked => { setCustomOperations(picked); setShowMathPracticeCreator(true) }} />
       </AssignmentModuleBox>
 
       <AssignmentModuleBox title="Tabell" hint={HINTS.table}>
@@ -283,6 +278,7 @@ export default function AssignmentsPanel({
         <MathPracticeCreatorDialog
           initialWorkspaces={workspaces}
           initialBreakGames={breakGames}
+          initialOperations={customOperations}
           onCreate={(assignment) => {
             onCreateMathPractice(assignment)
             setShowMathPracticeCreator(false)

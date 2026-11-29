@@ -2,7 +2,7 @@
 // can be active at once, and the teacher sees and ends them per class or group.
 import { test, expect } from '@playwright/test'
 import { createPupil, login } from './lib/app.js'
-import { createTeacher, openSubTab, openTab, selectOnlyClass, teacherLogin } from './lib/teacher.js'
+import { createTeacher, openSubTab, openTab, selectOnlyClass, teacherLogin, createOperationAssignment } from './lib/teacher.js'
 
 async function setup(request) {
   const tag = Math.random().toString(36).slice(2, 6)
@@ -16,8 +16,8 @@ async function setup(request) {
 }
 
 async function createPreset(page, label) {
-  await page.getByRole('button', { name: label, exact: true }).click()
-  const row = page.locator('[data-assignment-row]', { hasText: label.replace('Bara ', '') }).first()
+  await createOperationAssignment(page, [label])
+  const row = page.locator('[data-assignment-row]', { hasText: label }).first()
   await expect(row).toBeVisible()
   return { row, title: (await row.locator('p.font-medium').innerText()).trim() }
 }
@@ -39,8 +39,8 @@ test('Several assignments activated for a group reach its pupils only, and can b
   await teacherLogin(page, teacher)
   await selectOnlyClass(page, `Grupp: ${group.name}`)
   await openTab(page, 'Uppdrag & tickets')
-  const subtraction = await createPreset(page, 'Bara subtraktion')
-  const addition = await createPreset(page, 'Bara addition')
+  const subtraction = await createPreset(page, 'Subtraktion')
+  const addition = await createPreset(page, 'Addition')
   await subtraction.row.getByRole('button', { name: /^Aktivera/ }).click()
   await expect(subtraction.row.getByRole('button', { name: /^Avaktivera/ })).toBeVisible()
   await addition.row.getByRole('button', { name: /^Aktivera/ }).click()
@@ -74,7 +74,7 @@ test('An assignment can be given to one pupil through the recipient picker', asy
   await picker.getByRole('searchbox', { name: 'Sök elev' }).fill('Grupp')
   await picker.getByRole('button', { name: /^Lägg till Grupp/ }).first().click()
   await expect(picker.locator('[data-recipient-summary]')).toHaveText('1 elev totalt')
-  const subtraction = await createPreset(page, 'Bara subtraktion')
+  const subtraction = await createPreset(page, 'Subtraktion')
   await subtraction.row.getByRole('button', { name: 'Aktivera', exact: true }).click()
   await expect(subtraction.row).toContainText('Aktiv i')
   const overview = page.locator('[data-recipient-overview-row]', { hasText: subtraction.title })
@@ -124,7 +124,7 @@ test('An assignment activated for a class shows per class and starts for its pup
   await teacherLogin(page, teacher)
   await selectOnlyClass(page, klass.name)
   await openTab(page, 'Uppdrag & tickets')
-  const subtraction = await createPreset(page, 'Bara subtraktion')
+  const subtraction = await createPreset(page, 'Subtraktion')
   await subtraction.row.getByRole('button', { name: /^Aktivera/ }).click()
   await expect(subtraction.row).toContainText(`Aktiv i ${klass.name}`)
   const context = await browser.newContext()

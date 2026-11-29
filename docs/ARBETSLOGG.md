@@ -1,5 +1,15 @@
 # Arbetslogg
 
+## 2026-11-29 · PR #54 i skarp drift
+
+Simon gav klartecken. Merge-commit 5714b8c på master, Vercel-projektet sekvens dpl_FPAAZyx7KnJS8aFHHVRDV3tqHcrY READY. matematik.ximon.se svarar 200 och serverar index-D-6KR4kS.js, samma bundle som det lokala bygget av samma kod — driften kör alltså exakt det som verifierats.
+
+Innehåll: VT-mallen, begreppsmål för cirkel, kvadrat, rektangel och romb, klassflaggor för geometri, begrepp och Fokuspunkten, samt modulen Räkneuppdrag. 20 commits, 79 filer.
+
+Klassflaggorna är avstängda som standard, så de tre områdena behöver kryssas i per klass under Klasshantering innan eleverna ser dem igen. Inga riktiga elevutfall finns än på något begreppsmål.
+
+Nästa: uppritning av elevens startsida, därefter felen i begreppskorten. Öppna punkter i docs/OPPNA_PUNKTER.md.
+
 ## 2026-11-29 · PR #54 klar för granskning
 
 Simon valde PR före skarp drift. PR #54 togs ur utkastläge med uppdaterad beskrivning: 18 commits, 79 filer. Kontrollen check-pr-documentation kräver att båda alternativen under Dokumentation står kvar i mallen, att exakt ett är kryssat och att raden slutar med punkt efter "uppdaterade" — kolon där fäller den. Noterat här eftersom det inte syns i mallen och kostade tre försök.

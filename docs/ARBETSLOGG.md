@@ -1,5 +1,13 @@
 # Arbetslogg
 
+## 2026-11-29 · Flashcard-vyn städad
+
+Simons punkt 1 till 4 om begreppskorten. Fliken heter nu Flashcard. Instruktionen är en rad: "Här övar du in begreppen. Klicka på kortet för att vända på det." Räknaren "Kort x av y" ligger längst ner i liten grå text i stället för ovanför kortet. Tre textblock ovanför kortet har blivit ett.
+
+Lärarvyn säger fortfarande Begreppskort. Simons önskemål gällde elevens vy, och lärarens språk är inte ändrat utan begäran.
+
+Kvar av begreppspunkterna: transparent bakgrund på bilder i Öva begreppen, förklaringarnas innehåll, och de två felen — uppläsningen och att rätt svar alltid ligger först.
+
 ## 2026-11-29 · Division stannar vid ensiffrig nämnare
 
 Simons beslut. Nivå 8 till 12 hade två- och tresiffriga nämnare och är omgjorda: 8 fyrsiffrig delat med ensiffrig, 9 delat med 10, 10 fyrsiffrig med stora tal, 11 delat med 100, 12 delat med 1000. Tiopotenserna är utspridda så trappan fortsätter stiga i täljaren utan att nämnaren växer.

@@ -11,6 +11,10 @@ export default function ClassSettingsForm({ classRecord, teachers, directory, on
   const [teacherIds, setTeacherIds] = useState(classRecord.teacherIds || [])
   const [enabledOperations, setEnabledOperations] = useState(() => resolveClassOperations(classRecord))
   const [talbildEnabled, setTalbildEnabled] = useState(classRecord.talbildEnabled === true)
+  // Samma regel som talbild: ingenting syns för eleven som läraren inte slått på.
+  const [geometryEnabled, setGeometryEnabled] = useState(classRecord.geometryEnabled === true)
+  const [conceptEnabled, setConceptEnabled] = useState(classRecord.conceptEnabled === true)
+  const [focusEnabled, setFocusEnabled] = useState(classRecord.focusEnabled === true)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const extras = getTogglableExtras()
@@ -30,6 +34,7 @@ export default function ClassSettingsForm({ classRecord, teachers, directory, on
       method: 'PUT',
       body: JSON.stringify({
         name, teacherIds, schoolId, enabledOperations, talbildEnabled,
+        geometryEnabled, conceptEnabled, focusEnabled,
         enabledExtras: enabledOperations.filter(id => !STANDARD_OPERATIONS.includes(id))
       })
     })
@@ -84,6 +89,21 @@ export default function ClassSettingsForm({ classRecord, teachers, directory, on
             <input type="checkbox" checked={talbildEnabled}
               onChange={event => setTalbildEnabled(event.target.checked)} />
             Talbild (snabb taluppfattning)
+          </label>
+          <label className="flex cursor-pointer items-center gap-1 rounded border border-gray-200 bg-gray-50 px-2 py-1.5">
+            <input type="checkbox" checked={geometryEnabled}
+              onChange={event => setGeometryEnabled(event.target.checked)} />
+            Geometri (figurer och begreppsmål)
+          </label>
+          <label className="flex cursor-pointer items-center gap-1 rounded border border-gray-200 bg-gray-50 px-2 py-1.5">
+            <input type="checkbox" checked={conceptEnabled}
+              onChange={event => setConceptEnabled(event.target.checked)} />
+            Begrepp (begreppskort och övningar)
+          </label>
+          <label className="flex cursor-pointer items-center gap-1 rounded border border-gray-200 bg-gray-50 px-2 py-1.5">
+            <input type="checkbox" checked={focusEnabled}
+              onChange={event => setFocusEnabled(event.target.checked)} />
+            Fokuspunkten (frivillig uppvärmning)
           </label>
         </div>
       </fieldset>

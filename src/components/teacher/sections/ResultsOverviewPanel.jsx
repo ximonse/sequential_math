@@ -33,7 +33,7 @@ export default function ResultsOverviewPanel({
 }) {
   return (
     <div className="mb-6">
-      <GeometryResults students={geometryStudents} classIds={geometryClassIds} />
+      <GeometryResults students={geometryStudents} classIds={geometryClassIds} onAssign={onCreateQuickAssignment} />
       {students.length === 0 ? (
         <div className="bg-white rounded-lg p-8 shadow text-center">
           <div className="flex items-center justify-between mb-2">

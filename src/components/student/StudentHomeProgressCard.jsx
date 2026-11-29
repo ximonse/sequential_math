@@ -16,6 +16,7 @@ export default function StudentHomeProgressCard({
   operationMasteryBoards,
   onSelectLevel,
   geometryProgress,
+  geometryPilot,
   conceptProgress,
   onStartGeometryPractice,
   onStartConceptPractice,
@@ -64,7 +65,7 @@ export default function StudentHomeProgressCard({
         )}
       </section>
 
-      <section className="mt-4 border-t border-gray-200 pt-3" aria-labelledby="geometry-progress-title">
+      {geometryProgress && <section className="mt-4 border-t border-gray-200 pt-3" aria-labelledby="geometry-progress-title">
         <h3 id="geometry-progress-title" className="text-sm font-semibold text-gray-800">Geometri</h3>
         <ul className="divide-y divide-gray-100">
           {geometryProgress.map(area => <AreaProgressRow key={area.id} label={area.label} onStart={() => onStartGeometryPractice(area.id)}>
@@ -73,9 +74,30 @@ export default function StudentHomeProgressCard({
             </> : 'Ej påbörjat'}
           </AreaProgressRow>)}
         </ul>
-      </section>
+        {geometryPilot && <section className="mt-2 rounded-lg border border-gray-200 p-3" aria-label="Begreppsmål i Plana figurer">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <h4 className="text-sm font-semibold text-gray-800">Plana figurer – begreppsmål</h4>
+            <button type="button" className="rounded-lg border border-blue-200 px-3 py-2 text-sm font-medium text-blue-900 hover:bg-blue-50"
+              onClick={() => onStartGeometryPractice('geometry_plane', geometryPilot.nextGoal)}>Fortsätt träna</button>
+          </div>
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {geometryPilot.goals.map(goal => <li key={goal.id}
+              className={`rounded-lg border p-3 text-sm ${goal.cleared ? 'border-green-300 bg-green-50' : 'border-gray-200'}`}>
+              <p className="font-semibold text-gray-800">{goal.label}{goal.cleared && ' · Grundmålet klarat'}</p>
+              <p className="mt-1 text-gray-700">{goal.cleared ? goal.shown : goal.goal}</p>
+              {goal.reviewed && <p className="mt-1 text-green-800">Du visade det igen i ett nytt exempel.</p>}
+              {goal.reviewWrong && <p className="mt-1 text-gray-700">Öva igen på {goal.id === 'square' ? 'vridna kvadrater' : 'cirklar bland månghörningar'}.</p>}
+              <button type="button" className="mt-2 rounded-lg border border-blue-200 bg-white px-3 py-2 font-medium text-blue-900 hover:bg-blue-50"
+                aria-label={goal.label + ' – ' + (goal.nextLabel || (goal.started ? 'Fortsätt träna' : 'Börja träna'))}
+                onClick={() => onStartGeometryPractice('geometry_plane', goal.id)}>
+                {goal.nextLabel || (goal.started ? 'Fortsätt träna' : 'Börja träna')}
+              </button>
+            </li>)}
+          </ul>
+        </section>}
+      </section>}
 
-      <section className="mt-4 border-t border-gray-200 pt-3" aria-labelledby="concept-progress-title">
+      {conceptProgress && <section className="mt-4 border-t border-gray-200 pt-3" aria-labelledby="concept-progress-title">
         <h3 id="concept-progress-title" className="text-sm font-semibold text-gray-800">Begrepp</h3>
         {conceptProgress.some(area => area.turned || area.answered) && <p className="mt-1 text-xs text-gray-500">Senaste övade omgången per område</p>}
         <ul className="divide-y divide-gray-100">
@@ -86,7 +108,7 @@ export default function StudentHomeProgressCard({
             </> : 'Ej påbörjat'}
           </AreaProgressRow>)}
         </ul>
-      </section>
+      </section>}
     </div>
   )
 }

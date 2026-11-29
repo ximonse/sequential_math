@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><title>Skiss: lärarens uppdragsvy</title>
+<style>
+ :root{--slate900:#0f172a;--slate700:#334155;--slate500:#64748b;--slate300:#cbd5e1;--slate200:#e2e8f0;--blue600:#2563eb;--blue700:#1d4ed8}
+ *{box-sizing:border-box} body{margin:0;background:#eef2f7;color:var(--slate900);font:15px/1.45 system-ui,"Segoe UI",sans-serif}
+ .wrap{max-width:960px;margin:0 auto;padding:18px}
+ h1{font-size:19px;margin:0 0 4px} .lede{color:var(--slate500);font-size:13px;margin:0 0 14px}
+ .toggle{display:inline-flex;border:1px solid var(--slate300);border-radius:8px;overflow:hidden;margin-bottom:14px}
+ .toggle button{border:0;background:#fff;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;color:var(--slate700);cursor:pointer}
+ .toggle button[aria-pressed=true]{background:var(--blue600);color:#fff}
+ .panel{background:#fff;border:1px solid var(--slate200);border-radius:11px;padding:13px}
+ .panel h2{font-size:15px;margin:0 0 9px}
+ .box{border:1px solid var(--slate200);background:rgba(248,250,252,.8);border-radius:9px;padding:8px 10px;margin-bottom:10px}
+ .box h3{font-size:13px;margin:0 0 6px;display:flex;align-items:center;gap:6px}
+ .i{width:15px;height:15px;border-radius:50%;border:1px solid var(--slate300);color:var(--slate500);font-size:10px;display:inline-flex;align-items:center;justify-content:center;cursor:help;background:#fff}
+ .chips{display:flex;flex-wrap:wrap;gap:5px}
+ .chip{border:1px solid var(--slate300);background:#fff;border-radius:7px;padding:3px 9px;font-size:13px;cursor:pointer;font-family:inherit}
+ .chip[aria-pressed=true]{background:var(--blue600);border-color:var(--blue700);color:#fff}
+ .row{display:flex;flex-wrap:wrap;gap:11px;align-items:center;font-size:13px;margin-top:7px}
+ select,input[type=number]{border:1px solid var(--slate300);border-radius:5px;padding:2px 5px;font:inherit;font-size:13px}
+ input[type=number]{width:62px}
+ .go{background:var(--blue600);color:#fff;border:0;border-radius:7px;padding:5px 13px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+ details.more{margin-top:7px;border-top:1px dashed var(--slate200);padding-top:6px}
+ details.more summary{cursor:pointer;font-size:12.5px;color:var(--blue700);font-weight:600}
+ .warn{margin-top:7px;background:#fffbeb;border:1px solid #fcd34d;border-radius:7px;padding:6px 9px;font-size:12.5px;color:#78350f}
+ .out{margin-top:9px;background:#f0fdf4;border:1px solid #86efac;border-radius:7px;padding:7px 10px;font-size:13px;color:#14532d}
+ .old .chip{cursor:default}
+ .note{font-size:12px;color:var(--slate500);margin-top:5px}
+ .flag{display:inline-block;background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d;border-radius:5px;padding:1px 6px;font-size:11.5px;margin-left:5px}
+</style></head><body><div class="wrap">
+<h1>Lärarens uppdragsvy</h1>
+<p class="lede">Skiss, inte byggd kod. Syntetiska data. Växla mellan nuläget och förslaget.</p>
+<div class="toggle" role="group" aria-label="Visa">
+  <button id="bNow" aria-pressed="false" onclick="show('now')">Nuläge</button>
+  <button id="bNew" aria-pressed="true" onclick="show('new')">Förslag</button>
+</div>
+
+<section id="now" class="panel" hidden>
+  <h2>Uppdrag via länk — som det ser ut i dag</h2>
+  <div class="box"><h3>Domäner <span class="i" title="Finns i dag">i</span></h3>
+    <div class="old chips">
+      <span class="chip">Talpar</span><span class="chip">Dubblor</span><span class="chip">Talbild</span>
+      <span class="chip">Bara addition</span><span class="chip">Bara subtraktion</span><span class="chip">Bara multiplikation</span><span class="chip">Bara division</span>
+      <span class="chip">Algebra (räkna ut)</span><span class="chip">Algebra (förenkla)</span>
+      <span class="chip">Kombination</span><span class="chip">Bråk</span><span class="chip">Procent</span><span class="chip">Prioriteringsregler</span>
+    </div>
+    <p class="note">Ett klick ger ett färdigt uppdrag, ingen inställning. "Kombination" finns men du kan inte välja vilka räknesätt som kombineras.<span class="flag">dubblering</span></p>
+  </div>
+  <div class="box"><h3>Eget uppdrag <span class="i" title="Finns i dag">i</span></h3>
+    <div class="row">Räknesätt <select><option>Multiplikation</option></select>
+      Antal <input type="number" value="8">
+      <label><input type="radio" checked> Anpassad</label>
+      <label><input type="radio"> Från lätt till svår</label>
+      <label><input type="radio"> Bestämd nivå</label>
+      <button class="go">Skapa uppdrag</button></div>
+    <p class="note">Ett enda räknesätt. Samma räknesätt som Domäner redan delar ut, men med nivåval.<span class="flag">dubblering</span></p>
+  </div>
+  <div class="box"><h3>Skapa egna — bakom en knapp, egen dialog</h3>
+    <p class="note">Flera räknesätt, talområde min och max, filter jämna eller udda, antal, slumpa ordning, dölj nedräkning. Delar inget med de två ovan.<span class="flag">gömt</span></p>
+  </div>
+</section>
+
+<section id="new" class="panel">
+  <h2>Uppdrag via länk — förslag</h2>
+  <div class="box"><h3>Räkneuppdrag <span class="i" title="Välj ett eller flera räknesätt. Eleven får frågor på sin egen nivå om du inte väljer annat.">i</span></h3>
+    <div class="chips" id="ops"></div>
+    <div class="row">
+      Antal <input type="number" id="count" value="12" onchange="draw()">
+      <label><input type="radio" name="m" value="adaptive" checked onchange="draw()"> Anpassad efter eleven</label>
+      <label><input type="radio" name="m" value="staircase" onchange="draw()"> Från lätt till svår</label>
+      <label><input type="radio" name="m" value="fixed" onchange="draw()"> Bestämd nivå</label>
+      <span id="lvl" hidden>nivå <select id="level" onchange="draw()"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></span>
+    </div>
+    <details class="more"><summary>Fler inställningar</summary>
+      <div class="row">
+        Första talet <input type="number" id="aMin" placeholder="min" onchange="draw()"> till <input type="number" id="aMax" placeholder="max" onchange="draw()">
+        <select id="aF" onchange="draw()"><option value="">alla</option><option value="jämna">jämna</option><option value="udda">udda</option></select>
+      </div>
+      <div class="row">
+        Andra talet <input type="number" id="bMin" placeholder="min" onchange="draw()"> till <input type="number" id="bMax" placeholder="max" onchange="draw()">
+        <select id="bF" onchange="draw()"><option value="">alla</option><option value="jämna">jämna</option><option value="udda">udda</option></select>
+      </div>
+      <div class="row"><label><input type="checkbox" id="shuf" onchange="draw()"> Slumpa ordning</label>
+        <label><input type="checkbox" id="hide" onchange="draw()"> Dölj nedräkning</label></div>
+      <div class="warn" id="warn" hidden><b>Vägvalet du behöver ta:</b> anger du ett talområde kan uppdraget inte längre följa elevens nivå — det blir en fast övning. Ska modulen byta läge av sig själv, eller ska talområdet vara urgråat så länge "Anpassad" är vald?</div>
+    </details>
+    <div class="out" id="out"></div>
+    <div class="row"><button class="go" onclick="draw()">Skapa uppdrag</button></div>
+  </div>
+  <p class="note">Talbild, Bråk, Procent, Prioriteringsregler och Algebra ligger kvar som egna knappar — de har egna dialoger eller saknar nivåval. Tabell, Fokusövning, Begrepp, Geometri och Arbetsytor är orörda.</p>
+</section>
+
+<script>
+const OPS = [['addition','Addition'],['subtraction','Subtraktion'],['multiplication','Multiplikation'],['division','Division'],['number_bonds','Talpar'],['doubles','Dubblor']]
+const picked = new Set(['multiplication'])
+function show(w){
+  document.getElementById('now').hidden = w !== 'now'
+  document.getElementById('new').hidden = w !== 'new'
+  document.getElementById('bNow').setAttribute('aria-pressed', String(w === 'now'))
+  document.getElementById('bNew').setAttribute('aria-pressed', String(w === 'new'))
+}
+function build(){
+  document.getElementById('ops').innerHTML = OPS.map(function (pair) {
+    return '<button class="chip" aria-pressed="' + picked.has(pair[0]) + '" onclick="tog(\'' + pair[0] + '\')">' + pair[1] + '</button>'
+  }).join('')
+}
+function tog(k){ picked.has(k) ? picked.delete(k) : picked.add(k); build(); draw() }
+function val(id){ return document.getElementById(id).value }
+function draw(){
+  const mode = document.querySelector('input[name=m]:checked').value
+  document.getElementById('lvl').hidden = mode !== 'fixed'
+  const hasRange = ['aMin','aMax','bMin','bMax'].some(function (id) { return val(id) !== '' })
+  document.getElementById('warn').hidden = !(hasRange && mode === 'adaptive')
+  const names = OPS.filter(function (p) { return picked.has(p[0]) }).map(function (p) { return p[1] })
+  const title = names.length ? names.join(' + ') : 'inget räknesätt valt'
+  const lvlTxt = mode === 'adaptive' ? 'elevens egen nivå' : mode === 'staircase' ? 'stigande nivå' : 'nivå ' + val('level')
+  const extra = []
+  if (val('aMin') || val('aMax')) extra.push('första talet ' + (val('aMin') || '?') + ' till ' + (val('aMax') || '?'))
+  if (val('aF')) extra.push('första ' + val('aF'))
+  if (val('bMin') || val('bMax')) extra.push('andra talet ' + (val('bMin') || '?') + ' till ' + (val('bMax') || '?'))
+  if (val('bF')) extra.push('andra ' + val('bF'))
+  if (document.getElementById('shuf').checked) extra.push('slumpad ordning')
+  if (document.getElementById('hide').checked) extra.push('utan nedräkning')
+  document.getElementById('out').textContent = 'Blir: "' + title + '", ' + val('count') + ' frågor, ' + lvlTxt + (extra.length ? ' · ' + extra.join(' · ') : '')
+}
+build(); draw(); show('new')
+</script>
+</div></body></html>

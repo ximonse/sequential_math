@@ -44,7 +44,8 @@ export default function ScreeningImageQuestion({ task, selected = [], onChange, 
         {task.options.map((option, index) => {
           const feedback = getFeedback?.(option.id)
           return <button key={option.id} type="button" aria-pressed={selected.includes(option.id)}
-            aria-description={feedback === 'correct' ? 'Rätt svar' : feedback === 'incorrect' ? 'Fel svar' : undefined}
+            aria-description={feedback === 'correct' ? 'Rätt svar' : feedback === 'incorrect' ? 'Fel svar'
+              : feedback === 'missed' ? 'Hörde också hit' : undefined}
             data-answer-feedback={feedback}
             {...readable?.(option.image ? 'Bild ' + (index + 1) : option.labelSv)}
             aria-label={option.labelSv || `Bild ${index + 1}`} disabled={disabled} className="screening-option"
@@ -54,7 +55,8 @@ export default function ScreeningImageQuestion({ task, selected = [], onChange, 
             onClick={event => { if (event.detail === 0 || !gesture.current?.cancelled) choose(option.id); gesture.current = null }}>
             {option.image ? <ScreeningImage image={option.image} context={context} /> : <span>{option.labelSv}</span>}
             <span className="screening-selected-symbol" aria-hidden="true">
-              {feedback === 'incorrect' ? '×' : feedback === 'correct' || selected.includes(option.id) ? '✓' : ''}
+              {feedback === 'incorrect' ? '×' : feedback === 'missed' ? '○'
+                : feedback === 'correct' || selected.includes(option.id) ? '✓' : ''}
             </span>
           </button>
         })}

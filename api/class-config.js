@@ -32,6 +32,9 @@ export default async function handler(req, res) {
       enabledExtras,
       enabledOperations: resolveClassOperations(kvClass),
       talbildEnabled: kvClass?.talbildEnabled === true,
+      geometryEnabled: kvClass?.geometryEnabled === true,
+      conceptEnabled: kvClass?.conceptEnabled === true,
+      focusEnabled: kvClass?.focusEnabled === true,
       activeAssignmentPayload: String(readActiveAssignments(kvClass)[0]?.payload || '')
     })
   } catch {

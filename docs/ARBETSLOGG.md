@@ -1,5 +1,89 @@
 # Arbetslogg
 
+## 2026-11-29 · PR #54 klar för granskning
+
+Simon valde PR före skarp drift. PR #54 togs ur utkastläge med uppdaterad beskrivning: 18 commits, 79 filer. Kontrollen check-pr-documentation kräver att båda alternativen under Dokumentation står kvar i mallen, att exakt ett är kryssat och att raden slutar med punkt efter "uppdaterade" — kolon där fäller den. Noterat här eftersom det inte syns i mallen och kostade tre försök.
+
+Kvar innan merge: Simon säger production. Klassflaggorna är avstängda som standard, så geometri, begrepp och Fokuspunkten försvinner ur befintliga klasser tills de kryssas i.
+
+## 2026-11-29 · Räkneuppdrag: Domäner och eget uppdrag ihopslagna
+
+Simon valde urgråat och gav bygg. De fyra räknesätten är nu flerval i en modul och kan kombineras i samma uppdrag, vilket den gamla knappen Kombination inte kunde uttrycka. Knapparna Bara addition, Bara subtraktion, Bara multiplikation, Bara division och Kombination utgår ur Domäner. Talbild, Talpar, Dubblor, Bråk, Procent, Prioriteringsregler och Algebra ligger kvar där enligt planen.
+
+Egna tal öppnar Skapa egna med de valda räknesätten ifyllda, och knappen är urgråad medan nivån anpassas efter eleven. Skälet står i gränssnittet: egna tal hör till kind math_practice, som saknar nivåbegrepp.
+
+Konsekvens att känna till: de gamla domänknapparna hade handplockade nivåintervall per räknesätt, addition 1-8 och multiplikation 3-10. Modulen ger 1-12 vid Anpassad, eftersom eleven ändå får frågor på sin egen nivå. Robotarnas förväntningar är uppdaterade till det.
+
+Agentens eget misstag: jag tog också bort Bråk, Procent, Prioriteringsregler och Algebra ur Domäner och la dem som chips, vilket planen inte sa. Det gav samma ord på två ställen och fler röda robotar. Återställt till planen: chipsen håller bara de fyra räknesätten.
+
+1 464 tester, bygge och 32 robotar gröna med en arbetare, 0 regelbrott. Statistik och analys är inte rörda; båda vägarna gick redan via createAssignment.
+
+## 2026-11-29 · Klassflaggor och infoknappar i uppdragspanelen
+
+Simon såg att Simonelev visade geometri, begrepp och Fokuspunkten utan att något delats ut. Orsak: talbild hade klassflagga, de tre andra hade ingen. De följer nu samma kedja och syns inte förrän läraren kryssat i dem. Avslaget område tar bort hela avsnittet i Framsteg, inte bara innehållet.
+
+Agentens eget val: Fokuspunkten behålls när klasskonfigurationen inte gick att läsa. Robotkontrollen focus.robot.js:258 skyddar att den finns vid 503, och den regeln behölls i stället för att skrivas om. Döljs alltså bara när vi vet att den är avslagen. Simon kan vända på det.
+
+Uppdragspanelen: Begrepp och Geometri fick infoknappar, geometritexten säger att delområden och grundmål är två olika saker. Uppläsningsvalet ligger inline i båda som i övriga boxar. Arbetsytor flyttad sist eftersom den är en inställning för flera uppdragstyper, inte en egen innehållstyp.
+
+Robotarna föll två gånger och hittade båda felen: först 17 av 17 när null skickades till framstegskortet, sedan en på fokuskonflikten. 17 robotar, 1 463 tester och bygge gröna, 0 regelbrott.
+
+Parkerat enligt Simon: spökuppdraget i elevens lista, utdelning av Fokuspunkten som uppdrag och i fri träning, att Simonelev inte går att spara i en annan klass, och uppritningen av startsidan och uppdragsvyn.
+
+## 2026-11-29 · Preview ombyggd med rektangel och romb
+
+På Simons begäran. dpl_BwKzRGiBK7qfJShyZyHAdG9Q6WcZ, READY för ff4d0d9 i Vercel-projektet sekvens, utan prod-flaggan. Stående grenadress oförändrad. Den skarpa driften står kvar på 1920324 och berördes inte. Inloggad provning återstår.
+
+## 2026-11-29 · Romben, rektangelns spegelbild
+
+Samma upplägg som rektangeln men med aspekterna ombytta. Rombens kritiska aspekt är fyra lika långa sidor, och vinklarna är ovidkommande, vilket gör kvadraten till en romb också. Samma parallellogram bär båda kontrasterna: mot rektangeln skiljer det i vinklar med sidlängderna lika, mot romben skiljer det i sidlängder med lutningen lika. Inga nya figurer behövdes.
+
+Tre av familjens sex begrepp har nu eget mål: kvadrat, rektangel, romb. Parallellogram och parallelltrapets återstår och kräver att parallellitet urskiljs först; den aspekten finns inte som eget innehåll i banken. Allmän fyrhörning återstår också. 1 463 tester, bygge och åtta robotar gröna med en arbetare, 0 regelbrott.
+
+## 2026-11-29 · Rektangeln som eget begreppsmål
+
+Första begreppet byggt med mallen från grunden. Riktad forskningskoll först: inklusionshierarkin mellan fyrhörningar är **obelagd** i de 69 källorna, men parallellitet pekas ut som överordnad kritisk aspekt, och Montessori-sekvensen fyrhörning, parallelltrapets, parallellogram, rektangel och romb, kvadrat är belagd för att särskilja figurerna — inte för att etablera inklusion. Teoretiskt ska de enskilda figurerna urskiljas före hierarkin.
+
+Rektangelns enda kritiska aspekt är fyra räta hörn. Sidornas längd är ovidkommande, vilket är just därför kvadraten också är en rektangel. Följden: helhet, kontrast mot ett parallellogram med samma sidlängder där bara vinklarna skiljer, sedan generalisering över sidlängd (där kvadraten kommer in) och över läge som de två kontrollfrågorna, och fusion sist. Två nya figurer: en avlång rektangel 110 x 74 och ett parallellogram med samma sidlängder och samma lutning som den befintliga romben, så det kan bära både vinkelkontrasten och rombens kommande sidlängdskontrast.
+
+1 459 tester inklusive två nya för rektangeln, bygge och åtta robotar gröna med en arbetare, 0 regelbrott. Visuellt granskat: kontrasten och inklusionsfrågan. Romb, parallellogram och parallelltrapets återstår i familjen.
+
+## 2026-11-29 · Preview beställd för VT-piloten
+
+Grenen pushad och PR #54 öppnad som utkast. Preview byggd på Vercel-projektet sekvens, dpl_HNSoushJAxrgRgK7FDaSCJi2GukH, READY för e7b197f, utan --prod. Stående grenadress: sekvens-git-codex-vt-begreppsprogression-ximonses-projects.vercel.app. Ingen bestående .vercel-länk skapades. Produktionen står kvar på 1920324.
+
+Före pushen: 1 459 tester, bygge och hela klickrobotsviten. 220 gröna med fyra arbetare och tre röda, som alla blev gröna vid omkörning med en arbetare och räknas som parallellfel. 0 regelbrott. Inloggad provning i Preview återstår, och Simon har inte sett funktionen i drift än.
+
+## 2026-11-29 · Otillräckligt svar skiljs från fel
+
+Ett flervalssvar där eleven markerat några men inte alla rätta visade tidigare grön bock på både det valda och det missade, så eleven fick intrycket att svaret var rätt medan grundmålet räknade det som fel. Simon: att missa en gör inte den valda figuren felaktig. Svaret är otillräckligt, inte fel.
+
+Simons justering: i stället för att dekorera den missade figuren tönas de som inte hör till begreppet ner till ljusgrått. Då står elevens val och den missade kvar tillsammans i full styrka och kan jämföras, vilket också är vad variationsteorin efterfrågar: skillnad mot en nedtonad bakgrund. Kontrastroboten för teman är grön.
+
+Tre utfall skiljs nu åt. Elevens egna rätta val behåller sin bock, felvalda får rött som förut, och en rätt figur eleven inte valde får en egen markering: streckad kant och ring, varken grön eller röd. Simon valde den markeringen framför ingen alls, eftersom eleven annars inte kan se vilken figur som menas och därmed inte jämföra de två. Texten är kort och på vanlig tränings nivå: "En rätt, men du missade en." Ingen utvecklad förklaring till eleven; den är lärarens.
+
+Progressionen behövde ingen ändring. Ett otillräckligt svar räknades redan som felslag, så grundmålet låses inte upp och ett nytt exempel erbjuds. Robotkontrollen skrevs först och var röd. 1 459 tester, bygge och nio robotar gröna med en arbetare, 0 regelbrott. Visuellt granskat av agenten i elevvyn.
+
+## 2026-11-29 · Mall för VT-frågeföljder och omgjord pilot
+
+Simon beslutade att variationen ska ligga i uppgiftskonstruktionen, inte i appens text till eleven: återkopplingen håller samma nivå som vanlig träning och läraren står för den utvecklade. Mallen finns i docs/VT_FRAGEFOLJD.md med sex steg, fem bindande spärrar om hantverket och två vägledande om innehållet. Underlaget är två genomgångar av notebooken "VT och matematik", vid den andra 69 källor. Tre fynd ändrade mallen: samtidig visning av det som ska jämföras, inget rätt alternativ utpekat av ett ovidkommande drag, och distraktorer som täcker de kända felsätten. Ordningsregeln mjukades där källorna inte bär den: de fyra mönstren är analytiska kategorier, inte en obligatorisk fyrastegsmodell.
+
+Agentens eget fynd: kvadratens grundmål prövade inte kvadrat. Alla distraktorer var trianglar, så regeln "fyra hörn" räckte för klarsignal, och de två bästa kontrasterna låg i fördjupningen. Följden är omgjord: helhet, kontrast mot rektangel, kontrast mot romb i samma läge, sedan generalisering av läge och storlek som kontrollfrågor. Cirkeln fick ellipskontrasten flyttad in i grundmålet. Simons tröskel på två självständiga svar är oförändrad och ligger inom praxis i lektionsstudier.
+
+1 459 tester, produktionsbygge och fem robotar gröna med en arbetare, 0 regelbrott. Parkerat på Simons begäran: markeringen av ett otillräckligt svar, ocommittad i ../vt-parkerat med sitt robottest. Parkerat: elevutfall efter publicering.
+
+## 2026-11-28 · Övertagen VT-pilot och robotsvitens utfall
+
+Claude tog över den avbrutna Codex-sessionen för cirkel och kvadrat, committade det färdiga arbetet som 06fbc4f och körde den bredare klickrobotsviten som aldrig blev avslutad. Nio robotar var röda med fyra parallella arbetare; åtta blev gröna med en arbetare och räknas som parallellfel. Det kvarvarande felet i assignment-targets var rött även på 5ac72b1 men grönt på master, och spårades till 98936d3 som avsiktligt bytte mottagaröversiktens text mot en kloss per uppdrag med Avaktivera. Robotens förväntan på den gamla texten uppdaterades till uppdragets titel och dess Avaktivera-knapp i mottagarraden. Appen var inte felaktig; roboten var inaktuell. Agentens eget val: stärka kontrollen i stället för att ta bort den. Simon beslutar om etiketten Uppdrag ska tillbaka. 1 459 tester, produktionsbygge och samtliga berörda robotar gröna med en arbetare, 0 regelbrott. Ingen visuell granskning gjord av Claude och ingen publicering. Parkerat: elevutfall efter publicering.
+
+## 2026-11-28 · Grundmål för cirkel och kvadrat
+
+Simon godkände två nya kontrollsvar per grundmål före klarsignal, en jämförbar fråga i ett senare pass samt fördjupning med ellips respektive fyrhörningssortering. Lokalt finns begreppsklossar, sparade originalval, fasta uppdragsföljder och en riktad läraruppföljning för vridna kvadrater. Automatiska geometriska felmodeller har täckning 0 före och efter. Uppdragsgenomförande och kortvändning är separata från grundmålet. Svarshastighet används enbart i det tidigare geometriflödet. Gamma via PR #53 är den av Simon verifierade produktionsbaslinjen vid 1920324. Den nya piloten är lokal. 1 459 tester, produktionsbygge och fyra geometriklickprov godkända. Elevens kloss, cirkel–ellips-frågan och det ursprungliga elevsvaret i lärarvyn granskades visuellt.
+
+## 2026-11-28 · VT som projektriktning
+
+Simon godkände begreppsklossar, VT-vägledd progression och en första sammanhängande pilot för cirkel och kvadrat. Beslut, öppna klarkriterier och nästa arbetsmoment finns i [Framsteg-planen](GEOMETRI_OCH_BEGREPP_FRAMSTEG_PLAN.md). Ny lokal arbetsgren från Gamma fc83be0. Den nya piloten är planerad.
+
 ## 2026-11-28: Pilot för begreppskort och övningar
 
 - Lärare kan skapa och dela **Räknesättens språk** och **Linje, stråle, sträcka och diagonal** via vanliga uppdrag. Eleven kan också öppna samma områden från sin startsida. Räknesätt använder sortering av färdiga uttryck, geometri använder befintliga bildfrågor och namnval utan tidströskel i piloten.

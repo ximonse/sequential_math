@@ -32,8 +32,32 @@
   outline: none;
 }
 
+.screening-option[data-answer-feedback="missed"],
+.concept-sort-card[data-answer-feedback="missed"] {
+  background: #fff;
+  border-color: #475569;
+  color: #1e293b;
+  outline: none;
+}
+
+.screening-option[data-answer-feedback="dimmed"],
+.concept-sort-card[data-answer-feedback="dimmed"] {
+  background: #fff;
+  border-color: #e2e8f0;
+  color: #cbd5e1;
+  box-shadow: none;
+  outline: none;
+  /* Own animation: the shared one ends at full opacity and would override this. */
+  animation: answer-feedback-dim 150ms ease-out both;
+}
+
 .screening-option[data-answer-feedback] .screening-selected-symbol {
   color: inherit;
+}
+
+@keyframes answer-feedback-dim {
+  from { opacity: .72; }
+  to { opacity: .4; }
 }
 
 @keyframes answer-feedback-enter {
@@ -44,4 +68,6 @@
 @media (prefers-reduced-motion: reduce) {
   .screening-option[data-answer-feedback],
   .concept-sort-card[data-answer-feedback] { animation: none; }
+  .screening-option[data-answer-feedback="dimmed"],
+  .concept-sort-card[data-answer-feedback="dimmed"] { opacity: .4; }
 }

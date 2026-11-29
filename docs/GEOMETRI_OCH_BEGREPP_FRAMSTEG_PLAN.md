@@ -2,6 +2,52 @@
 
 Beslut 2026-11-28. Simon godkände upplägget med delområden, synliga framsteg och en senare prövning av blandad geometri.
 
+## Projektriktning från 2026-11-28 · Variationsteori i begreppsträningen
+
+Det här avsnittet styr fortsatt utveckling. Etapp 1 och den tidigare kvadrat–romb-piloten nedan dokumenterar utgångsläget i Gamma vid fc83be0. Nästa leverans är en sammanhängande pilot för cirkel och kvadrat i Plana figurer. Övriga former, Linjer och sträckor, Kroppar och blandad repetition kommer senare.
+
+### När ett nytt begrepp eller en domän planeras
+
+Mall, spärrar och forskningsunderlag för själva frågeföljden finns i
+[Variationsteori i appens frågeföljder](VT_FRAGEFOLJD.md). Punkterna nedan är
+projektriktningen; mallen är arbetsgången.
+
+1. Formulera lärandeobjektet med elevens ord. Vad ska eleven kunna känna igen, skilja åt eller benämna? Välj en egen kloss när målet går att öva och följa upp. När jämförelsen är själva målet kan flera begrepp höra ihop, exempelvis linje, stråle och sträcka.
+2. Ange vilken egenskap eleven kan behöva urskilja. Beskriv en tydlig första kontrast, vilka egenskaper som hålls lika och vilka som varierar. Pröva antagandet mot elevsvaren och justera exemplen.
+3. I quizappen ligger fokus på variationsmönstren kontrast, separation, generalisering och fusion. I Sequential vägleder Martons sekvens utformningen av pass och områden. Möt helheten, gör en skillnad möjlig att urskilja genom kontrast och separation, generalisera med nya exempel och återvänd till helheten där flera egenskaper behöver användas tillsammans. Kontrast kan återkomma när målet fördjupas. Låt innehållet avgöra frågeformat och antal steg.
+4. Bestäm vad ett självständigt svar kan visa om det utpekade målet, vad återkopplingen ska rikta uppmärksamheten mot och hur eleven senare får visa samma kunnande i en ny uppgift. För aritmetik kan en numrerad svårighetstrappa fortfarande passa. Begreppsinlärning börjar med orden och deras innebörd.
+
+### Första pilotens innehåll
+
+| Begrepp | Grundmål | Exempel på fördjupning |
+|---|---|---|
+| Cirkel | Hitta cirkeln bland flera månghörningar. Jämför kanten och hörnen. Hitta sedan alla cirklar när storlek, färg och placering varierar även bland alternativen. | Jämför en cirkel med en avlång ellips. Undersök avståndet från mitten till kanten. Återvänd till en ny blandad samling. |
+| Kvadrat | Hitta kvadraten bland flera olika trianglar. Uppmärksamma fyra respektive tre hörn. Känn igen kvadraten även när storlek och riktning varierar. | En avlång rektangel lyfter sidlängderna. En romb utan räta vinklar lyfter vinklarna. Sortera till sist nya fyrhörningar med hjälp av båda egenskaperna. Pröva också att en kvadrat hör till rektanglarna. |
+
+### Elevens väg genom träning och Framsteg
+
+Geometri samlar delområdena. På raden **Plana figurer** kan eleven välja **Fortsätt träna** direkt eller öppna området och välja en form. Återanvänd Framstegs välbekanta signaler. Antalet klossar följer begreppen och varje kloss visar ett begripligt mål. Exempel på texter är **Börja träna**, **Fortsätt träna** och **Grundmålet klarat**. I klossen står vad eleven visat och vilken övning som kommer härnäst. En påbörjad fördjupning bevarar det uppnådda grundmålet.
+
+Simon godkände två fullt rätta, självständiga första svar på olika kontrollfrågor per grundmål. Ett svar bekräftas före återkopplingen. Samma frågas första svar ligger till grund även om eleven svarar rätt vid en senare repetition. Efter ett fel finns nya exempel som kan ge det belägg som saknas. Svarshastighet ingår inte. Ett senare träningspass erbjuder en ny jämförbar uppgift. Resultatet på den kan visas i klossen utan att ett uppnått grundmål försvinner.
+
+Frågeföljden gjordes om 2026-11-29 efter forskningsgenomgången. Kvadrat börjar med en helhetsfråga bland trianglar och går sedan till två närkontraster: mot en avlång rektangel där sidlängden skiljer, och mot en romb i samma läge där vinklarna skiljer. Först därefter generaliseras läge och storlek, och det är de två kontrollfrågorna. Cirkel börjar bland månghörningar, kontrasteras mot en ellips och generaliseras över storlek. Distraktorerna är närliggande figurer i hela följden, inte trianglar. Färg är inte längre en egen kontrollfråga; den varierar i fusionen och i uppföljningen. Skälet är att en kategorikontrast bara öppnar den överordnade dimensionen: kvadrat mot trianglar prövar fyrhörning, inte kvadrat. Mall och spärrar finns i [VT_FRAGEFOLJD.md](VT_FRAGEFOLJD.md). Den ordinarie geometrins frågebank och nivåer ligger kvar som en egen väg i träningen.
+
+### Utdelning, svar och lärarens uppföljning
+
+Läraren ska kunna dela ut både **Plana figurer – grunder** och ett enskilt mål. Fri träning och uppdrag bidrar till samma begreppshistorik. Visa separat om ett utdelat pass är genomfört och vilket kunnande svaren ger stöd för. Ett svar räknas mot det mål eleven faktiskt fick visa. Trianglar som enbart förekom som alternativ ger ingen framstegssignal för triangel.
+
+Utgå från befintlig sparning. Kontrollera att fråge-ID och version, lärandeobjekt, jämförelse, visade alternativ, elevens ursprungliga val, tidpunkt och övningssammanhang kan återskapas. Bevara äldre svars betydelse. Visa läraren konkreta val och motexempel innan en möjlig felförståelse föreslås. Exempel: eleven markerade en upprätt kvadrat men utelämnade en vriden i två uppgifter. Figurens läge kan ha påverkat. Läraren ska kunna granska svaren och dela ut en riktad jämförelse. En senare ny uppgift ger underlag för uppföljning.
+
+### Klart när hela pilotens väg är verifierad
+
+- [x] En elev kan börja direkt från Plana figurer, välja cirkel eller kvadrat, få begriplig återkoppling och se grundmålet klarat när beläggen räcker. Kontrollera även otillräckliga belägg och återkomst efter omladdning.
+- [x] Läraren kan dela ut grunder eller ett mål, se genomförandet och öppna de exakta svar som bär elevens signal från fri träning och uppdrag.
+- [x] Läraren kan följa ett återkommande val, dela ut en riktad uppföljning och jämföra med ett senare självständigt svar. Flashcards, upprepade frågor och figurer som bara visas som alternativ hanteras enligt reglerna ovan.
+- [x] Verifiera pilotens väg lokalt med syntetiska elev- och lärarflöden.
+- [ ] Följ riktiga elevutfall efter publicering innan slutsatser dras om vilka aspekter som är kritiska eller hur väl undervisningen fungerar.
+
+Piloten använder samma sparade geometrisvar för Framsteg och lärarens granskning. Versionssatta uppdragsurval finns för grunder, enskilda grundmål och riktad uppföljning av vridna kvadrater. Läraren ser valda och utelämnade bilder i ursprunglig ordning och kan dela ut en ny enkelvalsfråga till eleven. Observationen om att välja upprätt men utelämna vriden kvadrat visas först efter två olika flervalsfrågor. Läraren kan jämföra den med rätta svar och överväga både figurens läge och flervalsinstruktionen. Den är ingen automatisk felmodell. Lärarens underlag följer den befintliga gränsen för senaste svar i geometriresultaten.
+
 ## Mål för etapp 1
 
 En elev kan öppna **Se mina framsteg**, se vad som är prövat i geometrins tre delområden och följa kort och övningssvar i de två begreppsområdena. **Öva** öppnar det valda området. Både fri träning och uppdrag bidrar med sparade svar.
@@ -19,7 +65,7 @@ Verifierat lokalt 2026-11-28 med 1 454 tester, bygge och två pekprov. Pekproven
 
 Geometri läser domän, delområde, begrepp och rättning från befintliga svar. Täckning bygger på unika prövade begrepp. Nämnaren kommer från frågebanken. Begreppsöversikten använder den senaste omgången med en sparad kortvändning eller ett övningssvar i den aktuella kortleksversionen, oavsett hur eleven öppnade omgången. Att bara öppna kortleken döljer därför inte tidigare aktivitet. Det ger en begriplig status när eleven övar igen. Båda översikterna är läsningar av befintligt underlag.
 
-## Etapp 2. Mer variation inom delområdena
+## Tidigare etapp 2. Utgångsläge före VT-beslutet
 
 Börja med **Plana figurer**. Jämför en kvadrat med en romb utan räta vinklar. Variera sedan kvadratens riktning och storlek och pröva till sist om eleven väljer kvadraten när uppgiften är att markera alla rektanglar. Hypotesen är att någon elev går efter den bekanta formen eller figurens läge. Jämför svar på upprätta och vridna exempel av samma figur och pröva kategoritillhörighet i en egen fråga.
 
@@ -33,9 +79,9 @@ Prova beskrivande steg som **Känn igen** och **Jämför och namnge**. En senare
 
 En hel bildomgång i Plana figurer innehåller nu 15 frågor. Nya uppdrag som omfattar delområdet följer den befintliga regeln för längd utifrån frågebanken. Tidigare skapade uppdrag har sitt antal sparat i uppdraget.
 
-Nästa steg är att följa upp pilotfrågorna med elevsvar och ta fram fler jämförbara exempel i Linjer och sträckor samt Kroppar (3D) inför blandad repetition.
+Det tidigare förslaget var att följa upp pilotfrågorna med elevsvar och ta fram fler jämförbara exempel i Linjer och sträckor samt Kroppar (3D) inför blandad repetition.
 
-### Följ upp variationen i Plana figurer
+### Tidigare uppföljningsförslag för de fyra pilotfrågorna
 
 **Förslag till uppföljning.** Följ ett mål i taget, först **Skilja kvadrat från romb och känna igen kvadraten som rektangel**. Kontrast, generalisering och fusion beskriver vad uppgifterna låter eleven urskilja. I Framsteg visar vi elevens faktiska svar i respektive typ av uppgift. [Kullberg, Runesson Kempe och Marton](https://link.springer.com/article/10.1007/s11858-017-0858-4)
 

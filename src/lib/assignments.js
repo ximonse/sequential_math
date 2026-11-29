@@ -1,6 +1,7 @@
 import { getConceptDeck } from './conceptPractice.js'
 import { mergeWorkspaceItems, saveTeacherWorkspacePatch } from './teacherWorkspaceSync.js'
 import { geometryGroups, isGeometrySkill } from '../domains/geometry/groups.js'
+import { geometryPilotAssignmentInput } from '../domains/geometry/pilot.js'
 import { resolvePracticeSpeechMode } from './practiceSpeech.js'
 const ASSIGNMENTS_KEY = 'mathapp_assignments'
 const ASSIGNMENT_PAYLOAD_VERSION = 1
@@ -141,6 +142,7 @@ export function encodeAssignmentPayload(assignment) {
   if (normalized.kind === 'table') payload.tables = normalized.tables
   if (normalized.kind === 'focus') payload.focusMode = normalized.focusMode
   if (normalized.kind === 'concept') payload.conceptDeckId = normalized.conceptDeckId
+  if (normalized.geometryPilot) payload.geometryPilot = normalized.geometryPilot
   if (normalized.speechMode) payload.speechMode = normalized.speechMode
 
   return toBase64Url(JSON.stringify(payload))
@@ -254,6 +256,10 @@ function normalizeAssignmentCore(input, options = {}) {
       ncmAbilityTags: []
     }
   }
+
+  const pilot = input.geometryPilot ? geometryPilotAssignmentInput(input.geometryPilot, resolvePracticeSpeechMode(input)) : null
+  if (input.geometryPilot && !pilot) return null
+  if (pilot) return { id, kind: 'standard', createdAt, ncmCodes: [], ncmAbilityTags: [], ...pilot }
 
   const problemTypes = normalizeProblemTypes(input.problemTypes)
   const minLevel = clampLevel(Number(input.minLevel || 1))

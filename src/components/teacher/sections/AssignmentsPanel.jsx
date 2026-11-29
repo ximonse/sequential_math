@@ -13,6 +13,8 @@ import AssignmentModuleBox from './AssignmentModuleBox'
 import ModuleInfoHint from './ModuleInfoHint'
 import ForeignAssignmentRows from './ForeignAssignmentRows'
 import { workspaceSummary } from '../../../lib/assignmentSettings'
+import GeometryPilotResults from './GeometryPilotResults.jsx'
+import { geometryPilotAssignmentInput, geometryPilotAssignments } from '../../../domains/geometry/pilot.js'
 import { geometryGroups } from '../../../domains/geometry/groups.js'
 
 const BUTTON_BASE = 'rounded-md border px-1.5 py-0.5 text-sm font-medium transition-colors'
@@ -30,10 +32,12 @@ const FLUENCY_KEYS = ['number_bonds', 'doubles']
 // above does not reach. A ticked box that quietly does nothing breaks R1.
 const HINTS = {
   workspaces: 'Räknehäfte och rityta som eleven kan öppna medan uppdraget pågår. Gäller domäner, eget uppdrag, tabell och Skapa egna. Fokusövning och talbild körs i egna elevvyer utan arbetsyta.',
-  domains: 'Färdiga uppdrag per kunskapsområde. Eleven får frågor på sin egen nivå utifrån sin träning. Talbild öppnar en egen dialog där du ställer in övningen.',
-  builder: 'Du bestämmer räknesätt, antal frågor och hur nivån väljs: anpassad efter eleven, stigande genom uppdraget, eller en bestämd nivå. "Skapa egna" ger fler inställningar, som talområde och tid per tal.',
+  domains: 'Områden med egna flöden eller dialoger. De fyra räknesätten ligger i Räkneuppdrag, där de kan kombineras.',
+  builder: 'Välj ett eller flera räknesätt som delas ut i samma uppdrag, antal frågor och hur nivån väljs: anpassad efter eleven, stigande genom uppdraget, eller en bestämd nivå. "Skapa egna" ger fler inställningar, som talområde och tid per tal.',
   table: 'Multiplikationstabellerna du markerar blir ett uppdrag. Eleven övar en tabell i taget.',
   focus: 'Korta uppmärksamhetsövningar. Eleven kan göra dem, men resultaten visas bara för superadmin, under arbetsytan Fokusövningar. Arbetsytor och pausspel gäller inte här.',
+  concepts: 'Begreppskort med förklaring på baksidan och korta övningar på orden. Eleven vänder korten själv; vändningar och svar redovisas var för sig. Uppläsningen gäller hela uppdraget.',
+  geometry: 'Två slags uppdrag. Delområdena ger figurfrågor ur den vanliga banken på elevens nivå. Grundmålen är fasta frågeföljder där eleven ska urskilja ett begrepp åt gången, och de räknas separat från den vanliga nivån.',
   breakGames: 'Pong eller Snake i uppdragets pauser i stället för en vanlig vilopaus. Gäller domäner, eget uppdrag, tabell, talbild och Skapa egna. Fokusövning har inga pauser.'
 }
 
@@ -44,17 +48,10 @@ const PRESET_GROUPS = [
     ['talbild', 'Talbild']
   ].map(([key, label]) => [key, label, TONES.numberSense]),
   [
-    ['addition', 'Bara addition'],
-    ['subtraction', 'Bara subtraktion'],
-    ['multiplication', 'Bara multiplikation'],
-    ['division', 'Bara division']
-  ].map(([key, label]) => [key, label, TONES.basic]),
-  [
     ['algebra_evaluate', 'Algebra (räkna ut)'],
     ['algebra_simplify', 'Algebra (förenkla)']
   ].map(([key, label]) => [key, label, TONES.algebra]),
   [
-    ['mixed', 'Kombination'],
     ['fractions', 'Bråk'],
     ['percentage', 'Procent'],
     ['arithmetic_expressions', 'Prioriteringsregler']
@@ -92,6 +89,7 @@ export default function AssignmentsPanel({
 }) {
   const [qrAssignment, setQrAssignment] = useState(null)
   const [showMathPracticeCreator, setShowMathPracticeCreator] = useState(false)
+  const [customOperations, setCustomOperations] = useState(null)
   const [showSubitizingCreator, setShowSubitizingCreator] = useState(false)
   const [presetTarget, setPresetTarget] = useState('')
   const [breakGames, setBreakGames] = useState(false)
@@ -110,6 +108,11 @@ export default function AssignmentsPanel({
     if (assignment) setCreatedConceptId(assignment.id)
     onCreateMathPractice(assignment)
   }
+  function createPilotAssignment(key) {
+    const assignment = createAssignment(geometryPilotAssignmentInput(key, geometrySpeechMode))
+    if (assignment) setCreatedConceptId(assignment.id)
+    onCreateMathPractice(assignment)
+  }
   const selectedClass = selectedClassIds.length === 1
     ? classes.find(item => String(item.id) === String(selectedClassIds[0]))
     : null
@@ -124,7 +127,7 @@ export default function AssignmentsPanel({
         {collapseControl}
       </div>
 
-      <AssignmentModuleBox title="Begrepp"
+      <AssignmentModuleBox title="Begrepp" hint={HINTS.concepts}
         actions={<PracticeSpeechModeSelect value={conceptSpeechMode} onChange={setConceptSpeechMode} inline />}>
         <div className="flex flex-wrap gap-2">
           {Object.values(conceptDecks).map(deck => <button key={deck.id} type="button"
@@ -133,12 +136,8 @@ export default function AssignmentsPanel({
         </div>
       </AssignmentModuleBox>
 
-      <AssignmentModuleBox title="Arbetsytor" hint={HINTS.workspaces}>
-        <AssignmentWorkspaceOptions value={workspaces} onChange={setWorkspaces} showLegend={false} />
-      </AssignmentModuleBox>
-
-      <AssignmentModuleBox title="Geometri">
-        <PracticeSpeechModeSelect value={geometrySpeechMode} onChange={setGeometrySpeechMode} />
+      <AssignmentModuleBox title="Geometri" hint={HINTS.geometry}
+        actions={<PracticeSpeechModeSelect value={geometrySpeechMode} onChange={setGeometrySpeechMode} inline />}>
         <div className="flex flex-wrap items-center gap-2 text-sm">
           {Object.entries(geometryGroups).map(([skill, label]) => (
             <label key={skill} className="inline-flex items-center gap-1">
@@ -154,6 +153,12 @@ export default function AssignmentsPanel({
             className={`${BUTTON_BASE} ${TONES.other} disabled:opacity-50`}>
             Skapa geometriuppdrag
           </button>
+        </div>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {Object.entries(geometryPilotAssignments).map(([key, pilot]) => (
+            <button key={key} type="button" className={BUTTON_BASE + ' ' + TONES.other}
+              onClick={() => createPilotAssignment(key)}>Skapa {pilot.label}</button>
+          ))}
         </div>
       </AssignmentModuleBox>
 
@@ -188,11 +193,12 @@ export default function AssignmentsPanel({
       </AssignmentModuleBox>
 
       <AssignmentModuleBox
-        title="Eget uppdrag"
+        title="Räkneuppdrag"
         hint={HINTS.builder}
-        actions={<button type="button" onClick={() => setShowMathPracticeCreator(true)} className={`${BUTTON_BASE} ${TONES.custom}`}>Skapa egna</button>}
+        actions={<button type="button" onClick={() => { setCustomOperations(null); setShowMathPracticeCreator(true) }} className={`${BUTTON_BASE} ${TONES.custom}`}>Skapa egna</button>}
       >
-        <AssignmentBuilder breakGames={breakGames} workspaces={workspaces} onCreated={onCreateMathPractice} />
+        <AssignmentBuilder breakGames={breakGames} workspaces={workspaces} onCreated={onCreateMathPractice}
+          onOpenCustom={picked => { setCustomOperations(picked); setShowMathPracticeCreator(true) }} />
       </AssignmentModuleBox>
 
       <AssignmentModuleBox title="Tabell" hint={HINTS.table}>
@@ -201,6 +207,10 @@ export default function AssignmentsPanel({
 
       <AssignmentModuleBox title="Fokusövning" hint={HINTS.focus}>
         <AssignmentFocusPreset breakGames={breakGames} workspaces={workspaces} onCreated={onCreateMathPractice} />
+      </AssignmentModuleBox>
+
+      <AssignmentModuleBox title="Arbetsytor" hint={HINTS.workspaces}>
+        <AssignmentWorkspaceOptions value={workspaces} onChange={setWorkspaces} showLegend={false} />
       </AssignmentModuleBox>
 
       <div className="mb-3 flex items-center gap-2 text-xs text-gray-600">
@@ -228,7 +238,7 @@ export default function AssignmentsPanel({
             return (
             <div key={assignment.id} data-assignment-row
               ref={assignment.id === createdConceptId ? createdConceptRow : undefined}
-              tabIndex={assignment.kind === 'concept' ? -1 : undefined}
+              tabIndex={assignment.kind === 'concept' || assignment.geometryPilot ? -1 : undefined}
               role={assignment.kind === 'concept' ? 'group' : undefined}
               aria-label={assignment.kind === 'concept' ? assignment.title : undefined}
               className={`flex flex-wrap items-center justify-between gap-2 rounded border px-2 py-1.5 ${isActive ? 'border-green-400 bg-green-50' : 'border-gray-200 bg-gray-100'}`}>
@@ -254,6 +264,9 @@ export default function AssignmentsPanel({
               {assignment.kind === 'concept' && <div className="basis-full">
                 <ConceptAssignmentResults assignment={assignment} students={students} classIds={selectedClassIds} />
               </div>}
+              {assignment.geometryPilot && <div className="basis-full">
+                <GeometryPilotResults assignment={assignment} students={students} classIds={selectedClassIds} />
+              </div>}
             </div>
             )
           })}
@@ -265,6 +278,7 @@ export default function AssignmentsPanel({
         <MathPracticeCreatorDialog
           initialWorkspaces={workspaces}
           initialBreakGames={breakGames}
+          initialOperations={customOperations}
           onCreate={(assignment) => {
             onCreateMathPractice(assignment)
             setShowMathPracticeCreator(false)

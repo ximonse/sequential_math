@@ -15,7 +15,8 @@ export function markAssignmentCompleted(profile, assignment, now = Date.now()) {
   profile.assignmentProgress[key] = previous?.kind === 'ncm'
     ? { ...previous, completedAt: now, updatedAt: now }
     : { kind: assignment.kind || 'standard', assignmentId: String(assignment.id),
-      assignmentTitle: String(assignment.title || ''), completedAt: now, updatedAt: now }
+      assignmentTitle: String(assignment.title || ''), completedAt: now, updatedAt: now,
+      ...(assignment.geometryPilot ? { geometryPilot: assignment.geometryPilot } : {}) }
 }
 
 // Done only counts for the current activation: a reactivated assignment is to do again.

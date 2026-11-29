@@ -99,7 +99,9 @@ export default async function handler(req, res) {
         if (updated.enabledOperations.length === 0) return res.status(400).json({ error: 'Välj minst ett räknesätt.' })
       }
     }
-    if (typeof req.body?.talbildEnabled === 'boolean') updated.talbildEnabled = req.body.talbildEnabled
+    for (const flag of ['talbildEnabled', 'geometryEnabled', 'conceptEnabled', 'focusEnabled']) {
+      if (typeof req.body?.[flag] === 'boolean') updated[flag] = req.body[flag]
+    }
     updated.updatedAt = Date.now()
 
     const saved = await mutateClassRecord(id, current => {

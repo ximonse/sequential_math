@@ -1,3 +1,5 @@
+import { pilotFigures } from '../geometry/pilotFigures.js'
+
 // Original, versioned geometry drawings. Taxonomy is teacher metadata, never alt text.
 const polygon = points => `<polygon points="${points}"/>`
 const triangle = polygon('20,105 80,15 140,105')
@@ -41,6 +43,7 @@ const dot = (x, y) => `<circle cx="${x}" cy="${y}" r="2.5" fill="#172536" stroke
 const triangleTypes = { variants: ['standard', 'rotated'], dimensions: 2, properties: { sides: 3, corners: 3 } }
 const measured = { variants: ['standard'], dimensions: 2 }
 const additions = {
+  ...pilotFigures,
   'triangle-equilateral': { ...triangleTypes, nameSv: 'Liksidig triangel', draw: polygon('20,110 80,6 140,110'),
     tags: ['triangel', 'liksidig triangel', 'likbent triangel', 'spetsvinklig triangel'] },
   'triangle-isosceles': { ...triangleTypes, nameSv: 'Likbent triangel', draw: polygon('45,115 80,10 115,115'),
@@ -143,9 +146,9 @@ export const screeningFigures = Object.keys(drawings).filter(kind => !additions[
     tags: classes[kind] || [names[kind].toLocaleLowerCase('sv')], properties: properties[kind] || {}, dimensions: index < 9 ? 2 : 3 }))
 }).concat(Object.entries(additions).flatMap(([kind, item]) => item.variants.map(variant => ({
   id: variant === 'standard' ? kind : `${kind}-${variant}`, version: 1, kind, variant,
-  nameSv: `${item.nameSv}${variantName(variant)}`, tags: item.tags, properties: item.properties || {}, dimensions: item.dimensions }))))
+  nameSv: `${item.nameSv}${variantName(variant)}`, tags: item.tags, properties: item.properties || {}, dimensions: item.dimensions, ...(item.pilotOnly ? { pilotOnly: true } : {}) }))))
 export const findScreeningFigure = (id, version = 1) => screeningFigures.find(item => item.id === id && item.version === version)
-export const searchScreeningFigures = (query = '') => screeningFigures.filter(item =>
+export const searchScreeningFigures = (query = '') => screeningFigures.filter(item => !item.pilotOnly &&
   `${item.nameSv} ${item.tags.join(' ')} ${item.dimensions}d ${item.properties.corners ?? ''} hörn ${item.properties.sides ?? ''} sidor ${item.properties.faces ?? ''} sidoytor ${item.properties.edges ?? ''} kanter`
     .toLocaleLowerCase('sv').includes(String(query).toLocaleLowerCase('sv')))
 export function screeningFigureSvg(id, version = 1) {

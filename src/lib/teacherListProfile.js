@@ -43,6 +43,11 @@ export function toTeacherListProfile(profile) {
   for (const field of TEACHER_LIST_FIELDS) {
     if (Object.hasOwn(profile, field)) listProfile[field] = profile[field]
   }
+  const pilotCompletions = Object.entries(profile.assignmentProgress || {})
+    .filter(([key, value]) => key.startsWith('assignment:') && value?.geometryPilot && Number.isFinite(value.completedAt))
+    .sort(([, a], [, b]) => b.completedAt - a.completedAt).slice(0, 50)
+  if (pilotCompletions.length) listProfile.assignmentProgress = Object.fromEntries(pilotCompletions
+    .map(([key, value]) => [key, { completedAt: value.completedAt }]))
   // The dashboard only uses the pseudonymous credential alias. A teacher's
   // private pupil label is loaded separately from that teacher's workspace.
   listProfile.name = String(profile.displayAlias || profile.studentId || '').trim()

@@ -4376,6 +4376,43 @@
           "done": false
         }
       ]
+    },
+    {
+      "id": "teacher-assignment-view",
+      "title": "Uppdragsvyn: slå ihop Domäner och eget uppdrag",
+      "area": "Dela ut",
+      "purpose": "Läraren ska kunna kombinera räknesätt i samma uppdrag, och de inställningar som i dag bara finns bakom Skapa egna ska gå att nå där uppdraget skapas.",
+      "status": "Föreslaget",
+      "kind": "plan",
+      "issue": "",
+      "decision": "Inget beslut fattat. Simon bad om en uppritning före bygge och har inte tagit ställning.",
+      "acceptance": "Ett uppdrag med flera räknesätt kan skapas, aktiveras och genomföras. Gamla uppdrag fungerar oförändrat. Statistik och analys visar samma siffror som före för samma elevsvar.",
+      "next": "Simon tar ställning till förslaget och till vägvalet om talområde kontra anpassad nivå.",
+      "evidence": "Läst i koden 2026-11-29: Domäner, Eget uppdrag och Skapa egna går alla via createAssignment och hamnar i samma lista; skillnaden är vilken payload som byggs. Statistik och analys läser elevsvaren, inte hur uppdraget skapades, så en sammanslagning rör dem inte. Eget uppdrag tar ett enda räknesätt. Domäner har Kombination utan att läraren kan välja vilka. Skapa egna kan redan kombinera de fyra grundräknesätten och har talområde, filter, slumpad ordning och dold nedräkning, men ligger bakom en knapp.\nPlan och klickbar skiss i docs/ui-reference/. Skissen provad i webbläsare: flerval, förhandsvisning och vägvalsvarning fungerar, inga konsolfel. Ingen appkod ändrad.",
+      "requires": [],
+      "affects": [],
+      "tasks": [
+        {
+          "id": "sketch",
+          "text": "Skriftligt förslag och klickbar skiss",
+          "done": true
+        },
+        {
+          "id": "choice",
+          "text": "Simon tar ställning till talområde kontra anpassad nivå",
+          "done": false
+        },
+        {
+          "id": "build",
+          "text": "Bygg modulen Räkneuppdrag",
+          "done": false
+        },
+        {
+          "id": "verify",
+          "text": "Gamla uppdrag och statistiken oförändrade",
+          "done": false
+        }
+      ]
     }
   ],
   "edges": [

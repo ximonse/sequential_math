@@ -26,9 +26,11 @@ export function answerOutcome(selected, correctIds) {
 export function choiceFeedback(id, selected, correctIds, reveal) {
   const correct = correctIds.includes(id)
   if (selected.includes(id)) return correct ? 'correct' : 'incorrect'
-  if (!reveal || !correct) return undefined
-  // A missed right figure gets a mark of its own, so the pupil can see which one
-  // belonged too and compare it with the one she picked. Not a tick: she did not
-  // pick it. Not red: it is not a mistake she made.
-  return answerOutcome(selected, correctIds) === 'incomplete' ? 'missed' : 'correct'
+  if (!reveal) return undefined
+  if (answerOutcome(selected, correctIds) !== 'incomplete') return correct ? 'correct' : undefined
+  // An incomplete answer dims what does not belong, so the figure the pupil picked
+  // and the one she missed are left standing together and can be compared. The
+  // missed one is not ticked, since she did not pick it, and not red, since it is
+  // not a mistake she made.
+  return correct ? 'missed' : 'dimmed'
 }

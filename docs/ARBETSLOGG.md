@@ -4,6 +4,8 @@
 
 Ett flervalssvar där eleven markerat några men inte alla rätta visade tidigare grön bock på både det valda och det missade, så eleven fick intrycket att svaret var rätt medan grundmålet räknade det som fel. Simon: att missa en gör inte den valda figuren felaktig. Svaret är otillräckligt, inte fel.
 
+Simons justering: i stället för att dekorera den missade figuren tönas de som inte hör till begreppet ner till ljusgrått. Då står elevens val och den missade kvar tillsammans i full styrka och kan jämföras, vilket också är vad variationsteorin efterfrågar: skillnad mot en nedtonad bakgrund. Kontrastroboten för teman är grön.
+
 Tre utfall skiljs nu åt. Elevens egna rätta val behåller sin bock, felvalda får rött som förut, och en rätt figur eleven inte valde får en egen markering: streckad kant och ring, varken grön eller röd. Simon valde den markeringen framför ingen alls, eftersom eleven annars inte kan se vilken figur som menas och därmed inte jämföra de två. Texten är kort och på vanlig tränings nivå: "En rätt, men du missade en." Ingen utvecklad förklaring till eleven; den är lärarens.
 
 Progressionen behövde ingen ändring. Ett otillräckligt svar räknades redan som felslag, så grundmålet låses inte upp och ett nytt exempel erbjuds. Robotkontrollen skrevs först och var röd. 1 459 tester, bygge och nio robotar gröna med en arbetare, 0 regelbrott. Visuellt granskat av agenten i elevvyn.

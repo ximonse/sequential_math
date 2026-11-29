@@ -1,5 +1,9 @@
 # Arbetslogg
 
+## 2026-11-29 · Preview ombyggd med rektangel och romb
+
+På Simons begäran. dpl_BwKzRGiBK7qfJShyZyHAdG9Q6WcZ, READY för ff4d0d9 i Vercel-projektet sekvens, utan prod-flaggan. Stående grenadress oförändrad. Den skarpa driften står kvar på 1920324 och berördes inte. Inloggad provning återstår.
+
 ## 2026-11-29 · Romben, rektangelns spegelbild
 
 Samma upplägg som rektangeln men med aspekterna ombytta. Rombens kritiska aspekt är fyra lika långa sidor, och vinklarna är ovidkommande, vilket gör kvadraten till en romb också. Samma parallellogram bär båda kontrasterna: mot rektangeln skiljer det i vinklar med sidlängderna lika, mot romben skiljer det i sidlängder med lutningen lika. Inga nya figurer behövdes.

@@ -1,5 +1,13 @@
 # Arbetslogg
 
+## 2026-11-29 · Mina uppdrag står kvar när inget är utdelat
+
+Rutan försvann helt när eleven varken hade något att göra eller något klart, så det fanns ingen synlig plats där utdelat arbete dyker upp. Nu står "Mina uppdrag" kvar med texten "Inga aktiva uppdrag just nu." och en lugnare ram än de kort som har en knapp.
+
+Simon ifrågasatte omfattningen på den föreslagna ombyggnaden av startsidan och hade rätt: dubbleringen går att lösa utan att strukturen rörs. Den lilla versionen är beskriven men inte byggd.
+
+1 464 tester, bygge och 17 robotar gröna med en arbetare, 0 regelbrott. Visuellt granskat.
+
 ## 2026-11-29 · PR #54 i skarp drift
 
 Simon gav klartecken. Merge-commit 5714b8c på master, Vercel-projektet sekvens dpl_FPAAZyx7KnJS8aFHHVRDV3tqHcrY READY. matematik.ximon.se svarar 200 och serverar index-D-6KR4kS.js, samma bundle som det lokala bygget av samma kod — driften kör alltså exakt det som verifierats.

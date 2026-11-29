@@ -1,5 +1,11 @@
 # Arbetslogg
 
+## 2026-11-29 · PR #54 klar för granskning
+
+Simon valde PR före skarp drift. PR #54 togs ur utkastläge med uppdaterad beskrivning: 18 commits, 79 filer. Kontrollen check-pr-documentation kräver att båda alternativen under Dokumentation står kvar i mallen, att exakt ett är kryssat och att raden slutar med punkt efter "uppdaterade" — kolon där fäller den. Noterat här eftersom det inte syns i mallen och kostade tre försök.
+
+Kvar innan merge: Simon säger production. Klassflaggorna är avstängda som standard, så geometri, begrepp och Fokuspunkten försvinner ur befintliga klasser tills de kryssas i.
+
 ## 2026-11-29 · Räkneuppdrag: Domäner och eget uppdrag ihopslagna
 
 Simon valde urgråat och gav bygg. De fyra räknesätten är nu flerval i en modul och kan kombineras i samma uppdrag, vilket den gamla knappen Kombination inte kunde uttrycka. Knapparna Bara addition, Bara subtraktion, Bara multiplikation, Bara division och Kombination utgår ur Domäner. Talbild, Talpar, Dubblor, Bråk, Procent, Prioriteringsregler och Algebra ligger kvar där enligt planen.

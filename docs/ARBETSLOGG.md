@@ -2,6 +2,14 @@
 
 ## 2026-11-30 · Svarsordningen slumpas och uppläsningen går att starta
 
+**I produktion 2026-11-30.** PR #55 mergad till master (c2d2710), CI Verify grön.
+Vercel-projektet `sekvens` dpl_7ZXfbdZawe73MXoFPQuRFx5unsQD är READY med
+`matematik.ximon.se` som alias. Kontrollerat mot den publika bundeln att de nya
+texterna faktiskt ligger i bygget domänen serverar. Hela robotsviten kördes före
+mergen: 222 gröna, 12 överhoppade. En `assignments.robot.js` föll på ett
+inloggningsfält i den 27 minuter långa körningen och var grön vid omkörning,
+alltså flakig, inte ett fel i ändringen.
+
 Simons punkt 9 och 5 om begreppen.
 
 **Svarsordningen.** Frågebanken listar rätt svar först i alla åtta frågorna i Linje,

@@ -1,5 +1,47 @@
 # Arbetslogg
 
+## 2026-11-30 · Svarsordningen slumpas och uppläsningen går att starta
+
+Simons punkt 9 och 5 om begreppen.
+
+**Svarsordningen.** Frågebanken listar rätt svar först i alla åtta frågorna i Linje,
+stråle, sträcka. I Öva begreppen renderades de i bankens ordning, så en elev som alltid
+tryckte på det första alternativet fick allt rätt utan att kunna något. Alla sparade
+resultat därifrån är därmed otillförlitliga som underlag. Alternativen slumpas nu en gång
+per visad fråga, via repots befintliga `shuffled` med injicerbar slump, i den nya rena
+funktionen `exerciseTask`. Ordningen ligger kvar medan svaret ges och när rättningen visas.
+
+Agentens kontroll: vanlig geometriträning (`src/domains/geometry/index.js`) slumpade redan
+alternativen, och VT-målens svar varierar i index. Felet fanns bara i Öva begreppen, precis
+där Simon pekade. Inget annat ändrat.
+
+Inget sparat data påverkas: `validConceptActivity` och `conceptAnswerResult` matchar på
+option-id, aldrig på position. Nytt test `conceptPracticeOptionOrder.test.js` drar varje
+flervalsövning 200 gånger och kräver att rätt svar hamnar på mer än en plats, att alla
+alternativ finns kvar exakt en gång, och att validering och rättning ger samma svar.
+
+**Uppläsningen.** Två fel i ett. Dels sattes bara `utterance.lang = 'sv-SE'` utan att välja
+röst, vilket får webbläsare att läsa svensk text med engelsk röst eller tiga; nu väljs en
+sv-röst uttryckligen och röstlistan läses in när motorn rapporterar den. Dels fanns i fri
+träning ingen väg in alls: automatikknappen visas bara för ett uppdrag, så enda sättet var
+att hålla fingret på en text i en sekund — en gest ingen elev hittar. Nu finns en
+högtalarknapp som läser upp aktuell text vid ett tryck. Håll-gesten är kvar, och lärarens
+val `Avstängt` döljer fortfarande allt (R1/R2).
+
+Konsekvens Simon bör veta: `PracticeSpeechControls` delas med geometriträningen, så
+knappen syns även där. Automatikknappen blev texten "Automatiskt" i stället för en andra
+högtalarikon.
+
+Agentens egna fynd: mitt `getVoices()`-anrop saknade skydd och kraschade elevsidan i
+robotarna, vars talmock bara har `cancel` och `speak`. Anropet är skyddat och båda
+mockarna liknar nu en riktig motor. Dessutom återanvände Playwright en robotserver som
+startats 29 nov 20:30 (`reuseExistingServer: true`), vilket gav tre röda robotar på kod som
+inte fanns i bygget — samma fälla som minnet `robotserver-gammalt-bygge` beskriver.
+
+Parkerat: vilken enhet Simon testade uppläsningen på är okänt. Finns ingen svensk röst
+installerad i hans webbläsare hjälper knappen inte. Maskinen har `Microsoft Bengt [sv-SE]`,
+så det är inte det troliga.
+
 ## 2026-11-29 · Flashcard-vyn städad
 
 Simons punkt 1 till 4 om begreppskorten. Fliken heter nu Flashcard. Instruktionen är en rad: "Här övar du in begreppen. Klicka på kortet för att vända på det." Räknaren "Kort x av y" ligger längst ner i liten grå text i stället för ovanför kortet. Tre textblock ovanför kortet har blivit ett.

@@ -42,7 +42,14 @@ test('geometry uses touch choices, timed advancement, resumable assignments and 
     window.__geometrySpeech = []
     Object.defineProperty(window, 'speechSynthesis', {
       configurable: true,
-      value: { cancel() {}, speak({ text, lang }) { if (text.trim()) window.__geometrySpeech.push({ text, lang }) } }
+      value: {
+        cancel() {},
+        // The real engine offers these, and a Swedish voice is what the app looks for.
+        getVoices: () => [{ name: 'Test sv', lang: 'sv-SE' }],
+        addEventListener() {},
+        removeEventListener() {},
+        speak({ text, lang }) { if (text.trim()) window.__geometrySpeech.push({ text, lang }) }
+      }
     })
     window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text } }
   })
@@ -122,7 +129,7 @@ test('geometry uses touch choices, timed advancement, resumable assignments and 
 
   await page.goto(`${link.pathname}${link.search}`)
   await expect(page.getByText(/Uppdrag: Geometri/)).toBeVisible()
-  await expect(page.getByText('Håll på texten för att lyssna.')).toHaveCount(0)
+  await expect(page.getByText('Tryck på högtalaren, eller håll på en text, för att lyssna.')).toHaveCount(0)
   await expect(page.locator('[data-practice-speech]')).toHaveCount(0)
   const wrong = await answer(page, false)
   expect(wrong.skill).toBe('geometry_lines')

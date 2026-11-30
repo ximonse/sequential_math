@@ -26,7 +26,14 @@ test('record unique card flips and report exercise responses in the teacher assi
     window.__conceptSpeech = []
     Object.defineProperty(window, 'speechSynthesis', {
       configurable: true,
-      value: { cancel() {}, speak({ text, lang }) { if (text.trim()) window.__conceptSpeech.push({ text, lang }) } }
+      value: {
+        cancel() {},
+        // The real engine offers these, and a Swedish voice is what the app looks for.
+        getVoices: () => [{ name: 'Test sv', lang: 'sv-SE' }],
+        addEventListener() {},
+        removeEventListener() {},
+        speak({ text, lang }) { if (text.trim()) window.__conceptSpeech.push({ text, lang }) }
+      }
     })
     window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text } }
   })
@@ -167,13 +174,17 @@ test('record unique card flips and report exercise responses in the teacher assi
     await page.getByText('Välj annan träning', { exact: true }).tap()
     await page.getByRole('region', { name: 'Begrepp', exact: true }).getByRole('button', { name: 'Linje, stråle, sträcka och diagonal', exact: true }).tap()
     await expect(page.getByRole('button', { name: /automatisk uppläsning/ })).toHaveCount(0)
-    await expect(page.getByText('Håll på texten för att lyssna.')).toBeVisible()
+    await expect(page.getByText('Tryck på högtalaren, eller håll på en text, för att lyssna.')).toBeVisible()
     await touchHold(page, flip, async () => {
       await expect.poll(spoken).toEqual({ text: 'Linje', lang: 'sv-SE' })
     })
     await expect(flip).toHaveAttribute('aria-pressed', 'false')
     await flip.tap()
     await expect(page.getByRole('button', { name: 'Vänd kortet' })).toHaveAttribute('aria-pressed', 'true')
+    // Free practice has no automatic toggle, so a press is the only way in for a pupil
+    // who does not know that holding a text for a second reads it.
+    await page.getByRole('button', { name: 'Läs upp', exact: true }).tap()
+    await expect.poll(spoken).toEqual({ text: 'En rak linje fortsätter åt båda hållen utan slutpunkter.', lang: 'sv-SE' })
     await page.getByRole('button', { name: 'Öva begreppen', exact: true }).tap()
     const imageOption = page.getByRole('group', { name: 'Svarsalternativ' }).getByRole('button').first()
     await expect(imageOption).toBeVisible()

@@ -9,7 +9,8 @@ export default function StudentHomeTrainingOptionsCard({
   talbildEnabled = false,
   onStartTalbild,
   onStartGeometryPractice,
-  onStartConceptPractice
+  onStartConceptPractice,
+  geometryPilot = null
 }) {
   return (
     <div className="bg-white border border-gray-200 rounded-xl p-4 mb-6">
@@ -60,6 +61,27 @@ export default function StudentHomeTrainingOptionsCard({
           )
         })}
       </div>
+      {geometryPilot && onStartGeometryPractice && (
+        <section className="mt-4 border-t border-gray-200 pt-3" aria-labelledby="concept-goal-title">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <h3 id="concept-goal-title" className="text-sm font-semibold text-gray-800">Begreppsmål i Plana figurer</h3>
+            <button type="button" className="rounded-lg border border-blue-200 px-3 py-2 text-sm font-medium text-blue-900 hover:bg-blue-50"
+              onClick={() => onStartGeometryPractice('geometry_plane', geometryPilot.nextGoal)}>Fortsätt träna</button>
+          </div>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            {geometryPilot.goals.map(goal => (
+              <button type="button" key={goal.id}
+                aria-label={goal.label + ' – ' + (goal.nextLabel || (goal.started ? 'Fortsätt träna' : 'Börja träna'))}
+                onClick={() => onStartGeometryPractice('geometry_plane', goal.id)}
+                className={`rounded-lg border px-4 py-2 text-sm font-medium ${goal.cleared
+                  ? 'border-green-300 bg-green-50 text-green-900 hover:bg-green-100'
+                  : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-50'}`}>
+                {goal.label}{goal.cleared && ' ✓'}
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
       {[
         { id: 'geometry', title: 'Geometri', choices: Object.entries(geometryGroups), onStart: onStartGeometryPractice },
         { id: 'concept', title: 'Begrepp', choices: Object.values(conceptDecks).map(deck => [deck.id, deck.title]), onStart: onStartConceptPractice }

@@ -1,4 +1,5 @@
 import { geometryQuestions } from '../domains/geometry/questions.js'
+import { shuffled } from './attentionActivityUtils.js'
 
 const operations = [
   ['addition', 'Addition', 'Räknesättet där tal läggs ihop.'],
@@ -55,6 +56,14 @@ export const conceptDecks = Object.freeze({
     exercises: geometryTasks.map(task => ({ id: task.taskId, prompt: task.promptSv, task }))
   }
 })
+
+// The question bank lists the correct option first, so an unshuffled exercise lets the
+// pupil be right all the way through without knowing anything. Drawn once per shown
+// question so the order stays put while the answer is given. Answers are stored by option
+// id, never by position, so neither validConceptActivity nor conceptAnswerResult cares.
+export function exerciseTask(exercise, random) {
+  return exercise.task ? { ...exercise.task, options: shuffled(exercise.task.options, random) } : null
+}
 
 export function getConceptDeck(id) {
   return Object.hasOwn(conceptDecks, id) ? conceptDecks[id] : null

@@ -26,7 +26,21 @@ export function usePracticeSpeech({ studentId, mode, cue, text }) {
     window.speechSynthesis.cancel()
     const utterance = new window.SpeechSynthesisUtterance(value)
     utterance.lang = 'sv-SE'
+    // lang alone is not enough: with no Swedish voice picked, browsers read Swedish text
+    // with an English voice, or say nothing at all. getVoices is empty until the engine
+    // has loaded, which is why the list is read at speak time and not once up front.
+    const voices = window.speechSynthesis.getVoices?.() || []
+    const swedish = voices.find(voice => voice.lang?.toLowerCase().startsWith('sv'))
+    if (swedish) utterance.voice = swedish
     window.speechSynthesis.speak(utterance)
+  }, [available])
+
+  useEffect(() => {
+    if (!available) return undefined
+    const load = () => window.speechSynthesis.getVoices?.()
+    load()
+    window.speechSynthesis.addEventListener?.('voiceschanged', load)
+    return () => window.speechSynthesis.removeEventListener?.('voiceschanged', load)
   }, [available])
 
   useEffect(() => {
@@ -108,6 +122,11 @@ export function usePracticeSpeech({ studentId, mode, cue, text }) {
 
   return {
     available, canToggleAutomatic, automatic, toggleAutomatic,
+    // A press is the one way to start speech that works on every device. Holding for a
+    // second is not something a pupil finds on their own, and in free practice there was
+    // no other way in at all, since the automatic toggle only appears for an assignment.
+    hasText: available && Boolean(text),
+    speakCurrent: () => speak(text),
     readable: (value, focusable = false) => available && value
       ? { 'data-practice-speech': value, 'aria-keyshortcuts': 'Alt+L', ...(focusable ? { tabIndex: 0 } : {}) }
       : {},

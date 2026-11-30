@@ -494,6 +494,7 @@ function StudentHome() {
               onStartTalbild={startTalbild}
               onStartGeometryPractice={classFlag('geometryEnabled') ? startGeometryPractice : undefined}
               onStartConceptPractice={classFlag('conceptEnabled') ? startConceptPractice : undefined}
+              geometryPilot={classFlag('geometryEnabled') ? geometryPilot : null}
             />
           </div>
         </details>
@@ -507,8 +508,6 @@ function StudentHome() {
               geometryProgress={classFlag('geometryEnabled') ? geometryProgress : null}
               geometryPilot={classFlag('geometryEnabled') ? geometryPilot : null}
               conceptProgress={classFlag('conceptEnabled') ? conceptProgress : null}
-              onStartGeometryPractice={classFlag('geometryEnabled') ? startGeometryPractice : undefined}
-              onStartConceptPractice={classFlag('conceptEnabled') ? startConceptPractice : undefined}
               masteryMinAttempts={MASTERY_MIN_ATTEMPTS}
               masteryMinSuccessRate={MASTERY_MIN_SUCCESS_RATE}
             />

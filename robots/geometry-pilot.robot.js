@@ -16,6 +16,12 @@ async function answer(page, id, selectedIds) {
 }
 
 const next = page => page.getByRole('button', { name: 'Nästa fråga', exact: true }).tap()
+// Simon 2026-11-29: begreppsmålen startas i träningsmenyn. Framsteg visar bara utfallet.
+const openTraining = async page => {
+  const toggle = page.getByText('Välj annan träning', { exact: true })
+  const box = page.locator('details', { has: toggle })
+  if (!(await box.evaluate(el => el.open))) await toggle.tap()
+}
 const progress = page => page.getByText('Se mina framsteg', { exact: true }).tap()
 
 test('VT pilot connects saved pupil choices, the goal and a targeted teacher assignment', async ({ page, browser, request }, testInfo) => {
@@ -24,9 +30,10 @@ test('VT pilot connects saved pupil choices, the goal and a targeted teacher ass
   const name = 'Pilot ' + tag
   const pupil = await createPupil(request, { ...klass, name, operations: ['addition'] })
   await login(page, pupil)
-  await progress(page)
+  await openTraining(page)
   const concepts = page.getByRole('region', { name: 'Begreppsmål i Plana figurer' })
-  await expect(concepts.getByText(/Grundmålet klarat/)).toHaveCount(0)
+  const results = page.getByRole('region', { name: 'Dina begreppsmål i Plana figurer' })
+  await expect(results.getByText(/Grundmålet klarat/)).toHaveCount(0)
   await concepts.getByRole('button', { name: 'Kvadrat – Börja träna' }).tap()
   await answer(page, 'vt-square-start')
   await next(page)
@@ -42,8 +49,8 @@ test('VT pilot connects saved pupil choices, the goal and a targeted teacher ass
   await answer(page, 'vt-square-recovery', ['vt-square-large'])
   await expect.poll(async () => (await readServerProfile(request, pupil.studentId))?.recentProblems?.filter(row => row.values?.geometryTaskId?.startsWith('vt-')).length).toBe(6)
   await page.getByRole('button', { name: 'Startsida', exact: true }).tap()
-  await progress(page)
-  await expect(concepts.getByText('Kvadrat · Grundmålet klarat')).toHaveCount(0)
+  await openTraining(page)
+  await expect(results.getByText('Kvadrat · Grundmålet klarat')).toHaveCount(0)
   await concepts.getByRole('button', { name: 'Cirkel – Börja träna' }).tap()
   await answer(page, 'vt-circle-start')
   await next(page)
@@ -52,14 +59,15 @@ test('VT pilot connects saved pupil choices, the goal and a targeted teacher ass
   await answer(page, 'vt-circle-size')
   await page.getByRole('button', { name: 'Startsida', exact: true }).tap()
   await page.reload()
+  await openTraining(page)
   await progress(page)
-  await expect(concepts.getByText('Cirkel · Grundmålet klarat')).toBeVisible()
-  await concepts.screenshot({ path: testInfo.outputPath('pilot-progress.png') })
+  await expect(results.getByText('Cirkel · Grundmålet klarat')).toBeVisible()
+  await results.screenshot({ path: testInfo.outputPath('pilot-progress.png') })
   await concepts.getByRole('button', { name: 'Cirkel – Sortera blandade figurer' }).tap()
   await answer(page, 'vt-circle-sort')
   await page.screenshot({ path: testInfo.outputPath('pilot-circles.png') })
   await page.getByRole('button', { name: 'Startsida', exact: true }).tap()
-  await progress(page)
+  await openTraining(page)
   await concepts.getByRole('button', { name: 'Cirkel – Prova ett nytt exempel' }).tap()
   await answer(page, 'vt-circle-later')
   await expect.poll(async () => (await readServerProfile(request, pupil.studentId))?.recentProblems?.some(row => row.values?.geometryTaskId === 'vt-circle-later')).toBe(true)
@@ -141,8 +149,9 @@ test('An incomplete multiple choice answer reads as incomplete, not as right', a
   const klass = { classId: 'vt-part-' + tag, className: 'VT del ' + tag }
   const pupil = await createPupil(request, { ...klass, name: 'Delsvar ' + tag, operations: ['addition'] })
   await login(page, pupil)
-  await progress(page)
+  await openTraining(page)
   const concepts = page.getByRole('region', { name: 'Begreppsmål i Plana figurer' })
+  const results = page.getByRole('region', { name: 'Dina begreppsmål i Plana figurer' })
   await concepts.getByRole('button', { name: 'Kvadrat – Börja träna' }).tap()
   for (const id of ['vt-square-start', 'vt-square-sides', 'vt-square-angles']) {
     await answer(page, id)
@@ -173,7 +182,7 @@ test('An incomplete multiple choice answer reads as incomplete, not as right', a
 
   // The goal still treats it as no evidence, so it stays unfinished.
   await page.getByRole('button', { name: 'Startsida', exact: true }).tap()
-  await progress(page)
-  await expect(concepts.getByText('Kvadrat · Grundmålet klarat')).toHaveCount(0)
+  await openTraining(page)
+  await expect(results.getByText('Kvadrat · Grundmålet klarat')).toHaveCount(0)
   await expect(concepts.getByRole('button', { name: /^Kvadrat – / })).toBeVisible()
 })

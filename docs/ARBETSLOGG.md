@@ -1,5 +1,91 @@
 # Arbetslogg
 
+## 2026-11-30 · Svarsordningen slumpas och uppläsningen går att starta
+
+Simons punkt 9 och 5 om begreppen.
+
+**Svarsordningen.** Frågebanken listar rätt svar först i alla åtta frågorna i Linje,
+stråle, sträcka. I Öva begreppen renderades de i bankens ordning, så en elev som alltid
+tryckte på det första alternativet fick allt rätt utan att kunna något. Alla sparade
+resultat därifrån är därmed otillförlitliga som underlag. Alternativen slumpas nu en gång
+per visad fråga, via repots befintliga `shuffled` med injicerbar slump, i den nya rena
+funktionen `exerciseTask`. Ordningen ligger kvar medan svaret ges och när rättningen visas.
+
+Agentens kontroll: vanlig geometriträning (`src/domains/geometry/index.js`) slumpade redan
+alternativen, och VT-målens svar varierar i index. Felet fanns bara i Öva begreppen, precis
+där Simon pekade. Inget annat ändrat.
+
+Inget sparat data påverkas: `validConceptActivity` och `conceptAnswerResult` matchar på
+option-id, aldrig på position. Nytt test `conceptPracticeOptionOrder.test.js` drar varje
+flervalsövning 200 gånger och kräver att rätt svar hamnar på mer än en plats, att alla
+alternativ finns kvar exakt en gång, och att validering och rättning ger samma svar.
+
+**Uppläsningen.** Två fel i ett. Dels sattes bara `utterance.lang = 'sv-SE'` utan att välja
+röst, vilket får webbläsare att läsa svensk text med engelsk röst eller tiga; nu väljs en
+sv-röst uttryckligen och röstlistan läses in när motorn rapporterar den. Dels fanns i fri
+träning ingen väg in alls: automatikknappen visas bara för ett uppdrag, så enda sättet var
+att hålla fingret på en text i en sekund — en gest ingen elev hittar. Nu finns en
+högtalarknapp som läser upp aktuell text vid ett tryck. Håll-gesten är kvar, och lärarens
+val `Avstängt` döljer fortfarande allt (R1/R2).
+
+Konsekvens Simon bör veta: `PracticeSpeechControls` delas med geometriträningen, så
+knappen syns även där. Automatikknappen blev texten "Automatiskt" i stället för en andra
+högtalarikon.
+
+Agentens egna fynd: mitt `getVoices()`-anrop saknade skydd och kraschade elevsidan i
+robotarna, vars talmock bara har `cancel` och `speak`. Anropet är skyddat och båda
+mockarna liknar nu en riktig motor. Dessutom återanvände Playwright en robotserver som
+startats 29 nov 20:30 (`reuseExistingServer: true`), vilket gav tre röda robotar på kod som
+inte fanns i bygget — samma fälla som minnet `robotserver-gammalt-bygge` beskriver.
+
+Parkerat: vilken enhet Simon testade uppläsningen på är okänt. Finns ingen svensk röst
+installerad i hans webbläsare hjälper knappen inte. Maskinen har `Microsoft Bengt [sv-SE]`,
+så det är inte det troliga.
+
+## 2026-11-29 · Flashcard-vyn städad
+
+Simons punkt 1 till 4 om begreppskorten. Fliken heter nu Flashcard. Instruktionen är en rad: "Här övar du in begreppen. Klicka på kortet för att vända på det." Räknaren "Kort x av y" ligger längst ner i liten grå text i stället för ovanför kortet. Tre textblock ovanför kortet har blivit ett.
+
+Lärarvyn säger fortfarande Begreppskort. Simons önskemål gällde elevens vy, och lärarens språk är inte ändrat utan begäran.
+
+Kvar av begreppspunkterna: transparent bakgrund på bilder i Öva begreppen, förklaringarnas innehåll, och de två felen — uppläsningen och att rätt svar alltid ligger först.
+
+## 2026-11-29 · Division stannar vid ensiffrig nämnare
+
+Simons beslut. Nivå 8 till 12 hade två- och tresiffriga nämnare och är omgjorda: 8 fyrsiffrig delat med ensiffrig, 9 delat med 10, 10 fyrsiffrig med stora tal, 11 delat med 100, 12 delat med 1000. Tiopotenserna är utspridda så trappan fortsätter stiga i täljaren utan att nämnaren växer.
+
+Äldre elevsvar på de nivåerna motsvarar inte dagens innehåll. Simon har uttryckligen godtagit det.
+
+Agentens egna fynd under bygget: jag skrev först ett fält multipleOf i mallarna som generatorn inte känner till och tyst hade ignorerat. Det är borttaget; exact_division gör redan jobbet, vilket provet bekräftade. Fyra befintliga tester pekade på de borttagna mallarna och pekar nu på de nya.
+
+Ny spärr: divisionLevels.test.js genererar sextio uppgifter per nivå 8 till 12 och kräver ensiffrig nämnare eller tiopotens, och att varje uppgift går jämnt ut. 1 470 tester, bygge och 22 robotar gröna.
+
+## 2026-11-29 · Framsteg blir resultatvy, träningen samlas i menyn
+
+Simons punkt 1 och 2. Begreppsmålens startknappar flyttade från Framsteg till Välj annan träning, och Öva-knapparna för geometri och begrepp togs bort där eftersom samma områden redan fanns i menyn. Varje träningsform nås nu från ett ställe. Nivårutorna är orörda; de är ingen dubblett.
+
+Framsteg behåller begreppsmålens status, alltså om grundmålet är klarat, men inte knapparna. Agentens eget fynd under bygget: de två avsnitten fick samma aria-label och blev tvetydiga för både skärmläsare och robotar. Framsteg heter nu "Dina begreppsmål" och menyn "Begreppsmål i Plana figurer".
+
+1 464 tester, bygge och hela robotsviten: 218 gröna med fyra arbetare och fem röda som alla blev gröna med en arbetare. 0 regelbrott.
+
+## 2026-11-29 · Mina uppdrag står kvar när inget är utdelat
+
+Rutan försvann helt när eleven varken hade något att göra eller något klart, så det fanns ingen synlig plats där utdelat arbete dyker upp. Nu står "Mina uppdrag" kvar med texten "Inga aktiva uppdrag just nu." och en lugnare ram än de kort som har en knapp.
+
+Simon ifrågasatte omfattningen på den föreslagna ombyggnaden av startsidan och hade rätt: dubbleringen går att lösa utan att strukturen rörs. Den lilla versionen är beskriven men inte byggd.
+
+1 464 tester, bygge och 17 robotar gröna med en arbetare, 0 regelbrott. Visuellt granskat.
+
+## 2026-11-29 · PR #54 i skarp drift
+
+Simon gav klartecken. Merge-commit 5714b8c på master, Vercel-projektet sekvens dpl_FPAAZyx7KnJS8aFHHVRDV3tqHcrY READY. matematik.ximon.se svarar 200 och serverar index-D-6KR4kS.js, samma bundle som det lokala bygget av samma kod — driften kör alltså exakt det som verifierats.
+
+Innehåll: VT-mallen, begreppsmål för cirkel, kvadrat, rektangel och romb, klassflaggor för geometri, begrepp och Fokuspunkten, samt modulen Räkneuppdrag. 20 commits, 79 filer.
+
+Klassflaggorna är avstängda som standard, så de tre områdena behöver kryssas i per klass under Klasshantering innan eleverna ser dem igen. Inga riktiga elevutfall finns än på något begreppsmål.
+
+Nästa: uppritning av elevens startsida, därefter felen i begreppskorten. Öppna punkter i docs/OPPNA_PUNKTER.md.
+
 ## 2026-11-29 · PR #54 klar för granskning
 
 Simon valde PR före skarp drift. PR #54 togs ur utkastläge med uppdaterad beskrivning: 18 commits, 79 filer. Kontrollen check-pr-documentation kräver att båda alternativen under Dokumentation står kvar i mallen, att exakt ett är kryssat och att raden slutar med punkt efter "uppdaterade" — kolon där fäller den. Noterat här eftersom det inte syns i mallen och kostade tre försök.

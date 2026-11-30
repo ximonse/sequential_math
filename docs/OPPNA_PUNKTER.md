@@ -29,11 +29,11 @@ Simons punkter 1–9, ordagrant sammanfattade.
 | B2 | Byt "begreppsligt" mot flashcard | Text |
 | B3 | "Kort x av y" i mindre, grå text längst ned på den synliga sidan | Utseende |
 | B4 | Instruktionstext: "Här övar du in begreppen. Klicka på kortet för att vända på det." | Text |
-| B5 | Uppläsningen verkar inte fungera | **Fel** |
+| ~~B5~~ | Uppläsningen verkar inte fungera | **Åtgärdat 2026-11-30**: sv-röst väljs uttryckligen, och en högtalarknapp startar uppläsningen |
 | B6 | Förklaringarna går bara att förstå om man redan kan svaret | Innehåll |
 | B7 | Läsbarhet mot bakgrund. Ljust tema är ok; mörkt och real psychadelic har dålig kontrast, särskilt i rutor som sällan syns. Simon vill se skärmdumpar och välja själv | Utseende |
 | B8 | Bilder i Öva begreppen, till exempel sträckor, kan ha transparent bakgrund | Utseende |
-| B9 | I linje, stråle, sträcka ligger rätt svar alltid först i ordningen. Slumpa platsen | **Fel** |
+| ~~B9~~ | I linje, stråle, sträcka ligger rätt svar alltid först i ordningen. Slumpa platsen | **Åtgärdat 2026-11-30**: ordningen slumpas per visad fråga. Äldre resultat därifrån är otillförlitliga |
 
 ## C. Lärarvyn
 

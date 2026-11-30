@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { decodeAssignmentPayload } from '../../lib/assignments.js'
-import { getConceptDeck, latestConceptRun, recordConceptActivity } from '../../lib/conceptPractice.js'
+import { exerciseTask, getConceptDeck, latestConceptRun, recordConceptActivity } from '../../lib/conceptPractice.js'
 import { getPilotStudentRuntime } from '../../lib/pilotStudentRuntime.js'
 import ScreeningImageQuestion, { ScreeningImage } from './ScreeningImageQuestion.jsx'
 import { QuestionCard } from './practice/PracticeLayout.jsx'
@@ -63,6 +63,7 @@ function SortingExercise({ exercise, titles, answer, disabled, result, reveal, c
 
 function Exercise({ exercise, deck, busy, result, save, next, readable }) {
   const [answer, setAnswer] = useState(exercise.task ? [] : {})
+  const [task] = useState(() => exerciseTask(exercise))
   const reveal = useAnswerReveal(result)
   useEffect(() => {
     if (!result?.correct) return undefined
@@ -71,14 +72,14 @@ function Exercise({ exercise, deck, busy, result, save, next, readable }) {
   }, [result, next])
   const titles = Object.fromEntries(deck.cards.map(card => [card.id, card.title]))
   const canSubmit = exercise.task ? answer.length > 0 : Object.keys(answer).length === exercise.objects.length
-  const choices = exercise.task?.options.filter(option => exercise.task.correctOptionIds.includes(option.id))
+  const choices = task?.options.filter(option => task.correctOptionIds.includes(option.id))
   return <section className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
     <QuestionCard align="left" size="text"><h2 {...readable(exercise.prompt, true)}>{exercise.prompt}</h2></QuestionCard>
-    {exercise.task ? <ScreeningImageQuestion task={exercise.task} selected={answer} disabled={busy || Boolean(result)} onChange={setAnswer} readable={readable}
-      getFeedback={result ? id => choiceFeedback(id, answer, exercise.task.correctOptionIds, reveal) : undefined} />
+    {task ? <ScreeningImageQuestion task={task} selected={answer} disabled={busy || Boolean(result)} onChange={setAnswer} readable={readable}
+      getFeedback={result ? id => choiceFeedback(id, answer, task.correctOptionIds, reveal) : undefined} />
       : <SortingExercise exercise={exercise} titles={titles} answer={answer} disabled={busy || Boolean(result)} result={result} reveal={reveal} change={setAnswer} readable={readable} />}
     {reveal && <div role="status" className="mt-3 rounded-lg bg-gray-100 px-3 py-2">
-      {result.correct ? 'Rätt!' : exercise.task ? <>
+      {result.correct ? 'Rätt!' : task ? <>
         <p>Rätt svar</p>
         <div className="flex flex-wrap gap-2">{choices.map(option => option.image
           ? <span key={option.id} className="inline-block w-24"><ScreeningImage image={option.image} /></span>
@@ -210,14 +211,13 @@ export default function ConceptPractice() {
         <h1 className="text-lg font-semibold text-gray-800">{deck.title}</h1>
         <div className="flex flex-wrap gap-2">
           <button type="button" className={section === 'cards' ? action : secondary} aria-pressed={section === 'cards'} disabled={busy}
-            onClick={openCards}>Begreppskort</button>
+            onClick={openCards}>Flashcard</button>
           <button type="button" className={section === 'exercises' ? action : secondary} aria-pressed={section === 'exercises'} disabled={!profile || busy}
             onClick={openExercises}>Öva begreppen</button>
         </div>
         {profile && <PracticeSpeechControls speech={speech} />}
         {section === 'cards' && <section className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-          <p className="mb-3 max-w-prose text-sm text-gray-700">Här övar du på begreppen. Tänk efter ordentligt först. Om du fastnar eller vill kolla om du tänkte rätt, tryck på kortet och läs baksidan. Gå sedan vidare när du är redo.</p>
-          <p className="mb-2 text-sm text-gray-600">Kort {cardIndex + 1} av {deck.cards.length} · {Object.keys(run?.cards || {}).length} vända</p>
+          <p className="mb-3 max-w-prose text-sm text-gray-700">Här övar du in begreppen. Klicka på kortet för att vända på det.</p>
           <p className="sr-only" role="status">{spokenText}</p>
           <button type="button" className="concept-flashcard rounded-2xl focus-visible:outline-2 focus-visible:outline-blue-700"
             {...speech.readable(spokenText)} aria-label="Vänd kortet" aria-pressed={turned} disabled={!profile} onClick={flipCard}>
@@ -236,6 +236,7 @@ export default function ConceptPractice() {
             <button type="button" className={secondary} disabled={!profile || cardIndex === 0} onClick={() => stepCard(-1)}>Föregående</button>
             <button type="button" className={action} disabled={!profile || cardIndex === deck.cards.length - 1} onClick={() => stepCard(1)}>Nästa kort</button>
           </div>
+          <p className="mt-2 text-xs text-gray-500">Kort {cardIndex + 1} av {deck.cards.length} · {Object.keys(run?.cards || {}).length} vända</p>
         </section>}
         {section === 'exercises' && (exercise ? <Exercise key={exercise.id} exercise={exercise} deck={deck}
           busy={busy} result={run?.answers[exercise.id]} next={advanceExercise}

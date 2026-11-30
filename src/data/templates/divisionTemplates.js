@@ -141,99 +141,83 @@ export const divisionTemplates = [
     },
     metadata: { estimated_time: 28, description: '3-siffrig delat med 1-siffrig' }
   },
+  // Simon 2026-11-29: division gar inte hogre an ensiffrig namnare. Tiopotenserna
+  // 10, 100 och 1000 ar utspridda mellan dem sa trappan fortsatter stiga i taljaren
+  // utan att namnaren vaxer. Aldre svar pa niva 8-12 motsvarar darfor inte langre
+  // dagens innehall; Simon har godtagit det eftersom sa fa elever natt dit.
   {
-    id: 'div_3d_2d_guided',
+    id: 'div_4d_1d_easy',
     type: 'division',
     grade: 5,
     difficulty: {
       conceptual_level: 8,
-      cognitive_load: { working_memory: 3, steps_required: 3, intermediate_values: 2 },
-      procedural: { num_terms: 2, exact_division: true, mixed_digits: true },
-      magnitude: { a_digits: 3, b_digits: 2 }
+      cognitive_load: { working_memory: 3, steps_required: 4, intermediate_values: 2 },
+      procedural: { num_terms: 2, exact_division: true, mixed_digits: false },
+      magnitude: { a_digits: 4, b_digits: 1 }
     },
     generator: {
-      constraints: {
-        a: { min: 120, max: 980 },
-        b: { min: 10, max: 25 },
-        result: { min: 4, max: 98 }
-      }
+      constraints: { a: { min: 1008, max: 4999 }, b: { min: 2, max: 9 }, result: { min: 112, max: 2499 } }
     },
-    metadata: { estimated_time: 34, description: '3-siffrig delat med 2-siffrig guidad' }
+    metadata: { estimated_time: 34, description: '4-siffrig delat med 1-siffrig' }
   },
   {
-    id: 'div_3d_2d_full',
+    id: 'div_by_ten',
     type: 'division',
     grade: 5,
     difficulty: {
       conceptual_level: 9,
-      cognitive_load: { working_memory: 3, steps_required: 4, intermediate_values: 2 },
-      procedural: { num_terms: 2, exact_division: true, mixed_digits: true },
-      magnitude: { a_digits: 3, b_digits: 2 }
+      cognitive_load: { working_memory: 2, steps_required: 1, intermediate_values: 0 },
+      procedural: { num_terms: 2, exact_division: true, mixed_digits: false },
+      magnitude: { a_digits: 4, b_digits: 2 }
     },
     generator: {
-      constraints: {
-        a: { min: 144, max: 999 },
-        b: { min: 11, max: 49 },
-        result: { min: 3, max: 90 }
-      }
+      constraints: { a: { min: 120, max: 9990 }, b: { min: 10, max: 10 }, result: { min: 12, max: 999 } }
     },
-    metadata: { estimated_time: 40, description: '3-siffrig delat med 2-siffrig' }
+    metadata: { estimated_time: 18, description: 'Delat med 10' }
   },
   {
-    id: 'div_4d_2d_guided',
+    id: 'div_4d_1d_full',
     type: 'division',
-    grade: 5,
+    grade: 6,
     difficulty: {
       conceptual_level: 10,
-      cognitive_load: { working_memory: 4, steps_required: 4, intermediate_values: 2 },
-      procedural: { num_terms: 2, exact_division: true, mixed_digits: true },
-      magnitude: { a_digits: 4, b_digits: 2 }
+      cognitive_load: { working_memory: 4, steps_required: 4, intermediate_values: 3 },
+      procedural: { num_terms: 2, exact_division: true, mixed_digits: false },
+      magnitude: { a_digits: 4, b_digits: 1 }
     },
     generator: {
-      constraints: {
-        a: { min: 1000, max: 4999 },
-        b: { min: 12, max: 39 },
-        result: { min: 12, max: 299 }
-      }
+      constraints: { a: { min: 5004, max: 9999 }, b: { min: 3, max: 9 }, result: { min: 556, max: 3333 } }
     },
-    metadata: { estimated_time: 48, description: '4-siffrig delat med 2-siffrig guidad' }
+    metadata: { estimated_time: 40, description: '4-siffrig delat med 1-siffrig, stora tal' }
   },
   {
-    id: 'div_4d_2d_full',
+    id: 'div_by_hundred',
     type: 'division',
-    grade: 5,
+    grade: 6,
     difficulty: {
       conceptual_level: 11,
-      cognitive_load: { working_memory: 4, steps_required: 4, intermediate_values: 3 },
-      procedural: { num_terms: 2, exact_division: true, mixed_digits: true },
-      magnitude: { a_digits: 4, b_digits: 2 }
+      cognitive_load: { working_memory: 2, steps_required: 1, intermediate_values: 0 },
+      procedural: { num_terms: 2, exact_division: true, mixed_digits: false },
+      magnitude: { a_digits: 5, b_digits: 3 }
     },
     generator: {
-      constraints: {
-        a: { min: 1200, max: 9999 },
-        b: { min: 12, max: 79 },
-        result: { min: 12, max: 500 }
-      }
+      constraints: { a: { min: 1200, max: 99900 }, b: { min: 100, max: 100 }, result: { min: 12, max: 999 } }
     },
-    metadata: { estimated_time: 55, description: '4-siffrig delat med 2-siffrig full' }
+    metadata: { estimated_time: 20, description: 'Delat med 100' }
   },
   {
-    id: 'div_4d_3d_full',
+    id: 'div_by_thousand',
     type: 'division',
-    grade: 5,
+    grade: 6,
     difficulty: {
       conceptual_level: 12,
-      cognitive_load: { working_memory: 4, steps_required: 4, intermediate_values: 3 },
-      procedural: { num_terms: 2, exact_division: true, mixed_digits: true },
-      magnitude: { a_digits: 4, b_digits: 3 }
+      cognitive_load: { working_memory: 2, steps_required: 1, intermediate_values: 0 },
+      procedural: { num_terms: 2, exact_division: true, mixed_digits: false },
+      magnitude: { a_digits: 6, b_digits: 4 }
     },
     generator: {
-      constraints: {
-        a: { min: 1500, max: 9999 },
-        b: { min: 101, max: 399 },
-        result: { min: 3, max: 90 }
-      }
+      constraints: { a: { min: 12000, max: 999000 }, b: { min: 1000, max: 1000 }, result: { min: 12, max: 999 } }
     },
-    metadata: { estimated_time: 65, description: '4-siffrig delat med 3-siffrig' }
+    metadata: { estimated_time: 22, description: 'Delat med 1000' }
   }
 ]

@@ -11,7 +11,16 @@ function personalTitle(title) {
 // work is folded away. Free practice has its own home card.
 export default function StudentHomeAssignments({ todo: allTodo, done, onStart, personalIds = new Set() }) {
   const [open, setOpen] = useState(false)
-  if (allTodo.length === 0 && done.length === 0) return null
+  // Simon 2026-11-29: rutan star kvar aven nar ingenting ar utdelat, sa eleven
+  // lar sig var utdelat arbete dyker upp och kan skilja det fran det hon valjer sjalv.
+  if (allTodo.length === 0 && done.length === 0) {
+    return (
+      <section aria-labelledby="my-assignments-title" className="bg-white border border-gray-200 rounded-xl p-5 mb-6">
+        <h2 id="my-assignments-title" className="text-lg font-semibold text-gray-800">Mina uppdrag</h2>
+        <p className="mt-1 text-sm text-gray-600">Inga aktiva uppdrag just nu.</p>
+      </section>
+    )
+  }
   const personal = allTodo.filter(item => personalIds.has(item.id))
   const todo = [...personal, ...allTodo.filter(item => !personalIds.has(item.id))]
   return (

@@ -19,3 +19,9 @@ robots/test-results/
 robots/report/
 robots/.build/
 robots/.build-*/
+
+# Windows skapar denna i mappar som fått en egen ikon eller vy
+desktop.ini
+
+# Windows-kopior, t.ex. "fil - Copy.md"
+* - Copy.*

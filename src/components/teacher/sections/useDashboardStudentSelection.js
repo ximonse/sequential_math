@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { loadTeacherProfile } from '../../../lib/storage'
+import { PRACTICE_SLIP_CHANGED } from '../../../lib/teacherPracticeSlips.js'
 import { getRecordClassLabel, recordMatchesClassFilter } from './dashboardCoreHelpers'
 
 export function useDashboardStudentSelection({
@@ -101,6 +102,14 @@ export function useDashboardStudentSelection({
   // The full history is fetched again only when the pupil or the pupil's data
   // changes, never because the list was refreshed or a name changed. Refetching
   // on every new list object blanked the panel and made the page jump.
+  const [slipRefresh, setSlipRefresh] = useState(0)
+  useEffect(() => {
+    function refresh({ detail: studentId }) {
+      if (studentId === detailStudentId) setSlipRefresh(value => value + 1)
+    }
+    window.addEventListener(PRACTICE_SLIP_CHANGED, refresh)
+    return () => window.removeEventListener(PRACTICE_SLIP_CHANGED, refresh)
+  }, [detailStudentId])
   const selectedRef = useRef(selectedListProfile)
   useEffect(() => { selectedRef.current = selectedListProfile })
   const lastProblem = selectedListProfile?.recentProblems?.[selectedListProfile.recentProblems.length - 1]
@@ -116,13 +125,13 @@ export function useDashboardStudentSelection({
       setLoadedDetail(listProfile)
       return undefined
     }
-    void loadTeacherProfile(listProfile.studentId).then(profile => {
+    void loadTeacherProfile(listProfile.studentId, { practiceSlips: true }).then(profile => {
       if (!active) return
       setLoadedDetail(profile)
       if (!profile) setDashboardStatus('Kunde inte hämta elevens fullständiga historik. Försök uppdatera.')
     })
     return () => { active = false }
-  }, [detailKey, setDashboardStatus])
+  }, [detailKey, slipRefresh, setDashboardStatus])
   // The name always comes from the current list entry, so a label change shows
   // at once and a fetched profile can never carry an old name.
   const detailStudentProfile = useMemo(() => (

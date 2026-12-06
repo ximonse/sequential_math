@@ -17,6 +17,11 @@ export async function readSlipExclusions(studentId, { store = kv } = {}) {
   return new Map((Array.isArray(value?.items) ? value.items : []).map(item => [item.key, item]))
 }
 
+export async function readPracticeSlipKeys(studentId, options) {
+  const exclusions = await readSlipExclusions(studentId, options)
+  return [...exclusions.keys()].filter(key => typeof key === 'string' && key.startsWith('practice:'))
+}
+
 export async function setSlipExclusion(studentId, key, excluded, teacherId, { store = kv, now = Date.now() } = {}) {
   if (typeof key !== 'string' || !KEY.test(key)) throw evidenceError(400, 'invalid_exclusion', 'Ogiltig svarsreferens.')
   const current = await readSlipExclusions(studentId, { store })

@@ -1,5 +1,13 @@
 # Arbetslogg
 
+## 2026-12-06 · Dölj som slarv i felkartan och elevprofilen
+
+- Simon beställde rättningen och bad att arbetet med tips vid upprepade fel väntar.
+- Lärarens befintliga markering används i klassens felkarta och elevprofilens tabeller. Felkartan utelämnar det markerade träningssvaret ur felunderlag och modellkandidater. Elevprofilen räknar det som ouppmärksamhet.
+- Valet uppdaterar läskopian för vald elev. Original, försök, andel rätt och mastery bevaras. Enbart de berörda lärarvyerna efterfrågar de separata markeringarna, och inget skickas med elevens egen läsning.
+- Täckning av befintliga felmodeller oförändrad. Rättningen gäller endast lärarens val för redan existerande träningssvar.
+- Robot röd före rättningen och grön efter mot produktionsbygget. Samma test återställer svaret i båda vyer och jämför originalhistorik och mastery. Åtta försök och 88 procent rätt före och efter. Enhetstestsvit och build gröna. Helkörning av robotar: 217 passerade, 12 överhoppade och nio föll i parallellkörningen. Samtliga nio passerade på samma kod vid isolerade omkörningar.
+
 ## 2026-12-06 · Fem avgränsade rättningar från äldre grenar
 
 - Simon godkände att rättningarna förs vidare till produktion efter kontroll. Lokalt på en ny gren från GitHubs master.

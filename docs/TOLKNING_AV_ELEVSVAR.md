@@ -39,8 +39,12 @@ Versionen heter `INTERPRETATION_VERSION`. Den är skild från
 | Elevrapport | `buildRuleHypotheses` och `validatePupilAnalysis` → `modelGroups`, `interpretAnswers` (shown) | Vald period. Svar som dolts som slarv tas bort. |
 | Täckning | `classifyPupilAnswers` → `interpretAnswers` (pupil) | Det underlag skriptet får |
 | Evidens-API och MCP | `evidencePage` lägger `interpretation.answerGroup` på varje fel svar | Vald period |
-| Felförståelsekartan | Aktuella modeller per svar. Den sparade analysen visas bara som "Tidigare analys". | Elevens svar på nivån |
-| Elevprofilens tabeller och NCM | `teacherErrorCategory`: fel räknesätt (katalogens `wrongOperation`) som sparats som ouppmärksamhet räknas som kunskapsfel | Som tidigare |
+| Felförståelsekartan | Aktuella modeller per svar. Träningssvar som läraren dolt som slarv utelämnas från felunderlaget och modellkandidaterna. | Elevens svar på nivån, inklusive försök och faktisk träffprocent |
+| Elevprofilens tabeller och NCM | `teacherErrorCategory`: dolda träningssvar räknas som ouppmärksamhet. Fel räknesätt som sparats som ouppmärksamhet räknas i övrigt som kunskapsfel. | Träningshistorik med lärarens markeringar i en separat läskopia |
+
+Vid **Dölj som slarv** eller **Räkna med igen** läser de berörda lärarvyerna
+om elevens markeringar. Uppslaget görs bara när lärarvyn efterfrågar det.
+Originalsvaret, sparad analys, antal försök och belägg för mastery påverkas inte.
 
 ## 3. Vad som inte är tolkning för läraren
 

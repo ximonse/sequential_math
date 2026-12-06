@@ -1,6 +1,6 @@
 import { normalizeImageQuestion, isChoiceTask } from '../src/domains/arithmetic/screeningImageQuestions.js'
 import { authorizeQuestionImages } from './_screeningImages.js'
-import { normalizeScreeningAnswerKey } from '../src/domains/arithmetic/screeningAnswerKey.js'
+import { normalizeScreeningAnswerKey, screeningAnswerTypeForKey } from '../src/domains/arithmetic/screeningAnswerKey.js'
 import { randomBytes } from 'node:crypto'
 import { createRequire } from 'node:module'
 import { kv } from '@vercel/kv'
@@ -142,7 +142,8 @@ export async function prepareDiagnosticAssignment({ classId, studentIds, taskIds
       await authorizeQuestionImages(imageQuestion, teacherId, { store })
     }
     tasks.push({ taskId, taskVersion: 1, promptSv: custom.promptSv.trim(), operation: 'written_response',
-      answerRule: answerKey ? 'custom_facit' : 'teacher_review', answerType: 'text', ...(answerKey ? { answerKey } : {}), gridEnabled: custom.gridEnabled ?? false,
+      answerRule: answerKey ? 'custom_facit' : 'teacher_review',
+      answerType: answerKey ? screeningAnswerTypeForKey(answerKey) : 'text', ...(answerKey ? { answerKey } : {}), gridEnabled: custom.gridEnabled ?? false,
       drawingEnabled: custom.drawingEnabled ?? false,
       ...(custom.shortDivisionSetup !== undefined ? { shortDivisionSetup: custom.shortDivisionSetup } : {}), ...imageQuestion })
   }
@@ -205,8 +206,11 @@ export async function copyDiagnosticAssignment({ classId, studentIds, teacherId,
     if (!snapshot || snapshot.taskId !== item.taskId || snapshot.taskVersion !== item.taskVersion) {
       fail(409, 'invalid_source', 'En sparad frågeversion saknas. Samlingen kunde inte återanvändas.')
     }
-    return { assignmentItemId: makeId(), taskId: item.taskId, taskVersion: item.taskVersion,
-      taskSnapshot: structuredClone(snapshot) }
+    const taskSnapshot = structuredClone(snapshot)
+    if (taskSnapshot.answerRule === 'custom_facit' && taskSnapshot.answerKey) {
+      taskSnapshot.answerType = screeningAnswerTypeForKey(taskSnapshot.answerKey)
+    }
+    return { assignmentItemId: makeId(), taskId: item.taskId, taskVersion: item.taskVersion, taskSnapshot }
   })
   const assignment = { assignmentId: assignmentId || makeId(), assignmentVersion: 1, classId,
     studentIds: [...studentIds], items, teacherId, status: 'active', evidenceClass: 'diagnostic_only',

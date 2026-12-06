@@ -24,9 +24,9 @@ test('original frozen keys survive assignment, pupil work, reload and automatic 
     ['Bråkform', '3/8', '', 'Skriv 0,375 i bråkform.', '6/16', 'correct'],
     ['Blandad form', '2 3/8', '', 'Skriv 19/8 i blandad form.', '19/8', 'incomplete'],
     ['Tal', '35', '%', 'Skriv 7/20 som procent.', '3,5 %', 'incorrect'],
-    ['Flera tal i ordning', '0,45; 45', '', 'Skriv först 9/20 som decimaltal och sedan procenttalet utan procenttecken.', '0.45 and 45', 'correct'],
+    ['Flera tal i ordning', '0,45; 45', '', 'Skriv först 9/20 som decimaltal och sedan procenttalet utan procenttecken.', '0,45;45', 'correct'],
     ['Bestämt textsvar', 'mindre; mindre än', '', 'Blir ett positivt tal större eller mindre när du delar det med 10?', 'mindre', 'correct'],
-    ['Tal', '23', '', 'Vilket tal är x? x + 9 = 32.', 'x = 23', 'correct'],
+    ['Tal', '23', '', 'Vilket tal är x? x + 9 = 32.', '23', 'correct'],
     ['Tal', '1,84', 'kg', 'Ett paket väger 1,36 kg. Lägg till 480 g. Svara i kg.', '1,84 g', 'incorrect'],
   ]
   for (const [format, key, unit, prompt] of questions) {
@@ -48,6 +48,9 @@ test('original frozen keys survive assignment, pupil work, reload and automatic 
   expect(assignment.studentIds).toEqual([pupil.studentId])
   expect(assignment.items).toHaveLength(8)
   expect(assignment.items.every(item => item.taskSnapshot.answerRule === 'custom_facit')).toBe(true)
+  expect(assignment.items.map(item => item.taskSnapshot.answerType)).toEqual([
+    'text', 'number', 'number', 'text', 'number', 'text', 'number', 'text'
+  ])
   const before = await readServerProfile(request, pupil.studentId)
   const context = await browser.newContext({ viewport: { width: 1024, height: 768 }, hasTouch: true })
   const student = await context.newPage()
@@ -58,8 +61,29 @@ test('original frozen keys survive assignment, pupil work, reload and automatic 
   for (let index = 0; index < questions.length; index++) {
     await expect(student.getByText(`Fråga ${index + 1} av 8`, { exact: true })).toBeVisible()
     await expect(student.getByText(questions[index][3], { exact: true })).toBeVisible()
-    await student.locator('#diagnostic-answer').fill(questions[index][4])
-    await expect(student.locator('#diagnostic-answer')).toHaveValue(questions[index][4])
+    const answer = student.locator('#diagnostic-answer')
+    if (assignment.items[index].taskSnapshot.answerType === 'text') {
+      await expect(answer).toHaveJSProperty('tagName', 'TEXTAREA')
+      await answer.fill(questions[index][4])
+    } else {
+      await expect(answer).toHaveAttribute('inputmode', 'none')
+      await expect(answer).toHaveAttribute('readonly', '')
+      if (index === 2 || index === 4) {
+        const [first, button, last] = index === 2 ? ['2', 'Skriv mellanslag', '3/8'] : ['0,45', 'Skriv ;', '45']
+        await answer.pressSequentially(first)
+        await student.getByRole('button', { name: /Fler tecken/ }).click()
+        await student.getByRole('button', { name: button, exact: true }).click()
+        await answer.pressSequentially(last)
+        if (index === 2) {
+          await expect(answer).toHaveValue('2 3/8')
+          await answer.press('Delete')
+          await answer.pressSequentially(questions[index][4])
+        }
+      } else {
+        await answer.pressSequentially(questions[index][4])
+      }
+    }
+    await expect(answer).toHaveValue(questions[index][4])
     await expect.poll(async () => {
       const live = await teacherGet(page, `/api/teacher-diagnostic-attempts?classId=${classId}&assignmentId=${assignment.assignmentId}`)
       return live.rows[0].items[index].screening?.explicitAnswer

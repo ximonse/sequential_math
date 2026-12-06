@@ -13,16 +13,20 @@ export default function ScreeningPupilAttempts({ pupils, assignmentsFor }) {
   const [version, setVersion] = useState(0)
   const selection = useRef('')
   const chosen = pupils.find(pupil => `${pupil.classId}:${pupil.studentId}` === pick)
+  const assigned = chosen
+    ? assignmentsFor(chosen.classId).filter(assignment => assignment.studentIds?.includes(chosen.studentId))
+    : []
+  const assignmentKey = JSON.stringify(assigned.map(assignment => assignment.assignmentId))
   selection.current = pick
 
   useEffect(() => {
     setDetail(null)
-    if (!chosen) { setAttempts([]); setStatus(''); return undefined }
+    setAttempts([])
+    if (!chosen) { setStatus(''); return undefined }
     let active = true
     const { classId, studentId } = chosen
-    const mine = assignmentsFor(classId).filter(assignment => assignment.studentIds?.includes(studentId))
     setStatus('Hämtar sparade försök...')
-    void Promise.all(mine.map(async assignment => {
+    void Promise.all(assigned.map(async assignment => {
       const search = new URLSearchParams({ classId, studentId, assignmentId: assignment.assignmentId })
       const result = await request(`/api/teacher-diagnostic-attempts?${search}`)
       if (!result.ok) throw new Error(result.data.error || 'Kunde inte hämta elevens försök.')
@@ -34,9 +38,9 @@ export default function ScreeningPupilAttempts({ pupils, assignmentsFor }) {
       setStatus(found.length ? '' : 'Eleven har ännu inget sparat försök.')
     }).catch(error => { if (active) setStatus(error.message || 'Kunde inte hämta försök.') })
     return () => { active = false }
-    // assignmentsFor reads state that is replaced on every load; the pick and version drive reloads.
+    // Assigned IDs trigger reloads after the parent finishes loading without depending on its unstable function.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pick, version])
+  }, [pick, version, assignmentKey])
 
   async function openEvidence(attempt) {
     const selected = selection.current

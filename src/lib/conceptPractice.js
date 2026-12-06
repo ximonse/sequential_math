@@ -1,19 +1,23 @@
 import { geometryQuestions } from '../domains/geometry/questions.js'
 import { shuffled } from './attentionActivityUtils.js'
 
+// Simon 2026-11-30: the explanations only made sense to someone who already knew the
+// answer. Three faults are fixed here. No word is explained with a word the pupil has
+// not met: Multiplikation no longer leans on "produkt", nor Division on "kvot".
+// The cards explain each term with an example, then pupils practise with other examples.
 const operations = [
-  ['addition', 'Addition', 'Räknesättet där tal läggs ihop.'],
-  ['subtraction', 'Subtraktion', 'Räknesättet där ett tal dras bort från ett annat.'],
-  ['multiplication', 'Multiplikation', 'Räknesättet som ger en produkt. I 3 · 4 finns tre grupper med fyra i varje.'],
-  ['division', 'Division', 'Räknesättet som ger en kvot. Talet kan delas i lika stora delar.'],
-  ['term', 'Term', 'Ett tal eller uttryck som adderas eller subtraheras. I 8 + 3 är både 8 och 3 termer.'],
-  ['sum', 'Summa', 'Resultatet av en addition. I 8 + 3 = 11 är 11 summan.'],
-  ['difference', 'Differens', 'Resultatet av en subtraktion. I 9 − 2 = 7 är 7 differensen.'],
-  ['factor', 'Faktor', 'Ett tal som multipliceras med ett annat. I 4 · 6 är både 4 och 6 faktorer.'],
-  ['product', 'Produkt', 'Resultatet av en multiplikation. I 4 · 6 = 24 är 24 produkten.'],
-  ['numerator', 'Täljare', 'Talet över bråkstrecket. I 3/5 är 3 täljaren.'],
-  ['denominator', 'Nämnare', 'Talet under bråkstrecket. I 3/5 är 5 nämnaren.'],
-  ['quotient', 'Kvot', 'Resultatet av en division. I 24 ÷ 6 = 4 är 4 kvoten.']
+  ['addition', 'Addition', 'Du lägger ihop. 8 + 3 blir 11.'],
+  ['subtraction', 'Subtraktion', 'Du tar bort, eller ser hur mycket som skiljer. 9 − 2 blir 7.'],
+  ['multiplication', 'Multiplikation', 'Du tar lika stora grupper. 3 · 4 är tre grupper med fyra i varje, alltså 12.'],
+  ['division', 'Division', 'Delar du 24 i 6 lika stora grupper får du 4 i varje grupp. Du kan också fråga hur många grupper med 6 som ryms i 24. Det blir 4 grupper.'],
+  ['term', 'Term', 'Talen du adderar eller subtraherar. I 8 + 3 = 11 är 8 och 3 termer.'],
+  ['sum', 'Summa', 'Svaret på en addition. I 8 + 3 = 11 är 11 summan.'],
+  ['difference', 'Differens', 'Svaret på en subtraktion. I 9 − 2 = 7 är 7 differensen.'],
+  ['factor', 'Faktor', 'Talen du multiplicerar. I 4 · 6 = 24 är 4 och 6 faktorer.'],
+  ['product', 'Produkt', 'Svaret på en multiplikation. I 4 · 6 = 24 är 24 produkten.'],
+  ['numerator', 'Täljare', 'I bråket 3/5 är 3 täljaren. Den säger hur många delar du har.'],
+  ['denominator', 'Nämnare', 'I bråket 3/5 är 5 nämnaren. Den säger hur många delar det hela är delat i.'],
+  ['quotient', 'Kvot', 'Svaret på en division. I 24 ÷ 6 = 4 är 4 kvoten.']
 ].map(([id, title, explanation]) => ({ id, title, explanation }))
 
 const sortingTask = (id, prompt, fields, items) => ({
@@ -21,11 +25,14 @@ const sortingTask = (id, prompt, fields, items) => ({
   objects: items.map(([text, field], index) => ({ id: String(index + 1), text, field }))
 })
 
+// Said what each one lacked rather than what it is: "utan slutpunkter", "som inte ligger
+// bredvid varandra". Each now names its own mark, and Linje no longer explains "linje"
+// with the words "rak linje".
 const lineExplanations = {
-  line: 'En rak linje fortsätter åt båda hållen utan slutpunkter.',
-  ray: 'En stråle har en startpunkt och fortsätter åt ett håll.',
-  segment: 'En sträcka går mellan två ändpunkter.',
-  diagonal: 'En diagonal är en sträcka mellan två hörn som inte ligger bredvid varandra.'
+  line: 'En linje är rak och tar aldrig slut. Den fortsätter åt båda hållen.',
+  ray: 'En stråle börjar i en punkt och fortsätter sedan åt ett håll utan att ta slut.',
+  segment: 'En sträcka börjar och slutar i varsin punkt. Därför har den en längd du kan mäta.',
+  diagonal: 'En diagonal är ett streck mellan två hörn som inte delar en sida.'
 }
 const geometryTasks = geometryQuestions.geometry_lines
 const lines = geometryTasks.filter(task => task.minimumLevel === 1).map(task => ({

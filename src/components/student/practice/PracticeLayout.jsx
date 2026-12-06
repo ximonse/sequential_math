@@ -4,8 +4,10 @@ import './practiceLayout.css'
 
 // Shared frame for every kind of practice question, so arithmetic, fractions,
 // algebra and word problems look alike and nothing moves after answering.
+// `hideEquals`: the question already holds its own equals sign (? + 3 = 10), so
+// the answer box must not add a second one (robot tour 2026-11-18).
 export default function PracticeLayout({ question, answer, status, keypad, primary = null, tools = null, scratchpad = null, notebook = null,
-  notebookOpen = false, onCloseNotebook }) {
+  notebookOpen = false, onCloseNotebook, hideEquals = false }) {
   // In the notebook sheet the notebook's own keypad writes the answer once the pupil
   // taps the answer box, so no on-screen keyboard is needed for number answers.
   const [answerChosen, setAnswerChosen] = useState(false)
@@ -29,7 +31,7 @@ export default function PracticeLayout({ question, answer, status, keypad, prima
     <div className="practice-layout__question flex flex-col items-stretch gap-2 md:flex-row md:items-center">
       <div className="min-w-0 flex-1">{question}</div>
       <div className="flex shrink-0 items-center justify-center gap-2 text-3xl font-bold text-gray-800">
-        <span aria-hidden="true">=</span>
+        {!hideEquals && <span aria-hidden="true">=</span>}
         <div onPointerDown={() => { if (notebookOpen) setAnswerChosen(true) }}
           className={answerActive ? 'rounded ring-4 ring-blue-400' : ''}>{answer}</div>
         {notebookOpen && primary && <button type="button" onClick={primary.onClick} disabled={primary.disabled}

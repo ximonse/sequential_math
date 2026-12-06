@@ -83,7 +83,7 @@ test('record unique card flips and report exercise responses in the teacher assi
     await expect(flip).toHaveAttribute('aria-pressed', 'true')
     await expect(flip.locator('.concept-flashcard__sides')).toHaveCSS('transition-duration', '0.5s')
     await expect(flip.locator('.concept-flashcard__sides')).toHaveCSS('transform', 'matrix3d(-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1)')
-    await expect.poll(() => page.evaluate(() => window.__conceptSpeech.at(-1))).toEqual({ text: 'Räknesättet där tal läggs ihop.', lang: 'sv-SE' })
+    await expect.poll(() => page.evaluate(() => window.__conceptSpeech.at(-1))).toEqual({ text: 'Du lägger ihop. 8 + 3 blir 11.', lang: 'sv-SE' })
     await page.screenshot({ path: testInfo.outputPath('concept-cards.png') })
     await page.getByRole('button', { name: 'Nästa kort', exact: true }).tap()
     await expect(page.getByText('Kort 2 av 12 · 1 vända')).toBeVisible()
@@ -101,7 +101,7 @@ test('record unique card flips and report exercise responses in the teacher assi
     expect(await page.evaluate(() => window.__conceptSpeech)).toEqual([])
     const spoken = () => page.evaluate(() => window.__conceptSpeech.at(-1))
     await touchHold(page, flip, async () => {
-      await expect.poll(spoken).toEqual({ text: 'Räknesättet där tal läggs ihop.', lang: 'sv-SE' })
+      await expect.poll(spoken).toEqual({ text: 'Du lägger ihop. 8 + 3 blir 11.', lang: 'sv-SE' })
     })
     await expect(flip).toHaveAttribute('aria-pressed', 'true')
     await flip.tap()
@@ -184,10 +184,12 @@ test('record unique card flips and report exercise responses in the teacher assi
     // Free practice has no automatic toggle, so a press is the only way in for a pupil
     // who does not know that holding a text for a second reads it.
     await page.getByRole('button', { name: 'Läs upp', exact: true }).tap()
-    await expect.poll(spoken).toEqual({ text: 'En rak linje fortsätter åt båda hållen utan slutpunkter.', lang: 'sv-SE' })
+    await expect.poll(spoken).toEqual({ text: 'En linje är rak och tar aldrig slut. Den fortsätter åt båda hållen.', lang: 'sv-SE' })
     await page.getByRole('button', { name: 'Öva begreppen', exact: true }).tap()
     const imageOption = page.getByRole('group', { name: 'Svarsalternativ' }).getByRole('button').first()
     await expect(imageOption).toBeVisible()
+    await expect(imageOption.locator('.screening-figure')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+    await page.getByRole('group', { name: 'Svarsalternativ' }).screenshot({ path: testInfo.outputPath('concept-image-options.png') })
     const imagePrompt = page.getByRole('heading', { name: /Vilken bild visar/ })
     const imagePromptText = await imagePrompt.textContent()
     await touchHold(page, imagePrompt, async () => {

@@ -201,7 +201,7 @@ export default function ConceptPractice() {
   }
 
   return <div className="min-h-[100dvh] overflow-x-hidden student-role-surface py-1 sm:py-8">
-    <main className="mx-auto max-w-5xl px-3 sm:px-4" {...speech.gestureProps}>
+    <main className="concept-practice mx-auto max-w-5xl px-3 sm:px-4" {...speech.gestureProps}>
       <SessionHeader profileName="Begrepp" onExit={() => navigate('/student/' + studentId)} />
       <FloatingNotices>
         <StudentSyncStatus status={status} />

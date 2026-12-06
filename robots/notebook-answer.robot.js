@@ -41,9 +41,20 @@ test('A pupil saves symbolic answers with and without a grid and the teacher rec
   await expect(answer).toHaveValue('−25%')
   await student.getByRole('button', { name: 'Lämna in svaren', exact: true }).click()
   await expect(student).toHaveURL(new RegExp(`/student/${pupil.studentId}$`))
+  let releaseAssignments
+  let assignmentRequestStarted
+  const started = new Promise(resolve => { assignmentRequestStarted = resolve })
+  const delayed = new Promise(resolve => { releaseAssignments = resolve })
+  await page.route(`**/api/teacher-diagnostic-assignments?classId=${classId}`, async route => {
+    assignmentRequestStarted()
+    await delayed
+    await route.continue()
+  })
   const panel = await openResults(page, { className: classId })
+  await started
   await panel.getByText('Sparade försök för en elev', { exact: true }).click()
   await panel.getByRole('combobox', { name: 'Elev', exact: true }).selectOption({ index: 1 })
+  releaseAssignments()
   const evidence = panel.getByRole('region', { name: 'Diagnostiskt elevunderlag' })
   const buttons = panel.getByRole('button', { name: 'Visa underlag', exact: true })
   await expect(buttons).toHaveCount(2)

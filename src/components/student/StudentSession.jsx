@@ -166,8 +166,8 @@ function StudentSession() {
   }, [])
 
   const completedThisSession = useMemo(() => answeredTotal, [answeredTotal])
-  const persistProfile = useCallback(nextProfile => {
-    return getPilotStudentRuntime().persistCheckpoint(nextProfile)
+  const persistProfile = useCallback((nextProfile, options) => {
+    return getPilotStudentRuntime().persistCheckpoint(nextProfile, options)
   }, [])
   const finishAssignment = useCallback(() => {
     if (!profile || !sessionAssignment?.id) return

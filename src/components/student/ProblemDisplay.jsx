@@ -34,6 +34,7 @@ function ProblemDisplay({
     </QuestionCard>
 
   return <PracticeLayout {...workspace}
+    hideEquals={isFluencyPrompt && promptText.includes('=')}
     primary={{ isAnswering, onClick: isAnswering ? onSubmit : onNext, disabled: isAnswering && inputValue.trim() === '' }}
     question={question}
     answer={<AnswerBox isAnswering={isAnswering} inputRef={inputRef} value={inputValue} onSubmit={onSubmit}

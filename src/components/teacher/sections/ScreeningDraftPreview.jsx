@@ -4,13 +4,15 @@ import { diagnosticCatalog } from '../../../domains/arithmetic/diagnosticCatalog
 import { summarizeDiagnosticObservation } from '../../../domains/arithmetic/diagnosticObservation.js'
 import { createDiagnosticGrid } from '../../../domains/arithmetic/diagnosticGridModel.js'
 import { isChoiceTask } from '../../../domains/arithmetic/screeningImageQuestions.js'
+import { screeningAnswerTypeForKey } from '../../../domains/arithmetic/screeningAnswerKey.js'
 import { screeningQuestions } from '../../../domains/arithmetic/screeningQuestionOrder.js'
 
 export default function ScreeningDraftPreview({ content }) {
   const unordered = [...content.selectedTasks.map(id => {
     const task = diagnosticCatalog.findTask(id)
     return task ? { ...task, ...content.itemOptions[id] } : { taskId: id, promptSv: 'Frågan finns inte längre i banken.', answerRule: 'teacher_review', answerType: 'text' }
-  }), ...content.writtenTasks.map(task => ({ ...task, answerRule: 'custom_facit', answerType: 'text' })), ...content.imageTasks,
+  }), ...content.writtenTasks.map(task => ({ ...task, answerRule: 'custom_facit',
+    answerType: task.answerKey ? screeningAnswerTypeForKey(task.answerKey) : 'text' })), ...content.imageTasks,
   ...(content.textTasks || []).map(task => ({ ...task, answerType: 'text', answerRule: 'teacher_review' })),
   ...(content.customPrompt.trim() ? [{ promptSv: content.customPrompt, answerType: 'text', answerRule: 'teacher_review', gridEnabled: content.customGrid, drawingEnabled: content.customDrawing }] : [])]
     .map((task, index) => ({ ...task, taskId: task.taskId || `draft-${index}`, taskVersion: task.taskVersion || 1 }))

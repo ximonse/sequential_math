@@ -88,6 +88,11 @@ async function fluencyRun(browser, request, testInfo, { label, skill, cap, strat
   const { context, page } = await openAsPupil(browser, link, pupils[0])
   if (!/\/practice/.test(page.url())) findings.add('R1', 'Länken ledde inte in i övningen', { url: page.url() })
   else {
+    if (skill === 'number_bonds') {
+      const row = page.locator('.practice-layout__question')
+      await expect(row).toContainText('=')
+      await expect(row.locator('span[aria-hidden="true"]').filter({ hasText: /^=$/ })).toHaveCount(0)
+    }
     const log = await answerTasks(page, findings, {
       count: cap + 5,
       choice: {},

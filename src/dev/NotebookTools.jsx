@@ -67,6 +67,10 @@ export default function NotebookTools({ formats, disabled, lineMode, eraseMode, 
         {symbolsOpen && <div className="notebook-symbol-grid">
           {['x', 'y', 'a', 'b', '=', '²', '%', '÷', '(', ')', 'n', 'c'].map(sign => <button key={sign} type="button"
             aria-label={`Skriv ${sign}`} disabled={disabled || signsDisabled} onClick={() => onSign(sign)}>{sign}</button>)}
+          {answerActive && <>
+            <button type="button" aria-label="Skriv mellanslag" disabled={disabled} onClick={() => onSign(' ')}>Mellanslag</button>
+            <button type="button" aria-label="Skriv ;" disabled={disabled} onClick={() => onSign(';')}>;</button>
+          </>}
         </div>}
       </div>}
     </div>

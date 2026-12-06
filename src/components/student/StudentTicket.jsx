@@ -86,7 +86,7 @@ function StudentTicket() {
     if (!force && (now - presenceSyncRef.current.lastSavedAt) < PRESENCE_SAVE_THROTTLE_MS) {
       return
     }
-    void getPilotStudentRuntime().persistCheckpoint(profile)
+    void getPilotStudentRuntime().persistCheckpoint(profile, { presenceOnly: true })
     presenceSyncRef.current.lastSavedAt = now
   }, [profile])
 

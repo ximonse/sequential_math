@@ -28,10 +28,13 @@ En post i `customTasks` får valfritt `answerKey`:
 ```
 
 Servern validerar facit innan uppdraget sparas. Det frysta underlaget får
-`answerRule: custom_facit` och `answerType: text`, så eleven kan skriva bråk,
-decimaltecken, enheter och andra nödvändiga tecken. `answerKey` är enbart
-lärardata och följer inte med elevens uppdragslista eller försöks-API.
-Materialförhandsvisningen använder samma kontrakt och validering.
+`answerRule: custom_facit`. Nya utdelningar och kopior använder räknehäftets
+sifferknappar för tal utan enhet, bråk, blandad form och flera tal. Eleven
+hittar mellanslag och semikolon under **Fler tecken**. Textfacit och facit
+med enhet använder vanlig textinmatning. Redan utdelade frågor behåller
+sitt frysta inmatningssätt. `answerKey` är lärardata och följer inte med
+elevens uppdragslista eller försöks-API. Förhandsvisningen använder samma
+regel som nya utdelningar.
 
 | Format | `expected` | Bedömning |
 | --- | --- | --- |

@@ -38,7 +38,7 @@ export function usePracticeUiEffects({
     if (!force && (now - presenceSyncRef.current.lastSavedAt) < PRESENCE_SAVE_THROTTLE_MS) {
       return
     }
-    void persistProfile(profile)
+    void persistProfile(profile, { presenceOnly: true })
     presenceSyncRef.current.lastSavedAt = now
   }, [profile, presenceSyncRef, persistProfile])
 

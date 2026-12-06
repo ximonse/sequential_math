@@ -1,6 +1,11 @@
 import { checkNcmAnswer } from './ncmAnswerCheck.js'
 
 export const SCREENING_ANSWER_FORMATS = ['number', 'fraction', 'mixed', 'numbers', 'text']
+
+export function screeningAnswerTypeForKey(key) {
+  // The number keypad cannot enter arbitrary unit names.
+  return key.format === 'text' || key.unit ? 'text' : 'number'
+}
 const fail = () => { throw new Error('Ange ett giltigt facit för det valda svarsformatet.') }
 const clean = value => String(value).trim().replace(/[−–]/gu, '-').replace(/\u00a0/gu, ' ')
 const numeric = /^[+-]?(?:\d{1,3}(?: \d{3})+|\d+)(?:[.,]\d+)?$/u

@@ -1,5 +1,13 @@
 # Arbetslogg
 
+## 2026-12-06 · Fem avgränsade rättningar från äldre grenar
+
+- Simon godkände att rättningarna förs vidare till produktion efter kontroll. Lokalt på en ny gren från GitHubs master.
+- Träning och tickets använder det mindre närvaromeddelandet. Kontroll från robot visar 1664 → 736 byte för träning och 1065 → 676 byte för ticket i dessa testfall. Elevsvaren sparas via tidigare vägar.
+- Sparade elevförsök hämtas på nytt när screeningutdelningarna anländer. Talpar visar ett likhetstecken när uppgiftstexten redan har ett. Robotarna återskapade båda felen före rättningen och passerade efter.
+- Begreppskorten har självständiga exempel och tydligare division och diagonal. Figurerna i svarsknapparna saknar vit bakgrund. Sparade svar fortsätter att läsas med samma kort-ID och version.
+- Egna screeningfrågor med tal utan enhet får sifferinmatning vid ny utdelning och återanvändning. Enheter och textsvar behåller textinmatning. Äldre utdelningar och deras svar förblir frysta. Inga nya felmodeller, frågor eller facitregler.
+
 ## 2026-11-30 · Svarsordningen slumpas och uppläsningen går att starta
 
 Simons punkt 9 och 5 om begreppen.

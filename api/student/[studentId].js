@@ -76,7 +76,12 @@ export default async function handler(req, res) {
       if (!teacherAuthorized && !await verifyStudentCredential(existing, studentPassword)) return res.status(401).json({ error: 'Unauthorized' })
       res.setHeader('Cache-Control', 'no-store')
       const safeProfile = sanitizeStudentProfileForResponse(addLegacyClassAttribution(withFreshTeacherSummary(existing)))
-      return res.status(200).json({ profile: teacherAuthorized ? attentionProfileForViewer(safeProfile, teacherAuth) : safeProfile })
+      const response = { profile: teacherAuthorized ? attentionProfileForViewer(safeProfile, teacherAuth) : safeProfile }
+      if (teacherAuthorized && req.query.practiceSlips === '1') {
+        const { readPracticeSlipKeys } = await import('../_slipExclusions.js')
+        response.practiceSlipKeys = await readPracticeSlipKeys(studentId)
+      }
+      return res.status(200).json(response)
     }
 
     if (req.method === 'PATCH') {

@@ -9,6 +9,7 @@ import { createStudentProfile } from './studentProfile'
 import { repairLegacyTableMasteryFacts } from './tableDrillEvidence'
 import { isCurrentStudentProfile } from './studentProfileContract'
 import { getTeacherApiToken } from './teacherAuth'
+import { withTeacherPracticeSlips } from './teacherPracticeSlips.js'
 import { normalizeStudentId } from './storageStudentId'
 import {
   addProfileToClassMembership,
@@ -143,18 +144,22 @@ function syncProfileToCloud(profile) {
   return getCloudSyncApi().syncProfileToCloud(profile)
 }
 
-export async function loadTeacherProfile(studentId) {
+export async function loadTeacherProfile(studentId, { practiceSlips = false } = {}) {
   const normalizedId = normalizeStudentId(studentId)
   const token = getTeacherApiToken()
   if (!normalizedId || !token) return null
   try {
-    const response = await fetch(`/api/teacher-students/${encodeURIComponent(normalizedId)}`, {
+    const url = `/api/teacher-students/${encodeURIComponent(normalizedId)}${practiceSlips ? '?practiceSlips=1' : ''}`
+    const response = await fetch(url, {
       headers: { 'x-teacher-token': token },
       cache: 'no-store'
     })
     if (!response.ok) return null
-    const profile = normalizeLoadedProfile((await response.json()).profile, normalizedId)
-    return profile ? putCachedProfile(profile) : null
+    const data = await response.json()
+    const profile = normalizeLoadedProfile(data.profile, normalizedId)
+    if (!profile) return null
+    const cached = putCachedProfile(profile)
+    return practiceSlips ? withTeacherPracticeSlips(cached, data.practiceSlipKeys) : cached
   } catch {
     return null
   }

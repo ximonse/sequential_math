@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { recentEvidenceDays } from '../../../lib/evidencePeriod.js'
 import { diagnosticRequest } from './diagnosticRequest.js'
 import { isTeacherAdmin } from '../../../lib/teacherAuth.js'
+import { PRACTICE_SLIP_CHANGED } from '../../../lib/teacherPracticeSlips.js'
 import AnalysisCheckInForm from './AnalysisCheckInForm.jsx'
 import PupilAnalysisReportView from './PupilAnalysisReportView.jsx'
 
@@ -52,6 +53,7 @@ function AnalysisWorkspace({ studentId, classId }) {
   async function setSlip(key, excluded) {
     await run(async () => {
       await request({ action: 'set_slip_exclusion', key, excluded })
+      if (key.startsWith('practice:')) window.dispatchEvent(new CustomEvent(PRACTICE_SLIP_CHANGED, { detail: studentId }))
       await createDraft(state.source)
       update({ message: excluded ? 'Svaret är dolt som slarv och räknas inte med. Analysen är uppdaterad.' : 'Svaret räknas med igen. Analysen är uppdaterad.' })
     })

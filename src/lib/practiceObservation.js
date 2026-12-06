@@ -23,6 +23,7 @@ export function practiceObservation(value) {
 }
 
 export function currentPracticeCandidates(value) {
+  if (value?.teacherHiddenSlip) return { status: 'not_applicable', reason: 'teacher_hidden_slip', matches: [] }
   return candidatesForEvidence({ source: 'practice', ...practiceObservation(value) })
 }
 
@@ -31,6 +32,7 @@ export function currentPracticeCandidates(value) {
 // misconception (Simon 2026-11-12, decision 4; teacher views only, 2026-11-18).
 // Mastery, the adaptive level and the saved answer keep the saved category.
 export function teacherErrorCategory(problem) {
+  if (problem?.correct === false && problem.teacherHiddenSlip) return 'inattention'
   const saved = String(problem?.errorCategory || (problem?.isInattentionError ? 'inattention' : ''))
   if (problem?.correct || saved !== 'inattention') return saved
   const current = currentPracticeCandidates(problem)

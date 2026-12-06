@@ -6,6 +6,7 @@ import { withFreshTeacherSummary } from '../../src/lib/teacherSummary.js'
 import { attentionProfileForViewer } from '../../src/lib/attentionAccess.js'
 import { readPupilEvidence } from '../_pupilEvidenceRead.js'
 import { pupilAnalysisAction } from '../_pupilAnalysisApi.js'
+import { readPracticeSlipKeys } from '../_slipExclusions.js'
 
 export default async function handler(req, res) {
   withCors(res, { methods: 'GET,POST,OPTIONS', headers: 'Content-Type,x-teacher-token' }, req)
@@ -28,7 +29,9 @@ export default async function handler(req, res) {
       const { passwordHash, passwordSalt, passwordScheme, password, ...auth } = safeProfile.auth
       safeProfile.auth = auth
     }
-    return res.status(200).json({ profile: attentionProfileForViewer(safeProfile, teacher) })
+    const response = { profile: attentionProfileForViewer(safeProfile, teacher) }
+    if (req.query.practiceSlips === '1') response.practiceSlipKeys = await readPracticeSlipKeys(studentId)
+    return res.status(200).json(response)
   } catch (error) {
     return res.status(error.status || 500).json({ error: error.status ? error.message : 'Storage backend unavailable',
       ...(error.code && error.status ? { code: error.code } : {}) })

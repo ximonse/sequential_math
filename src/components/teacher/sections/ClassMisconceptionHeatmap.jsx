@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { getOperationLabel } from '../../../lib/operations'
 import { getTeacherApiToken } from '../../../lib/teacherAuth'
+import { PRACTICE_SLIP_CHANGED, withTeacherPracticeSlips } from '../../../lib/teacherPracticeSlips.js'
 import { CONTRAST_LABELS_SV } from '../../../domains/predictableErrors/contrast.js'
 import {
   buildHeatmapData,
@@ -76,7 +77,7 @@ async function fetchCloudProfileForHeatmap(studentId, teacherToken) {
   if (!id) return null
   if (!teacherToken) return null
 
-  const response = await fetch(`/api/student/${encodeURIComponent(id)}`, {
+  const response = await fetch(`/api/student/${encodeURIComponent(id)}?practiceSlips=1`, {
     cache: 'no-store',
     headers: {
       'x-teacher-token': teacherToken
@@ -85,7 +86,7 @@ async function fetchCloudProfileForHeatmap(studentId, teacherToken) {
   if (!response.ok) return null
   const data = await response.json()
   const profile = data?.profile
-  return profile && typeof profile === 'object' ? profile : null
+  return profile && typeof profile === 'object' ? withTeacherPracticeSlips(profile, data.practiceSlipKeys) : null
 }
 
 async function hydrateHeatmapCloudProfiles(students, teacherToken, cacheRef) {
@@ -416,6 +417,17 @@ export default function ClassMisconceptionHeatmap({ filteredStudents, onOpenStud
   )
 
   const cloudCacheRef = useRef(new Map())
+  const [slipRefresh, setSlipRefresh] = useState(0)
+  useEffect(() => {
+    function refresh({ detail }) {
+      const studentId = normalizeStudentId(detail)
+      if (!normalizedStudents.some(student => normalizeStudentId(student.studentId) === studentId)) return
+      cloudCacheRef.current.delete(studentId)
+      setSlipRefresh(value => value + 1)
+    }
+    window.addEventListener(PRACTICE_SLIP_CHANGED, refresh)
+    return () => window.removeEventListener(PRACTICE_SLIP_CHANGED, refresh)
+  }, [normalizedStudents])
   const [cloudProfilesById, setCloudProfilesById] = useState({})
   const [cloudStatus, setCloudStatus] = useState({
     loading: false,
@@ -492,7 +504,7 @@ export default function ClassMisconceptionHeatmap({ filteredStudents, onOpenStud
     return () => {
       isActive = false
     }
-  }, [normalizedStudents, studentIdsKey])
+  }, [normalizedStudents, studentIdsKey, slipRefresh])
 
   const heatmapStudents = useMemo(
     () => normalizedStudents.map(student => {

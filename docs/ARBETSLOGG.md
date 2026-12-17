@@ -1,5 +1,12 @@
 # Arbetslogg
 
+## 2026-12-17 · Bråkstreck och multiplikationspunkt
+
+- Simon godkände gemensam matematikvisning och två inmatningsrutor i bråkträningen.
+- Återanvände QuestionText. Vanliga tal med snedstreck visas nu också som bråk. Fri inmatning i räknehäftet behåller sina tecken. Inga ändringar i rättning, lagring, felmodeller eller uppgiftstäckning.
+- Isolerad gren gav 1 477 godkända tester och godkänt bygge. De 25 felen i bred testupptäckt låg alla i andra arbetskopior under .claude/worktrees. Chromium offline verifierade bråksvar, heltal, facit, division, multiplikation och förhandsvisning.
+- Robotarnas localhost-anslutning nekades med EACCES. Hela inloggade flödet och fysisk iPad återstår. Endast lokalt.
+
 ## 2026-12-06 · Dölj som slarv i felkartan och elevprofilen
 
 - Simon beställde rättningen och bad att arbetet med tips vid upprepade fel väntar.

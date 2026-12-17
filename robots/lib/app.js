@@ -78,7 +78,7 @@ export function answerText(problem) {
   return Number(value.toFixed(6)).toString().replace('.', ',')
 }
 
-const KEY_ALIASES = { '-': ['±', '−', '-'], '.': [','], ',': [','], '−': ['−', '±', '-'] }
+const KEY_ALIASES = { '/': ['↓', '/'], '-': ['±', '−', '-'], '.': [','], ',': [','], '−': ['−', '±', '-'] }
 
 // Press keys one by one. Returns the characters that had no key.
 export async function pressKeys(page, text) {

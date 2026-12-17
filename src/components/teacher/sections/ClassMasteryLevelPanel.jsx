@@ -17,15 +17,15 @@ import { getLevelExample } from './dashboardLevelExamples'
 const SHORT_LABELS = {
   addition: '+',
   subtraction: '−',
-  multiplication: '×',
-  division: '÷',
+  multiplication: '·',
+  division: 'Div',
   algebra_evaluate: 'Alg(u)',
   algebra_simplify: 'Alg(f)',
   arithmetic_expressions: 'Uttr',
   fractions: 'Bråk',
   percentage: '%',
   number_bonds: 'Talpar',
-  doubles: '2×'
+  doubles: 'Dubbelt'
 }
 
 const LEGEND_STEPS = [
@@ -196,7 +196,7 @@ export default function ClassMasteryLevelPanel({
                 </td>
                 {ALL_OPERATIONS.map(op => {
                   const level = row.levels[op]
-                  const example = getLevelExample(op, level)
+                  const example = getLevelExample(op, level).replaceAll('×', '·').replace(/\s*[÷/]\s*/gu, ' genom ')
                   const tooltip = level > 0
                     ? `${getOperationLabel(op)}: nivå 1–${level} klarade. Exempel på nivå ${level}: ${example}`
                     : `${getOperationLabel(op)}: ännu inte belagd`

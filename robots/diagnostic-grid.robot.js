@@ -198,12 +198,12 @@ test('NCM grid lets an iPad user enter all four operation signs without changing
     await input.click()
     await expect(input).toHaveAttribute('inputmode', 'none')
     await page.getByRole('group', { name: 'Räknetecken' }).getByRole('button', { name: `Skriv ${sign}` }).click()
-    await expect(cell.locator('.diagnostic-cell__digit--main')).toHaveText(sign)
+    await expect(cell.locator('.diagnostic-cell__digit--main')).toHaveText(sign === '×' ? '·' : sign)
   }
   await page.getByRole('button', { name: 'Visa JSON' }).click()
   await page.getByRole('button', { name: 'Återläs JSON' }).click()
   for (const [index, sign] of signs.entries()) {
-    await expect(page.locator('.diagnostic-cell').nth(index).locator('.diagnostic-cell__digit--main')).toHaveText(sign)
+    await expect(page.locator('.diagnostic-cell').nth(index).locator('.diagnostic-cell__digit--main')).toHaveText(sign === '×' ? '·' : sign)
   }
   await context.close()
 })

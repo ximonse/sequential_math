@@ -1,3 +1,4 @@
+import QuestionText from '../../QuestionText'
 import { useState } from 'react'
 import { useQuestionEditorState } from './useQuestionEditorState.js'
 import { screeningAnswerKeyFromText, screeningAnswerKeyLabel } from '../../../domains/arithmetic/screeningAnswerKey.js'
@@ -36,8 +37,8 @@ export default function ScreeningWrittenEditor({ tasks, onTasks, disabled, maxQu
     <fieldset disabled={disabled} className="mt-2 space-y-2">
       <legend className="sr-only">Egna självrättande frågor</legend>
       <ol className="list-decimal space-y-2 pl-5">{tasks.map((task, index) => <li key={index}>
-        <p className="whitespace-pre-wrap">{task.promptSv}</p>
-        <p>Facit: {screeningAnswerKeyLabel(task.answerKey)} · {formats[task.answerKey.format]}{task.gridEnabled === false ? ' · Huvudräkning' : ''}{task.drawingEnabled ? ' · Rityta' : ''}</p>
+        <p className="whitespace-pre-wrap"><QuestionText>{task.promptSv}</QuestionText></p>
+        <p>Facit: <QuestionText>{screeningAnswerKeyLabel(task.answerKey)}</QuestionText> · {formats[task.answerKey.format]}{task.gridEnabled === false ? ' · Huvudräkning' : ''}{task.drawingEnabled ? ' · Rityta' : ''}</p>
         <button type="button" className={field} onClick={() => edit(task, index)}>Redigera fråga {index + 1}</button>{' '}
         <button type="button" className={field} onClick={() => {
           onTasks(tasks.filter((_, i) => i !== index))

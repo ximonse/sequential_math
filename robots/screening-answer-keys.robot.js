@@ -60,7 +60,13 @@ test('original frozen keys survive assignment, pupil work, reload and automatic 
   await student.getByRole('button', { name: title, exact: true }).click()
   for (let index = 0; index < questions.length; index++) {
     await expect(student.getByText(`Fråga ${index + 1} av 8`, { exact: true })).toBeVisible()
-    await expect(student.getByText(questions[index][3], { exact: true })).toBeVisible()
+    const prompt = questions[index][3]
+    const fraction = prompt.match(/(\d+)\/(\d+)/u)
+    const heading = student.locator('.notebook-question')
+    if (fraction) {
+      await expect(heading.getByRole('math', { name: fraction[1] + ' genom ' + fraction[2] })).toBeVisible()
+      await expect(heading).toHaveText(prompt.replace('/', ''))
+    } else await expect(heading).toHaveText(prompt)
     const answer = student.locator('#diagnostic-answer')
     if (assignment.items[index].taskSnapshot.answerType === 'text') {
       await expect(answer).toHaveJSProperty('tagName', 'TEXTAREA')

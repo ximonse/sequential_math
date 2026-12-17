@@ -1,3 +1,4 @@
+import QuestionText from '../QuestionText'
 import { CONTRAST_LABELS_SV } from '../../domains/predictableErrors/contrast.js'
 import ReportReviewNote from './ReportReviewNote.jsx'
 import WorkEvidenceNote from './WorkEvidenceNote.jsx'
@@ -16,7 +17,7 @@ function RepeatPlan({ plan }) {
   return <section className="material-module" aria-label="Fråga igen">
     <h2>Fråga igen</h2>
     <p className="followup-note">Samma enkla fakta som eleven svarade fel på, utan tidspress. Svarar eleven rätt nu var det troligen slarv; samma fel igen talar för ett inlärt fel faktum.</p>
-    <ul>{plan.facts.map(fact => <li key={fact.prompt}>{fact.prompt} = {fact.correct} · tidigare svar {String(fact.previousAnswer)}</li>)}</ul>
+    <ul>{plan.facts.map(fact => <li key={fact.prompt}><QuestionText>{fact.prompt}</QuestionText> = {fact.correct} · tidigare svar {String(fact.previousAnswer)}</li>)}</ul>
     {plan.fillers.length > 0 && <p>Blandas med fakta eleven svarat rätt på: {plan.fillers.map(filler => filler.prompt).join(', ')}.</p>}
   </section>
 }

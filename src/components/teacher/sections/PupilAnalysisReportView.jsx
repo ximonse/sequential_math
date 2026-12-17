@@ -131,10 +131,10 @@ export default function PupilAnalysisReportView({ report, savedItem, baseUrl, st
       const text = questionText(entry)
       return <li key={ref}>
         <div className={`flex flex-wrap items-baseline gap-x-3 rounded px-2 py-0.5 ${wrong ? 'bg-blue-50' : 'bg-green-50'}`}>
-          <span className="min-w-28">{/^[\d\s+−\-·×*/:.,]+$/u.test(text) ? `${text} =` : text}</span>
+          <span className="min-w-28"><QuestionText>{/^[\d\s+−\-·×*/:.,]+$/u.test(text) ? `${text} =` : text}</QuestionText></span>
           <span className={`font-semibold ${wrong ? 'text-red-700' : 'text-green-700'}`}>{String(entry.answer.studentAnswer ?? '–')}
             {entry.answer.teacherAssessed && <span className="ml-1 text-[10px] font-medium" title={teacherAssessedNote(entry.answer)}>L</span>}</span>
-          {wrong && <span className="text-sm">rätt {String(entry.answer.correctAnswer ?? '?')}</span>}
+          {wrong && <span className="text-sm">rätt <QuestionText>{String(entry.answer.correctAnswer ?? '?')}</QuestionText></span>}
           {note?.(entry) && <span className="text-xs text-slate-600">{note(entry)}</span>}
           <span className="ml-auto text-xs text-slate-600">{entry.source === 'practice' ? 'träning' : 'screening'} {shortDate(entry.timestamp)}</span>
           {wrong && onHideSlip && slipExclusionKey(entry) && <button type="button" className="text-xs underline text-slate-700"

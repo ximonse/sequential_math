@@ -1,7 +1,8 @@
+import QuestionText from '../QuestionText'
 import PracticeLayout, { AnswerBox, PracticeStatus, QuestionCard } from './practice/PracticeLayout'
 import PracticeKeypad from './practice/PracticeKeypad'
 
-const OPERATORS = { addition: '+', subtraction: '−', multiplication: '×', division: '÷' }
+const OPERATORS = { addition: '+', subtraction: '−', multiplication: '·', division: '÷' }
 
 function formatNumber(value) {
   if (!Number.isFinite(value)) return value
@@ -28,7 +29,8 @@ function ProblemDisplay({
   const isFluencyPrompt = problem?.skill === 'number_bonds' || problem?.skill === 'doubles'
 
   const question = promptText
-    ? <QuestionCard align={isFluencyPrompt ? 'center' : 'left'} size={isFluencyPrompt ? 'prompt' : 'text'} preWrap>{promptText}</QuestionCard>
+    ? <QuestionCard align={isFluencyPrompt ? 'center' : 'left'} size={isFluencyPrompt ? 'prompt' : 'text'} preWrap><QuestionText>{promptText}</QuestionText></QuestionCard>
+    : type === 'division' ? <QuestionCard><QuestionText>{[formatNumber(a), OPERATORS[type], formatNumber(b)].join(' ')}</QuestionText></QuestionCard>
     : <QuestionCard>
       {formatNumber(a)}<span className="mx-2 text-blue-600">{OPERATORS[type]}</span>{formatNumber(b)}
     </QuestionCard>

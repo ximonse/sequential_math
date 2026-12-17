@@ -21,7 +21,7 @@ function Answer({ row, name, cardId }) {
     <span>{name(row.studentId)}</span>
     <span className="text-right tabular-nums"><QuestionText>{row.promptSv.replace(/^Räkna ut /u, '').replace(/\.$/u, '')}</QuestionText>{' → '}
       <span className="font-semibold text-red-700">{row.studentAnswer ?? 'tomt'}</span>
-      {row.correctAnswer != null && <s className="ml-1 text-slate-500">{row.correctAnswer}</s>}
+      {row.correctAnswer != null && <s className="ml-1 text-slate-500"><QuestionText>{row.correctAnswer}</QuestionText></s>}
       {row.teacherAssessed && String(row.pupilAnswer ?? '') !== String(row.studentAnswer ?? '') && <span className="block text-xs text-slate-600">Lärarens inskrivning; eleven: {row.pupilAnswer ?? 'tomt'}</span>}
       {!cardId && row.strength === 'contradicted' && <span className="block text-xs text-slate-600">{row.counterUnits} rätt på jämförbara uppgifter</span>}
       {cardId && row.teacherMisconceptionIds?.includes(cardId) && <span className="block text-xs text-slate-600">Lärarens val</span>}

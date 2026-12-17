@@ -1,3 +1,4 @@
+import QuestionText from '../../QuestionText'
 import { findScreeningFigure } from '../../../domains/arithmetic/screeningFigures.js'
 import { getConceptDeck, latestConceptRun } from '../../../lib/conceptPractice.js'
 
@@ -42,7 +43,7 @@ export default function ConceptAssignmentResults({ assignment, students, classId
               ? `${cards.length} av ${deck.cards.length} kort vända · ${new Date(Math.max(run.cardsOpenedAt, ...cards)).toLocaleDateString('sv-SE')}`
               : 'Kortleken ej öppnad'}</td>
             <td className="py-1">{answers.length ? `${answers.filter(answer => answer.correct).length} av ${answers.length} rätt · ${answers.length} av ${deck.exercises.length} besvarade` : 'Inga övningssvar'}
-              {firstError && <p className="mt-0.5 text-xs text-gray-600">{firstError}</p>}</td>
+              {firstError && <p className="mt-0.5 text-xs text-gray-600"><QuestionText marked>{firstError}</QuestionText></p>}</td>
           </tr>
         })}</tbody>
       </table>

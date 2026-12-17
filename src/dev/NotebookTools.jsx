@@ -53,7 +53,7 @@ export default function NotebookTools({ formats, disabled, lineMode, eraseMode, 
       {(gridEnabled || answerActive) && <>
         <div className="notebook-operators" role="group" aria-label="Räknetecken">
           {['−', '×', '/', '+'].map(sign => <button key={sign} type="button" aria-label={`Skriv ${sign}`}
-            onClick={() => onSign(sign)} disabled={disabled || signsDisabled}>{sign}</button>)}
+            onClick={() => onSign(sign)} disabled={disabled || signsDisabled}>{sign === '×' ? '·' : sign}</button>)}
         </div>
       </>}
       <div className="notebook-numbers"><NumberKeys onKey={onKey} disabled={disabled} labelPrefix="Skriv" /></div>

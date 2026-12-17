@@ -27,7 +27,7 @@ export default function DiagnosticNotebookGrid({ frame, task = null, template: g
     return h('div', { key: `${row}:${column}`, 'data-export-cell': `${row}:${column}`, ...(shift ? { style: { '--shift-x': shift } } : {}),
       className: `diagnostic-cell ${cell.note ? 'diagnostic-cell--note' : ''} ${shift ? 'diagnostic-cell--shifted' : ''} ${barAligned.has(`${row}:${column}`) ? `diagnostic-cell--bar-${barAligned.get(`${row}:${column}`)}` : ''}`, role: 'gridcell',
       'aria-label': `rad ${row + 1}, kolumn ${column + 1}, ${cell.main || cell.note || 'tom'}` },
-    cell.main && h('span', { className: `diagnostic-cell__digit diagnostic-cell__digit--main ${cell.main.length > 1 ? 'diagnostic-cell__digit--double' : ''} ${cell.struck ? 'diagnostic-cell__digit--struck' : ''}` }, cell.main),
+    cell.main && h('span', { className: `diagnostic-cell__digit diagnostic-cell__digit--main ${cell.main.length > 1 ? 'diagnostic-cell__digit--double' : ''} ${cell.struck ? 'diagnostic-cell__digit--struck' : ''}` }, cell.main === '×' ? '·' : cell.main),
     cell.note && h('span', { className: `diagnostic-cell__digit diagnostic-cell__digit--note ${cell.struck ? 'diagnostic-cell__digit--struck' : ''}` }, cell.note))
   }))
 }

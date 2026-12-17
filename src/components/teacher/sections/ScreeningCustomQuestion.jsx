@@ -38,7 +38,7 @@ export default function ScreeningCustomQuestion({ tasks = [], onTasks, disabled,
         }}>Ta bort textfråga {index + 1}</button>
       </li>)}</ol>}
       <label className="block">Frågetext<textarea value={customPrompt} maxLength={2000} onChange={event => onCustomPrompt(event.target.value)} className="mt-1 block w-full rounded border p-1" /></label>
-      <p className="text-slate-600">{'Bråk: skriv 6//2 eller \\frac{6}{2}.'}</p>
+      <p className="text-slate-600">{'Bråk: skriv 6/2 eller \\frac{6}{2}.'}</p>
       {customPrompt.trim() && <div role="region" aria-label="Förhandsvisning av frågan">
         <p className="font-semibold">Förhandsvisning</p>
         <p className="whitespace-pre-wrap break-words"><QuestionText>{customPrompt}</QuestionText></p>

@@ -1,3 +1,4 @@
+import QuestionText from '../QuestionText'
 import ReportReviewNote from './ReportReviewNote.jsx'
 import WorkEvidenceNote from './WorkEvidenceNote.jsx'
 import { useEffect, useState } from 'react'
@@ -125,7 +126,7 @@ function RepeatResult({ result }) {
     <table className="followup-results">
       <thead><tr><th>Faktum</th><th>Tidigare svar</th><th>Nytt svar</th><th>Tolkning</th></tr></thead>
       <tbody>{result.facts.map(fact => <tr key={fact.prompt}>
-        <td>{fact.prompt} = {fact.correct}</td><td>{String(fact.previousAnswer ?? '–')}</td>
+        <td><QuestionText>{fact.prompt}</QuestionText> = {fact.correct}</td><td>{String(fact.previousAnswer ?? '–')}</td>
         <td>{String(fact.entry?.answer.studentAnswer ?? '–')}</td><td>{REPEAT_LABELS[fact.outcome]}</td>
       </tr>)}</tbody>
     </table>

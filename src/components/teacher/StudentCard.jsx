@@ -45,8 +45,8 @@ function StudentCard({ student }) {
         <div className="flex gap-1.5 justify-center">
           <OperationLevel label="+" value={operationAbilities?.addition} />
           <OperationLevel label="−" value={operationAbilities?.subtraction} />
-          <OperationLevel label="×" value={operationAbilities?.multiplication} />
-          <OperationLevel label="÷" value={operationAbilities?.division} />
+          <OperationLevel label="·" value={operationAbilities?.multiplication} />
+          <OperationLevel label="Div" value={operationAbilities?.division} />
         </div>
       </div>
 

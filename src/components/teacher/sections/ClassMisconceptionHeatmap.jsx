@@ -1,3 +1,4 @@
+import QuestionText from '../../QuestionText'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { getOperationLabel } from '../../../lib/operations'
 import { getTeacherApiToken } from '../../../lib/teacherAuth'
@@ -195,9 +196,9 @@ function CellTooltip({ cell, studentName }) {
       )}
       {exampleWrong && (
         <p className="text-[10px] text-gray-600 mt-0.5">
-          Ex: <span className="font-mono font-semibold">{exampleWrong.question}</span>
-          {' '}→ svar <span className="text-red-600 font-semibold">{exampleWrong.studentAnswer}</span>
-          {' '}(rätt: <span className="text-green-700 font-semibold">{exampleWrong.correctAnswer}</span>)
+          Ex: <span className="font-mono font-semibold"><QuestionText>{exampleWrong.question}</QuestionText></span>
+          {' '}→ svar <span className="text-red-600 font-semibold"><QuestionText>{exampleWrong.studentAnswer}</QuestionText></span>
+          {' '}(rätt: <span className="text-green-700 font-semibold"><QuestionText>{exampleWrong.correctAnswer}</QuestionText></span>)
         </p>
       )}
       {cell.knowledgeWrong > 0 && (
@@ -256,7 +257,7 @@ function CellDetailModal({ cell, studentName, onClose }) {
           <p className="text-xs">Beräknade förklaringar att undersöka. Samma svar kan passa flera modeller; det visar ingen fastställd elevmetod.</p>
           {cell.currentCandidates.map(([id, count]) => <p key={id} className="text-xs">{CONTRAST_LABELS_SV[id] || id}: {count} svar</p>)}
           <details className="text-xs mt-1"><summary>Källsvar och regelversion</summary>
-            {cell.candidateExamples.map((example, index) => <p key={`${example.observationId || example.timestamp}-${index}`}>{example.question} → {String(example.studentAnswer)} · {example.ruleVersion} · {example.observationId ? `Observation: ${example.observationId}` : 'Äldre svar utan observations-id'}</p>)}
+            {cell.candidateExamples.map((example, index) => <p key={`${example.observationId || example.timestamp}-${index}`}><QuestionText>{example.question}</QuestionText> → {String(example.studentAnswer)} · {example.ruleVersion} · {example.observationId ? `Observation: ${example.observationId}` : 'Äldre svar utan observations-id'}</p>)}
           </details>
         </section>}
 
@@ -288,7 +289,7 @@ function CellDetailModal({ cell, studentName, onClose }) {
                 <div key={`${example.timestamp || 0}-${index}`} className="text-xs bg-gray-50 rounded px-2 py-1.5 space-y-0.5">
                   <div className="flex items-center gap-2 flex-wrap">
                     {example.question && (
-                      <span className="font-mono font-semibold text-gray-700">{example.question} =</span>
+                      <span className="font-mono font-semibold text-gray-700"><QuestionText>{example.question}</QuestionText> =</span>
                     )}
                     <span className="text-red-600 font-semibold">{example.studentAnswer ?? '?'}</span>
                     <span className="text-gray-400 text-[10px]">rätt:</span>

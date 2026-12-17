@@ -74,7 +74,8 @@
   .practice-notebook-sheet .practice-layout__question { flex-direction: row; align-items: center; }
   .practice-notebook-sheet .practice-layout__question > div:last-child { gap: 0.25rem; }
   .practice-notebook-sheet .practice-layout__question .w-40 { width: 6rem; }
-  .practice-notebook-sheet .practice-layout__question input { font-size: 1.5rem; }
+  .practice-notebook-sheet .practice-layout__question input,
+  .practice-notebook-sheet .practice-layout__question .practice-result { font-size: 1.5rem; }
   .practice-notebook-sheet .practice-layout__question button { padding-left: 0.75rem; padding-right: 0.75rem; font-size: 1.125rem; }
   .practice-notebook-sheet .diagnostic-grid {
     --diagnostic-cell-width: calc((100vw - 3.5rem) / 12);

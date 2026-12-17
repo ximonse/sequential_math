@@ -61,7 +61,7 @@ function FractionsDisplay({
     return <input ref={index ? denominatorRef : inputRef} type="text" inputMode="none" autoComplete="off"
       aria-label={index ? 'Nämnare, lämna tom för heltal' : 'Täljare eller heltal'}
       placeholder={index ? '' : '?'} value={index ? bottom : top} maxLength={10}
-      className={'h-8 w-full rounded bg-gray-100 text-center text-xl focus:outline-none ' + (selected === index ? 'ring-2 ring-blue-500' : '')}
+      className={'h-9 md:h-11 w-full rounded bg-gray-100 text-center text-3xl md:text-4xl leading-none focus:outline-none ' + (selected === index ? 'ring-2 ring-blue-500' : '')}
       onFocus={() => setSelected(index)} onChange={event => change(index, event.target.value)}
       onKeyDown={event => {
         if (event.key === 'Enter' && canSubmit) onSubmit()
@@ -77,7 +77,7 @@ function FractionsDisplay({
     question={<QuestionCard label={isSimplify ? 'Förenkla bråket' : 'Beräkna'}>
       <QuestionText>{text.replace(/^Förenkla: /u, '')}</QuestionText>
     </QuestionCard>}
-    answer={<div className="flex h-[74px] w-32 flex-col items-center justify-center">
+    answer={<div className="flex h-[82px] md:h-[98px] w-32 md:text-4xl flex-col items-center justify-center">
       {isAnswering ? <>{field(0)}<span className="my-1 w-full border-b-2 border-current" />{field(1)}</>
         : <span className="practice-result text-green-600"><QuestionText>{problem.answer?.value}</QuestionText></span>}
     </div>}

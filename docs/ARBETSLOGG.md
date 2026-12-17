@@ -1,5 +1,10 @@
 # Arbetslogg
 
+## 2026-12-17 · Samma textstorlek för fråga och svar
+
+- Simon valde lika stora siffror i bråk och division. Svarsrutorna har fått plats för de större siffrorna. Ingen ändring av rättning eller lagring.
+- Chromium offline visade 36 px i liggande iPad-format och 30 px på mobil i uppgift, inmatning och facit. Bygge och 1 477 tester godkända. Ej publicerat.
+
 ## 2026-12-17 · Bråkstreck och multiplikationspunkt
 
 - Simon godkände gemensam matematikvisning och två inmatningsrutor i bråkträningen.

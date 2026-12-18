@@ -652,7 +652,7 @@ function DiagnosticGridPrototype({ pilot = null, onSave = null, onGridChange = n
                     onKeyDown={handleKeyDown}
                     disabled={editingLocked || templateCovers(template, row, column)}
                   />
-                  {cell.main && <span className={`diagnostic-cell__digit diagnostic-cell__digit--main ${cell.main.length > 1 ? 'diagnostic-cell__digit--double' : ''} ${cell.struck ? 'diagnostic-cell__digit--struck' : ''}`}>{cell.main}</span>}
+                  {cell.main && <span className={`diagnostic-cell__digit diagnostic-cell__digit--main ${cell.main.length > 1 ? 'diagnostic-cell__digit--double' : ''} ${cell.struck ? 'diagnostic-cell__digit--struck' : ''}`}>{cell.main === '×' ? '·' : cell.main}</span>}
                   {cell.note && <span className={`diagnostic-cell__digit diagnostic-cell__digit--note ${cell.struck ? 'diagnostic-cell__digit--struck' : ''}`}>{cell.note}</span>}
                 </div>
               )

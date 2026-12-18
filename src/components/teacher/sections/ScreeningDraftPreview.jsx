@@ -28,7 +28,7 @@ export default function ScreeningDraftPreview({ content }) {
         const marking = summarizeDiagnosticObservation(task, grid)
         return <article key={index} className="border-b border-slate-200 pb-2">
           <h4 className="font-semibold">Fråga {index + 1}</h4><QuestionText>{task.promptSv}</QuestionText>
-          <p>{marking.expectedAnswer !== null && marking.expectedAnswer !== undefined ? `Facit: ${marking.expectedAnswer}` : 'Lärarbedömning'}</p>
+          <p>{marking.expectedAnswer !== null && marking.expectedAnswer !== undefined ? <>Facit: <QuestionText>{marking.expectedAnswer}</QuestionText></> : 'Lärarbedömning'}</p>
           <p>{task.gridEnabled !== false ? 'Räknehäfte' : 'Utan räknehäfte'}{task.drawingEnabled ? ' · Rityta' : ''}</p>
           {task.responseMode && <ScreeningQuestionPreview task={task} />}
         </article>

@@ -135,7 +135,7 @@ test('record unique card flips and report exercise responses in the teacher assi
     await expect(wrongCard).toHaveCSS('background-color', 'rgb(254, 226, 226)')
     const corrected = page.getByRole('group', { name: 'Division', exact: true }).getByRole('button', { name: '18 ÷ 3', exact: true })
     await expect(corrected).toHaveCSS('background-color', 'rgb(220, 252, 231)')
-    await expect(page.getByText('18 ÷ 3 hör till')).toBeVisible()
+    await expect(page.getByRole('status').getByRole('math', { name: '18 genom 3' })).toBeVisible()
     await page.screenshot({ path: testInfo.outputPath('concept-sort-correction.png') })
     const serverProfile = () => readServerProfile(request, pupil.studentId)
     await expect.poll(async () => (await serverProfile())?.conceptPractice?.[0]?.answers.operations?.correct).toBe(false)
@@ -149,7 +149,7 @@ test('record unique card flips and report exercise responses in the teacher assi
     await row.getByText('Begreppskort och övningssvar (1)').click()
     await expect(row.getByText(/1 av 12 kort vända/)).toBeVisible()
     await expect(row.getByText('0 av 1 rätt · 1 av 5 besvarade')).toBeVisible()
-    await expect(row.getByText('18 ÷ 3 placerades under Addition. Facit Division.')).toBeVisible()
+    await expect(row.getByText('placerades under Addition. Facit Division.')).toBeVisible()
     await row.screenshot({ path: testInfo.outputPath('concept-teacher.png') })
 
     await page.getByRole('button', { name: 'Fortsätt', exact: true }).tap()

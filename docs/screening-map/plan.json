@@ -1377,11 +1377,11 @@
     {
       "id": "question-fractions",
       "area": "Elevarbete",
-      "title": "Bråk i frågetext med snabbnotation",
+      "title": "Bråk, division och multiplikation i träning och screening",
       "status": "Byggt",
-      "purpose": "Läraren skriver 6//2 eller \\frac{6}{2}; eleven och läraren ser ett bråk med täljare, nämnare och bråkstreck.",
-      "next": "Publicerat på matematik.ximon.se; fysisk iPad-provning med separat testkonto återstår.",
-      "acceptance": "Båda skrivsätten fungerar i förhandsvisning, elevfråga, lärarunderlag och matris. Vanligt 6/2 och datum förblir text. Frågekällan lagras oförändrad; inga ändringar av svarstyper eller analys.",
+      "purpose": "Eleven känner igen liggande bråkstreck och multiplikationspunkt och kan skriva bråk i två rutor. Läraren ser samma notation i förhandsvisningen.",
+      "next": "Kör robotarna med åtkomst till localhost och kontrollera därefter fysisk iPad med testkonto.",
+      "acceptance": "3/10 + 4/10, 6 ÷ 2, 6//2 och enkel frac-notation visas med bråkstreck. Eleven kan ange 7/10 och heltal. Ursprunglig frågetext, rättning och sparade svar bevaras.",
       "requires": [
         "workspace-answer-types"
       ],
@@ -1389,8 +1389,8 @@
         "matrix",
         "review"
       ],
-      "decision": "2026-10-26: Simon godkänner bråkvisning och begär dessutom snabbformen 6//2 vid skapande av frågor. Avgränsat stöd för tal i snabbformen och enkla uttryck utan nästlade klamrar i \\frac. Gemensam textkomponent med HTML/CSS, inget nytt bibliotek eller full LaTeX-motor.",
-      "evidence": "2026-10-26: Lokalt byggt, ej publicerat. Sex nya tester för notation, oförändrad vanlig text, tecken, decimaler, interpunktion och säker textvisning gröna. Ny elev/lärarrobot grön inklusive inmatning, båda notationerna, fysisk bråkgeometri, omladdning, inlämning, lärarunderlag, oförändrad lagrad frågekälla och tom vanlig problemlogg. Full regression pågår.\nSlutkontroll 2026-10-26: 167 testfiler/799 tester och build gröna efter slutlig surfplattekompatibilitetsjustering utan RegExp-lookbehind. Riktad lint, arkitektur, diff och projektkarta gröna. Full robotsvit: 133/137 gröna, två timeout i testserverns verify-anrop. Parallell omkörning delade byggmapp och störde två ytterligare omladdnings-/inloggningskontroller. Slutlig seriell körning med en testserver: alla fyra och utökad bråkrobot gröna (5/5). Alla 137 unika kontroller därmed verifierade över körningarna; inte en obruten grön fullkörning. Förhandsvisning och elevvy i ljust/mörkt tema samt lärarens genomgång visuellt granskade. Ny robot verifierar också matrisrubrik och tooltip med båda bråken. Lokal commit i detta sjok; ej pushat/publicerat. Fysisk iPad ej provad.\n2026-10-26: Simon begärde produktion för de fyra färdiga ändringarna eec297d, 4e4eb77, 3da05fa och a8a9c2c. GitHub origin/master pushad till a8a9c2cc77decc4bf06429e7a041633e7acf80ff. GitHub Verify 40312593115 success (tester, build, arkitektur och projektkarta). Vercel sekvens dpl_6YviRuYhQEWzkrDGAh9JhWJW64SL production READY, matematik.ximon.se tilldelad utan aliasfel. Publik HTML och huvudpaket samt PracticeNotebook-/DiagnosticGridPrototype-paket HTTP 200; alla tre JS-paket matchar lokalt testat build byte för byte (SHA256). Ny återanvändnings-/bråkkod och siffersvarsplatshållare bekräftade i publika paket. Lärar-API utan inloggning ger 401. Inga error/fatal-loggposter för deploymenten vid kontrollen. Ingen ny autentiserad elevprovning eller fysisk iPad-provning i produktion, inga riktiga elevdata ändrade. Denna verifieringsanteckning sparas separat lokalt efter kodpubliceringen.",
+      "decision": "2026-10-26: Simon godkänner bråkvisning och begär dessutom snabbformen 6//2 vid skapande av frågor. Avgränsat stöd för tal i snabbformen och enkla uttryck utan nästlade klamrar i \\frac. Gemensam textkomponent med HTML/CSS, inget nytt bibliotek eller full LaTeX-motor.\n2026-12-17 Simon godkände gemensam notation och bråkmall. Detta ersätter tidigare visning av 6/2 som vanlig text i matematikfrågor. Fri teckeninmatning i räknehäftet bevaras.\n2026-12-17 Simon vill att frågan och svaret har samma textstorlek för bråk och division.\n2026-12-18 Simon godkände att frågan, likhetstecknet och svaret ligger i samma vita ruta i träningsvyn. Knappsatsen ligger kvar till höger på iPad.",
+      "evidence": "2026-10-26: Lokalt byggt, ej publicerat. Sex nya tester för notation, oförändrad vanlig text, tecken, decimaler, interpunktion och säker textvisning gröna. Ny elev/lärarrobot grön inklusive inmatning, båda notationerna, fysisk bråkgeometri, omladdning, inlämning, lärarunderlag, oförändrad lagrad frågekälla och tom vanlig problemlogg. Full regression pågår.\nSlutkontroll 2026-10-26: 167 testfiler/799 tester och build gröna efter slutlig surfplattekompatibilitetsjustering utan RegExp-lookbehind. Riktad lint, arkitektur, diff och projektkarta gröna. Full robotsvit: 133/137 gröna, två timeout i testserverns verify-anrop. Parallell omkörning delade byggmapp och störde två ytterligare omladdnings-/inloggningskontroller. Slutlig seriell körning med en testserver: alla fyra och utökad bråkrobot gröna (5/5). Alla 137 unika kontroller därmed verifierade över körningarna; inte en obruten grön fullkörning. Förhandsvisning och elevvy i ljust/mörkt tema samt lärarens genomgång visuellt granskade. Ny robot verifierar också matrisrubrik och tooltip med båda bråken. Lokal commit i detta sjok; ej pushat/publicerat. Fysisk iPad ej provad.\n2026-10-26: Simon begärde produktion för de fyra färdiga ändringarna eec297d, 4e4eb77, 3da05fa och a8a9c2c. GitHub origin/master pushad till a8a9c2cc77decc4bf06429e7a041633e7acf80ff. GitHub Verify 40312593115 success (tester, build, arkitektur och projektkarta). Vercel sekvens dpl_6YviRuYhQEWzkrDGAh9JhWJW64SL production READY, matematik.ximon.se tilldelad utan aliasfel. Publik HTML och huvudpaket samt PracticeNotebook-/DiagnosticGridPrototype-paket HTTP 200; alla tre JS-paket matchar lokalt testat build byte för byte (SHA256). Ny återanvändnings-/bråkkod och siffersvarsplatshållare bekräftade i publika paket. Lärar-API utan inloggning ger 401. Inga error/fatal-loggposter för deploymenten vid kontrollen. Ingen ny autentiserad elevprovning eller fysisk iPad-provning i produktion, inga riktiga elevdata ändrade. Denna verifieringsanteckning sparas separat lokalt efter kodpubliceringen.\n2026-12-17 Utökningen finns lokalt. Isolerad kopia gav 1 477 godkända tester och godkänt bygge. Chromium offline med komponenter i mobil- och surfplatteformat visade bråk, division, punkt, rätt och fel svar samt lärarens förhandsvisning. Inmatning testad med knappar och tangentbord. Full robotkörning blockerad av EACCES till localhost. Inga nya felmodeller eller uppgifter. Utökningen är inte pushad eller publicerad.\n2026-12-17 Lokalt uppmätt i Chromium före och efter rättning med simulerad återkoppling. Fråga, inmatning och facit är 36 px vid 1180×820, 1024×768 och 1024×680 samt 30 px vid 375×667. Alla 1 477 tester i aktuell arbetskopia samt bygge godkända. Ej publicerat.\n2026-12-18 Lokalt i Chromium offline med testdata och simulerad återkoppling. Kontrollerat 18 vyer i format 1180×820, 820×1180 och 375×667, inklusive räknehäftet. Robotens layoutkontroll har utökats. Inget publicerat.\n2026-12-18 Simon begärde publicering. Gren feat/school-notation pushad till GitHub med 6f648a0, e3bcc87 och 972cb5f. PR #59 mot master. Bygge, 1 477 tester och 18 vyer verifierade lokalt. Produktion väntar på GitHub-kontroller och sammanslagning.",
       "issue": "",
       "kind": "funktion",
       "tasks": [
@@ -1403,6 +1403,16 @@
           "id": "fraction-verification",
           "text": "Verifiera textbevarande, hela elev/lärarflödet, teman och regression.",
           "done": true
+        },
+        {
+          "id": "school-notation",
+          "text": "Visa räkneuttryck och bråkmall i träning och formatera lärarens exempel.",
+          "done": true
+        },
+        {
+          "id": "school-notation-robots",
+          "text": "Verifiera den utökade notationen i hela flödet med robotarnas testkonton.",
+          "done": false
         }
       ]
     },

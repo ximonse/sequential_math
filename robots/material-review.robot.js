@@ -110,7 +110,7 @@ test('Analysis-specific review exposes the exact supporting answer and refuses a
   await page.goto(saved.reviewPath)
   await page.getByRole('button', { name: 'Stödsvar 1', exact: true }).click()
   const source = page.getByRole('region', { name: 'Analysens källsvar' })
-  await expect(source).toContainText('7 × 3')
+  await expect(source).toContainText('7 · 3')
   await expect(source).toContainText('Elevens svar: 22')
   await expect(source).toContainText('Facit/bedömningsunderlag: 21')
   await page.screenshot({ path: info.outputPath('specific-material-source.png'), fullPage: true })

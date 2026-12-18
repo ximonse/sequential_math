@@ -1,3 +1,4 @@
+import QuestionText from '../QuestionText'
 import { useEffect, useRef, useState } from 'react'
 import { screeningFigureSvg } from '../../domains/arithmetic/screeningFigures.js'
 import { isChoiceTask } from '../../domains/arithmetic/screeningImageQuestions.js'
@@ -53,7 +54,7 @@ export default function ScreeningImageQuestion({ task, selected = [], onChange, 
             onPointerMove={event => { if (gesture.current && Math.hypot(event.clientX - gesture.current.x, event.clientY - gesture.current.y) > 10) gesture.current.cancelled = true }}
             onPointerCancel={() => { if (gesture.current) gesture.current.cancelled = true }}
             onClick={event => { if (event.detail === 0 || !gesture.current?.cancelled) choose(option.id); gesture.current = null }}>
-            {option.image ? <ScreeningImage image={option.image} context={context} /> : <span>{option.labelSv}</span>}
+            {option.image ? <ScreeningImage image={option.image} context={context} /> : <span><QuestionText>{option.labelSv}</QuestionText></span>}
             <span className="screening-selected-symbol" aria-hidden="true">
               {feedback === 'incorrect' ? '×' : feedback === 'missed' ? '○'
                 : feedback === 'correct' || selected.includes(option.id) ? '✓' : ''}

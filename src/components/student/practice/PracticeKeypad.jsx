@@ -12,7 +12,7 @@ export default function PracticeKeypad({ onKey, specials = [], extraKeys = [], o
     <div className="grid grid-cols-3 gap-2 sm:gap-3">
       {DIGITS.map(digit => <button key={digit} type="button" onClick={() => onKey(digit)} className={key}>{digit}</button>)}
       {[0, 1].map(index => specials[index]
-        ? <button key={specials[index]} type="button" onClick={() => onKey(specials[index])} className={key}>{specials[index]}</button>
+        ? <button key={specials[index]} aria-label={specials[index] === '↓' ? 'Gå till nämnaren' : undefined} type="button" onClick={() => onKey(specials[index])} className={key}>{specials[index]}</button>
         : <span key={`empty-${index}`} aria-hidden="true" />)}
     </div>
     <button type="button" onClick={onPrimaryAction} disabled={!canSubmit}

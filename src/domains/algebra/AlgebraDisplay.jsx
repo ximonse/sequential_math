@@ -1,4 +1,4 @@
-import PracticeLayout, { AnswerBox, PracticeStatus, QuestionCard } from '../../components/student/practice/PracticeLayout'
+import PracticeLayout, { AnswerBox, PracticeStatus, PracticePrompt } from '../../components/student/practice/PracticeLayout'
 import PracticeKeypad from '../../components/student/practice/PracticeKeypad'
 
 // Algebra questions in the shared practice frame; simplifying adds letter keys.
@@ -23,14 +23,15 @@ function AlgebraDisplay({
     ? String(problem?.answer?.correct || '')
     : String(problem?.result ?? problem?.answer?.correct ?? '')
 
-  const question = <QuestionCard label={isSimplify ? 'Förenkla uttrycket' : 'Beräkna värdet'}>
+  const question = <PracticePrompt>
     {expression}
     {!isSimplify && varDisplay && <span className="mt-2 flex flex-wrap justify-center gap-2 text-base font-semibold">
       {varDisplay.split(',').map(value => <span key={value} className="rounded-lg border border-blue-200 bg-white px-3 py-0.5 text-gray-800">{value.trim()}</span>)}
     </span>}
-  </QuestionCard>
+  </PracticePrompt>
 
   return <PracticeLayout {...workspace}
+    label={isSimplify ? 'Förenkla uttrycket' : 'Beräkna värdet'}
     primary={{ isAnswering, onClick: isAnswering ? onSubmit : onNext, disabled: isAnswering && inputValue.trim() === '' }}
     question={question}
     answer={<AnswerBox isAnswering={isAnswering} inputRef={inputRef} value={inputValue} onSubmit={onSubmit}

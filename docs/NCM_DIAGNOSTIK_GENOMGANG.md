@@ -22,14 +22,19 @@ namn. Matrisen visar svaren för den utdelningens mottagare i klassen och
 öppnar elevens original och lärarens genomgång. Tomma lägen förklarar vad
 som ska väljas. Mottagarvalet överst styr nya utdelningar, inte resultatfiltret.
 
-I frågetexter visas `6//2` och `\frac{6}{2}` som bråk med täljare ovanför
+I frågetexter visas `6/2`, `6 ÷ 2`, `6//2` och `\frac{6}{2}` som bråk med täljare ovanför
 nämnaren. När läraren skriver en egen fråga visas en förhandsvisning.
 Samma formatering används i elevfrågan, lärarunderlaget och gruppmatrisen.
-Vanlig division `6/2` förblir vanlig text. Snabbformen stöder heltal,
+Multiplikation visas med mittpunkt. Datum med två snedstreck och länkar lämnas i fred. Snabbformen stöder heltal,
 minustecken och decimaler; `\frac{a + 1}{b}` stöder också enkla uttryck
 utan nästlade klamrar. Det är ett avgränsat stöd för bråknotation, inte en
 fullständig LaTeX-motor. Frågetexten sparas oförändrad; bara visningen ändras.
 Detta ändrar inte vilka slutsvar eller diagnostiska analyser som stöds.
+
+I bråkträningen väljer eleven täljaren eller nämnaren direkt. Nedåtpilen och
+snedstreck på tangentbordet går till nämnaren. För heltal lämnas den tom.
+Svaren skickas fortfarande som heltal eller med ett snedstreck. Räknehäftets
+fria teckeninmatning och sparade händelser behåller sina ursprungliga värden.
 
 Räknehäftet flyttar markeringen en ruta åt höger efter en skriven stor siffra
 eller ett kommatecken, både med knappsatsen och fysiskt tangentbord. Decimaltal

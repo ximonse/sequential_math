@@ -66,7 +66,7 @@ export default function DiagnosticScreeningCell({ item, classified, pupilName, p
       {value.length > 24
         ? <><p className="mt-1 font-medium">Elevens svar</p><p className="max-h-60 overflow-y-auto whitespace-pre-wrap break-words">{value}</p></>
         : <dl className="mt-1 grid grid-cols-2 gap-x-3"><dt>Elevens svar</dt><dd className="text-right font-semibold">{pupilValue ?? '—'}</dd>
-          <dt>Rätt svar</dt><dd className="text-right font-semibold">{summary?.expectedAnswer ?? '—'}</dd></dl>}
+          <dt>Rätt svar</dt><dd className="text-right font-semibold"><QuestionText>{summary?.expectedAnswer ?? '—'}</QuestionText></dd></dl>}
       {cardLine && <p className="mt-1 border-t border-slate-200 pt-1">{cardLine}</p>}
       {[...signals, ...marks].map(signal => <p key={signal.code} className="mt-1 border-t border-slate-200 pt-1">{signal.message}</p>)}
       <p className="mt-1 text-xs text-slate-600">{label} · {item.status === 'submitted' ? 'Inlämnat' : 'Pågående'}</p>

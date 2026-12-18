@@ -80,8 +80,8 @@ export default function ScreeningTaskChoices({
           return <div key={id} className="flex flex-wrap items-center gap-x-2">
             <strong><QuestionText>{task?.promptSv}</QuestionText></strong>
             {/* NCM answers are marked against the facit, so their answer type is fixed. */}
-            {task?.responseMode ? <span>{task.responseMode === 'text' ? 'Skrivsvar' : 'Val av alternativ'}</span> : task?.ncmCode ? <span className="text-slate-600">Facit: {task.facitSv}</span>
-              : task?.answerKey ? <span className="text-slate-600">Facit: {task.answerKey.format === 'fraction' ? task.answerKey.expected.join('/') : task.answerKey.expected.join('; ')}</span>
+            {task?.responseMode ? <span>{task.responseMode === 'text' ? 'Skrivsvar' : 'Val av alternativ'}</span> : task?.ncmCode ? <span className="text-slate-600">Facit: <QuestionText>{task.facitSv}</QuestionText></span>
+              : task?.answerKey ? <span className="text-slate-600">Facit: <QuestionText>{task.answerKey.format === 'fraction' ? task.answerKey.expected.join('/') : task.answerKey.expected.join('; ')}</QuestionText></span>
                 : <label>Svarstyp <select value={options.answerType || 'number'} onChange={event => change({ answerType: event.target.value })} className="rounded border px-1 py-0.5">
                   <option value="number">Siffersvar</option><option value="text">Skrivsvar</option>
                 </select></label>}
@@ -95,7 +95,7 @@ export default function ScreeningTaskChoices({
     {showCustomQuestion && <details className="mt-2 text-sm">
       <summary className="cursor-pointer font-semibold">Lägg till egen skrivfråga</summary>
       <label className="block">Frågetext<textarea value={customPrompt} maxLength={2000} onChange={event => onCustomPrompt(event.target.value)} className="mt-1 block w-full rounded border p-1" /></label>
-      <p className="mt-1 text-slate-600">{'Bråk: skriv 6//2 eller \\frac{6}{2}.'}</p>
+      <p className="mt-1 text-slate-600">{'Bråk: skriv 6/2 eller \\frac{6}{2}.'}</p>
       {customPrompt.trim() && <div className="mt-2" role="region" aria-label="Förhandsvisning av frågan">
         <p className="font-semibold">Förhandsvisning</p>
         <p className="whitespace-pre-wrap break-words"><QuestionText>{customPrompt}</QuestionText></p>

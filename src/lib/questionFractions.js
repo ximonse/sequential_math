@@ -17,3 +17,19 @@ export function parseQuestionFractions(value) {
   if (end < text.length) parts.push(text.slice(end))
   return parts
 }
+
+// Only recognize numeric operands, not dates, URLs, units or arbitrary prose.
+// Keep a parenthesized sum together when it is the dividend.
+export function schoolNotation(value) {
+  return String(value ?? '').replace(/https?:\/\/\S+|\d+\/\d+\/\d+|\\frac\s*\{[^{}]*\}\s*\{[^{}]*\}|(?:[−-]?\d+(?:[,.]\d+)?|\([\d,. +×·−-]+\))\s*(?:÷|\/)\s*(?:\(\d+\/\d+\)|[−-]?\d+(?:[,.]\d+)?)|×/gu,
+    (match, index, text) => {
+      if (match === '×') return '·'
+      if (/^(?:https?:|\\frac)|\d+\/\d+\/\d+/u.test(match)) return match
+      if (/[\p{L}\p{N}_/.,]/u.test(text[index - 1] || '') ||
+          /[\p{L}\p{N}_/]/u.test(text[index + match.length] || '')) return match
+      const split = match.search(/[÷/]/u)
+      const top = match.slice(0, split).trim().replace(/^\((.+)\)$/u, '$1').replaceAll('×', '·')
+      const bottom = match.slice(split + 1).trim().replace(/^\((.+)\)$/u, '$1')
+      return '\\frac{' + top + '}{' + bottom + '}'
+    })
+}

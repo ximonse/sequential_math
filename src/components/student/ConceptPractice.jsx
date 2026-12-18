@@ -1,3 +1,4 @@
+import QuestionText from '../QuestionText'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { decodeAssignmentPayload } from '../../lib/assignments.js'
@@ -39,8 +40,7 @@ function SortingExercise({ exercise, titles, answer, disabled, result, reveal, c
       onDragStart={event => event.dataTransfer.setData('text/plain', object.id)}
       onClick={() => setActive(object.id)}
       className={`${appearance} concept-sort-card ${active === object.id ? 'ring-2 ring-blue-700' : ''}`}>
-      {object.text.split(/(\[[^\]]+\])/).map((part, index) => part.startsWith('[')
-        ? <strong key={index} className="rounded bg-blue-100 px-0.5 text-blue-950">{part.slice(1, -1)}</strong> : part)}
+      <QuestionText marked>{object.text}</QuestionText>
       {result && <span className="ml-1 font-bold" aria-hidden="true">{correct ? '✓' : '×'}</span>}
     </button>
   }
@@ -74,7 +74,7 @@ function Exercise({ exercise, deck, busy, result, save, next, readable }) {
   const canSubmit = exercise.task ? answer.length > 0 : Object.keys(answer).length === exercise.objects.length
   const choices = task?.options.filter(option => task.correctOptionIds.includes(option.id))
   return <section className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-    <QuestionCard align="left" size="text"><h2 {...readable(exercise.prompt, true)}>{exercise.prompt}</h2></QuestionCard>
+    <QuestionCard align="left" size="text"><h2 {...readable(exercise.prompt, true)}><QuestionText>{exercise.prompt}</QuestionText></h2></QuestionCard>
     {task ? <ScreeningImageQuestion task={task} selected={answer} disabled={busy || Boolean(result)} onChange={setAnswer} readable={readable}
       getFeedback={result ? id => choiceFeedback(id, answer, task.correctOptionIds, reveal) : undefined} />
       : <SortingExercise exercise={exercise} titles={titles} answer={answer} disabled={busy || Boolean(result)} result={result} reveal={reveal} change={setAnswer} readable={readable} />}
@@ -83,9 +83,9 @@ function Exercise({ exercise, deck, busy, result, save, next, readable }) {
         <p>Rätt svar</p>
         <div className="flex flex-wrap gap-2">{choices.map(option => option.image
           ? <span key={option.id} className="inline-block w-24"><ScreeningImage image={option.image} /></span>
-          : <span key={option.id}>{option.labelSv}</span>)}</div>
+          : <span key={option.id}><QuestionText>{option.labelSv}</QuestionText></span>)}</div>
       </> : <ul className="space-y-1">{exercise.objects.filter(x => answer[x.id] !== x.field).map(object =>
-        <li key={object.id}>{object.text} hör till <strong>{titles[object.field]}</strong>.</li>)}</ul>}
+        <li key={object.id}><QuestionText marked>{object.text}</QuestionText> hör till <strong>{titles[object.field]}</strong>.</li>)}</ul>}
     </div>}
     <div className="mt-3 flex justify-end">
       <button type="button" className={`${action} answer-submit-button`} disabled={busy || (result ? !reveal : !canSubmit)}
@@ -227,7 +227,7 @@ export default function ConceptPractice() {
                 <span className="text-sm font-normal text-gray-600">Tryck för att vända</span>
               </span>
               <span aria-hidden={!turned} className="concept-flashcard__side concept-flashcard__side--back">
-                <span className="text-lg font-medium text-blue-950 md:text-xl">{item.explanation}</span>
+                <span className="text-lg font-medium text-blue-950 md:text-xl"><QuestionText>{item.explanation}</QuestionText></span>
                 {item.image && <span className="w-28"><ScreeningImage image={item.image} /></span>}
               </span>
             </span>

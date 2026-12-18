@@ -21,10 +21,10 @@ export default function DiagnosticEvidenceDetails({ detail, onSaved, onDirtyChan
     <section className="mt-4 rounded border border-orange-300 bg-white p-3" aria-label="Diagnostiskt elevunderlag">
         {reviewable && <DiagnosticReviewForm key={`${detail.record.attemptId}:${detail.record.serverRevision}`} detail={detail} onSaved={onSaved} onDirtyChange={onDirtyChange} />}
         <h4 className="font-semibold"><QuestionText>{detail.task.promptSv}</QuestionText></h4>
-        {detail.task.answerRule === 'custom_facit' && <p className="text-sm"><strong>Facit:</strong> {detail.observation.expectedAnswer}. Automatisk rättning av slutsvaret; resonemanget granskas separat.</p>}
+        {detail.task.answerRule === 'custom_facit' && <p className="text-sm"><strong>Facit:</strong> <QuestionText>{detail.observation.expectedAnswer}</QuestionText>. Automatisk rättning av slutsvaret; resonemanget granskas separat.</p>}
         {guideFor(detail.task) && <div className="mt-2 rounded bg-orange-50 p-2 text-sm">
           <p><strong>{ncm ? 'NCM prövar' : 'Att granska'}:</strong> {guideFor(detail.task).goalSv}.</p>
-          {ncm && <p><strong>Facit:</strong> {detail.task.facitSv}</p>}
+          {ncm && <p><strong>Facit:</strong> <QuestionText>{detail.task.facitSv}</QuestionText></p>}
           <p><strong>{ncm ? 'NCM:s uppföljning' : 'Fråga eleven'}:</strong> {guideFor(detail.task).questionSv}</p>
           <p className="text-xs">{ncm ? guideFor(detail.task).sourceSv : 'Lärarstöd för uppgiftens syfte; detta är inte en automatiskt konstaterad felorsak.'}</p>
         </div>}
@@ -37,7 +37,7 @@ export default function DiagnosticEvidenceDetails({ detail, onSaved, onDirtyChan
           ? `${detail.visibleResult.visibleResult} i rutorna och ${detail.visibleResult.explicitAnswer} som slutsvar ${detail.visibleResult.consistency === 'same' ? 'stämmer överens' : 'skiljer sig åt'}. Resultatet lästes på rad ${detail.visibleResult.evidence.resultCells[0].row + 1}. Detta visar ingen orsak till skillnaden.`
           : `kan inte jämföras säkert eftersom ${visibleResultReasons[detail.visibleResult.reason] || 'underlaget är otydligt'}.`}</p></>}
         {/* The former larger-minus-smaller note for one task is left to the error model and its card (K7). */}
-        {detail.observation.selectedOptionIds && <p className="text-sm">Rätt valda: {detail.observation.correctSelections.length} · Missade: {detail.observation.missedOptions.map(id => detail.task.options.findIndex(option => option.id === id) + 1).join(', ') || 'inga'} · Felvalda: {detail.observation.incorrectSelections.map(id => detail.task.options.findIndex(option => option.id === id) + 1).join(', ') || 'inga'}. Facit: {detail.observation.expectedAnswer}.</p>}
+        {detail.observation.selectedOptionIds && <p className="text-sm">Rätt valda: {detail.observation.correctSelections.length} · Missade: {detail.observation.missedOptions.map(id => detail.task.options.findIndex(option => option.id === id) + 1).join(', ') || 'inga'} · Felvalda: {detail.observation.incorrectSelections.map(id => detail.task.options.findIndex(option => option.id === id) + 1).join(', ') || 'inga'}. Facit: <QuestionText>{detail.observation.expectedAnswer}</QuestionText>.</p>}
         <DiagnosticAttemptHistory key={`${detail.record.attemptId}:${detail.record.serverRevision}`} snapshot={detail.snapshot} task={detail.task} imageContext={{ teacher: true, assignmentId: detail.record.assignmentId, classId: detail.record.classIdAtAttempt }} />
         {teacherSupport.length > 0 && <section aria-label="Lärarstöd utifrån underlaget" className="mt-3 rounded border border-amber-300 bg-amber-50 p-2 text-sm">
           <h5 className="font-semibold">Möjliga frågor till eleven</h5>

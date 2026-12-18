@@ -6,7 +6,7 @@ import './practiceLayout.css'
 // algebra and word problems look alike and nothing moves after answering.
 // `hideEquals`: the question already holds its own equals sign (? + 3 = 10), so
 // the answer box must not add a second one (robot tour 2026-11-18).
-export default function PracticeLayout({ question, answer, status, keypad, primary = null, tools = null, scratchpad = null, notebook = null,
+export default function PracticeLayout({ label = '', question, answer, status, keypad, primary = null, tools = null, scratchpad = null, notebook = null,
   notebookOpen = false, onCloseNotebook, hideEquals = false }) {
   // In the notebook sheet the notebook's own keypad writes the answer once the pupil
   // taps the answer box, so no on-screen keyboard is needed for number answers.
@@ -28,15 +28,20 @@ export default function PracticeLayout({ question, answer, status, keypad, prima
   }, [notebookOpen, closeSheet])
 
   const layout = <div className={`practice-layout ${notebookOpen ? 'practice-layout--notebook' : ''}`}>
-    <div className="practice-layout__question flex flex-col items-stretch gap-2 md:flex-row md:items-center">
-      <div className="min-w-0 flex-1">{question}</div>
-      <div className="flex shrink-0 items-center justify-center gap-2 text-3xl font-bold text-gray-800">
-        {!hideEquals && <span aria-hidden="true">=</span>}
-        <div onPointerDown={() => { if (notebookOpen) setAnswerChosen(true) }}
-          className={answerActive ? 'rounded ring-4 ring-blue-400' : ''}>{answer}</div>
-        {notebookOpen && primary && <button type="button" onClick={primary.onClick} disabled={primary.disabled}
-          className={`practice-primary h-14 rounded-xl px-4 text-xl font-bold text-white disabled:bg-gray-300 ${primary.isAnswering ? 'bg-green-500 hover:bg-green-600' : 'bg-blue-500 hover:bg-blue-600'}`}>
-          {primary.isAnswering ? 'Svara' : 'Nästa'}</button>}
+    <div className="practice-layout__question">
+      <div className="rounded-2xl border-2 border-blue-100 bg-white px-4 py-3 text-center">
+        {label && <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-blue-700">{label}</p>}
+        <div className="practice-equation flex flex-col items-center justify-center gap-2 md:flex-row md:gap-4">
+          {question}
+          <div className="flex shrink-0 items-center justify-center gap-2 text-3xl font-bold text-gray-800">
+            {!hideEquals && <span aria-hidden="true" className="relative -top-[0.1em]">=</span>}
+            <div onPointerDown={() => { if (notebookOpen) setAnswerChosen(true) }}
+              className={answerActive ? 'rounded ring-4 ring-blue-400' : ''}>{answer}</div>
+            {notebookOpen && primary && <button type="button" onClick={primary.onClick} disabled={primary.disabled}
+              className={`practice-primary h-14 rounded-xl px-4 text-xl font-bold text-white disabled:bg-gray-300 ${primary.isAnswering ? 'bg-green-500 hover:bg-green-600' : 'bg-blue-500 hover:bg-blue-600'}`}>
+              {primary.isAnswering ? 'Svara' : 'Nästa'}</button>}
+          </div>
+        </div>
       </div>
     </div>
     <div className="practice-layout__status">{status}</div>
@@ -67,10 +72,15 @@ export default function PracticeLayout({ question, answer, status, keypad, prima
 // and Dubblor keep their own sizes: small on phones, large from iPad width.
 const SIZES = { large: 'text-3xl md:text-4xl', text: 'text-lg font-medium md:text-xl', prompt: 'text-lg leading-tight md:text-5xl md:py-2' }
 
+export function PracticePrompt({ children, align = 'center', size = 'large', preWrap = false }) {
+  return <div className={['practice-prompt min-w-0 break-words font-bold text-gray-900', SIZES[size],
+    align === 'left' ? 'text-left' : 'text-center', preWrap && 'whitespace-pre-wrap'].filter(Boolean).join(' ')}>{children}</div>
+}
+
 export function QuestionCard({ label = '', children, align = 'center', size = 'large', preWrap = false }) {
   return <div className={`rounded-2xl border-2 border-blue-100 bg-blue-50 px-4 py-3 ${align === 'left' ? 'text-left' : 'text-center'}`}>
     {label && <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-blue-700">{label}</p>}
-    <div className={`break-words font-bold text-gray-900 ${SIZES[size]} ${preWrap ? 'whitespace-pre-wrap' : ''}`}>{children}</div>
+    <PracticePrompt align={align} size={size} preWrap={preWrap}>{children}</PracticePrompt>
   </div>
 }
 

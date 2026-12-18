@@ -1,3 +1,4 @@
+import QuestionText from '../../QuestionText'
 import { useEffect, useState } from 'react'
 import { newQuestionUid } from '../../../domains/arithmetic/screeningQuestionOrder.js'
 import { useQuestionEditorState } from './useQuestionEditorState.js'
@@ -87,7 +88,7 @@ export default function ScreeningImageEditor({ tasks, onTasks, disabled, editorS
     <fieldset disabled={disabled || uploading} className="mt-2 space-y-2">
       <legend className="sr-only">Skapa bildfråga</legend>
       {tasks.map((task, index) => <div key={index} className="flex flex-wrap items-center gap-2">
-        <span>{index + 1}. {task.promptSv}</span>
+        <span>{index + 1}. <QuestionText>{task.promptSv}</QuestionText></span>
         <button type="button" className={field} onClick={() => { setDraft(structuredClone(task)); setEditing(index); setPreviewSelection([]) }}>Redigera bildfråga {index + 1}</button>
         <button type="button" className={field} onClick={() => removeQuestion(index)}>Ta bort bildfråga {index + 1}</button>
       </div>)}
@@ -130,7 +131,7 @@ export default function ScreeningImageEditor({ tasks, onTasks, disabled, editorS
       </details>
       </section>}
       <section aria-label="Elevförhandsvisning av bildfråga" className="rounded border border-slate-300 bg-white p-2">
-        <p className="font-semibold">Elevförhandsvisning</p><p>{draft.promptSv}</p>
+        <p className="font-semibold">Elevförhandsvisning</p><p><QuestionText>{draft.promptSv}</QuestionText></p>
         <ScreeningImageQuestion task={draft} selected={previewSelection} onChange={setPreviewSelection} context={context} />
         {draft.responseMode === 'text' && <textarea aria-label="Förhandsvisning skrivsvar" placeholder="Elevens svar" />}
       </section>

@@ -109,8 +109,8 @@ export default function MathPracticeCreatorDialog({ onCreate, onClose, initialWo
                 >
                   {op === 'addition' && '+'}
                   {op === 'subtraction' && '−'}
-                  {op === 'multiplication' && '×'}
-                  {op === 'division' && '÷'}
+                  {op === 'multiplication' && '·'}
+                  {op === 'division' && 'Dela'}
                 </button>
               ))}
             </div>

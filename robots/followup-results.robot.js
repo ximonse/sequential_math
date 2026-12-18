@@ -199,6 +199,6 @@ test('Multiplication contrasts display the same operation as their reviewed bank
   await panel.getByRole('button', { name: 'Skapa granskningsunderlag', exact: true }).click()
   await panel.getByRole('button', { name: 'Pröva med kontrastfrågor', exact: true }).first().click()
   const contrast = panel.getByRole('region', { name: 'Kontrastfrågor', exact: true })
-  await expect(contrast.locator('tbody tr').first().locator('td').first()).toHaveText(/^\d+ × \d+$/u)
+  await expect(contrast.locator('tbody tr').first().locator('td').first()).toHaveText(/^\d+ · \d+$/u)
   await pupilContext.close()
 })

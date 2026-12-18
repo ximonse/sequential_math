@@ -1,5 +1,5 @@
 import QuestionText from '../QuestionText'
-import PracticeLayout, { AnswerBox, PracticeStatus, QuestionCard } from './practice/PracticeLayout'
+import PracticeLayout, { AnswerBox, PracticeStatus, PracticePrompt } from './practice/PracticeLayout'
 import PracticeKeypad from './practice/PracticeKeypad'
 
 const OPERATORS = { addition: '+', subtraction: '−', multiplication: '·', division: '÷' }
@@ -29,11 +29,11 @@ function ProblemDisplay({
   const isFluencyPrompt = problem?.skill === 'number_bonds' || problem?.skill === 'doubles'
 
   const question = promptText
-    ? <QuestionCard align={isFluencyPrompt ? 'center' : 'left'} size={isFluencyPrompt ? 'prompt' : 'text'} preWrap><QuestionText>{promptText}</QuestionText></QuestionCard>
-    : type === 'division' ? <QuestionCard><QuestionText>{[formatNumber(a), OPERATORS[type], formatNumber(b)].join(' ')}</QuestionText></QuestionCard>
-    : <QuestionCard>
+    ? <PracticePrompt align={isFluencyPrompt ? 'center' : 'left'} size={isFluencyPrompt ? 'prompt' : 'text'} preWrap><QuestionText>{promptText}</QuestionText></PracticePrompt>
+    : type === 'division' ? <PracticePrompt><QuestionText>{[formatNumber(a), OPERATORS[type], formatNumber(b)].join(' ')}</QuestionText></PracticePrompt>
+    : <PracticePrompt>
       {formatNumber(a)}<span className="mx-2 text-blue-600">{OPERATORS[type]}</span>{formatNumber(b)}
-    </QuestionCard>
+    </PracticePrompt>
 
   return <PracticeLayout {...workspace}
     hideEquals={isFluencyPrompt && promptText.includes('=')}

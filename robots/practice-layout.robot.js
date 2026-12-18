@@ -14,11 +14,12 @@ const DEVICES = [
 const measure = page => page.evaluate(() => {
   const input = document.querySelector('input[placeholder="?"]')
   const card = document.querySelector('.practice-layout__question .rounded-2xl')
+  const prompt = card.querySelector('.practice-prompt')
   const key = [...document.querySelectorAll('.practice-layout__keypad button')].find(button => button.textContent.trim() === '1')
   const primary = [...document.querySelectorAll('.practice-layout__keypad button')].find(button => /^(Svara|Nästa)$/u.test(button.textContent.trim()))
   const status = document.querySelector('.practice-layout__status')
   const rect = element => element?.getBoundingClientRect()
-  return { inputMode: input?.getAttribute('inputmode'), input: rect(input)?.toJSON(), card: rect(card)?.toJSON(), keyTop: Math.round(rect(key).top + scrollY),
+  return { inputMode: input?.getAttribute('inputmode'), input: rect(input)?.toJSON(), card: rect(card)?.toJSON(), prompt: rect(prompt)?.toJSON(), keyTop: Math.round(rect(key).top + scrollY),
     primaryBottom: Math.round(rect(primary).bottom + scrollY), statusBottom: Math.round(rect(status).bottom + scrollY), viewport: innerHeight }
 })
 
@@ -38,7 +39,11 @@ for (const device of DEVICES) {
       if (before.primaryBottom > before.viewport) problems.push(`${mode}: Svara ligger ${before.primaryBottom - before.viewport} px under skärmen`)
       // Touch screens use the app's own keys; the device keyboard must not cover them.
       if (before.inputMode !== 'none') problems.push(`${mode}: skärmtangentbordet kan komma fram (inputmode ${before.inputMode})`)
-      const beside = before.input.left >= before.card.right - 1
+      const { input, card, prompt } = before
+      if (input.left < card.left || input.right > card.right || input.top < card.top || input.bottom > card.bottom) {
+        problems.push(mode + ': svaret ligger utanför frågerutan')
+      }
+      const beside = input.left >= prompt.right - 1
       if (beside !== answerBeside) problems.push(`${mode}: svaret ligger ${beside ? 'bredvid' : 'under'} frågan`)
       await page.screenshot({ path: info.outputPath(`${name}-${mode}.png`) })
       await fillAnswer(page, state.problem?.type === 'fraction' ? '1/9' : '7')

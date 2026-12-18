@@ -1,5 +1,10 @@
 # Arbetslogg
 
+## 2026-12-18 · Fråga och svar i samma vita ruta
+
+- Simon valde en sammanhängande uträkning i träningsvyn. På mobil ligger svaret under frågan i samma ruta. Öppet räknehäfte behåller en rad för att ge plats åt rutnätet. Rättning, sparande och återspelning är oförändrade.
+- Kontrollerat lokalt i Chromium med simulerade svar på mobil och i stående och liggande iPad-format. Fysisk iPad och publicering återstår.
+
 ## 2026-12-17 · Samma textstorlek för fråga och svar
 
 - Simon valde lika stora siffror i bråk och division. Svarsrutorna har fått plats för de större siffrorna. Ingen ändring av rättning eller lagring.

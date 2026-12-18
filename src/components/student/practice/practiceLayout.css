@@ -68,12 +68,12 @@
   .practice-notebook-sheet { padding: 0.5rem; }
   .practice-notebook-sheet .practice-layout { gap: 0.25rem; }
   .practice-notebook-sheet .practice-layout__question .rounded-2xl { padding: 0.25rem 0.75rem; }
-  .practice-notebook-sheet .practice-layout__question .rounded-2xl > div { font-size: 1.5rem; line-height: 2rem; }
+  .practice-notebook-sheet .practice-prompt { font-size: 1.5rem; line-height: 2rem; }
   .practice-notebook-sheet .practice-layout__status > div { height: 2.5rem; }
   /* Question and answer share one row in the sheet to leave room for the grid. */
-  .practice-notebook-sheet .practice-layout__question { flex-direction: row; align-items: center; }
-  .practice-notebook-sheet .practice-layout__question > div:last-child { gap: 0.25rem; }
-  .practice-notebook-sheet .practice-layout__question .w-40 { width: 6rem; }
+  .practice-notebook-sheet .practice-equation { flex-direction: row; gap: 0.25rem; }
+  .practice-notebook-sheet .practice-equation > div:last-child { gap: 0.25rem; }
+  .practice-notebook-sheet .practice-layout__question :is(.w-40, .w-32) { width: 5rem; }
   .practice-notebook-sheet .practice-layout__question input,
   .practice-notebook-sheet .practice-layout__question .practice-result { font-size: 1.5rem; }
   .practice-notebook-sheet .practice-layout__question button { padding-left: 0.75rem; padding-right: 0.75rem; font-size: 1.125rem; }

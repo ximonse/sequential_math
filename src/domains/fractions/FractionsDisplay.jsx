@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import QuestionText from '../../components/QuestionText'
-import PracticeLayout, { PracticeStatus, QuestionCard } from '../../components/student/practice/PracticeLayout'
+import PracticeLayout, { PracticeStatus, PracticePrompt } from '../../components/student/practice/PracticeLayout'
 import PracticeKeypad from '../../components/student/practice/PracticeKeypad'
 
 // Fraction questions in the shared practice frame.
@@ -73,10 +73,11 @@ function FractionsDisplay({
   }
 
   return <PracticeLayout {...workspace}
+    label={isSimplify ? 'Förenkla bråket' : 'Beräkna'}
     primary={{ isAnswering, onClick: isAnswering ? onSubmit : onNext, disabled: isAnswering && !canSubmit }}
-    question={<QuestionCard label={isSimplify ? 'Förenkla bråket' : 'Beräkna'}>
+    question={<PracticePrompt>
       <QuestionText>{text.replace(/^Förenkla: /u, '')}</QuestionText>
-    </QuestionCard>}
+    </PracticePrompt>}
     answer={<div className="flex h-[82px] md:h-[98px] w-32 md:text-4xl flex-col items-center justify-center">
       {isAnswering ? <>{field(0)}<span className="my-1 w-full border-b-2 border-current" />{field(1)}</>
         : <span className="practice-result text-green-600"><QuestionText>{problem.answer?.value}</QuestionText></span>}
